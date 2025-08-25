@@ -1,0 +1,91 @@
+{
+  "production_limits": {
+    "max_order_value": 1000,
+    "max_position_value": 5000,
+    "max_daily_loss": 500,
+    "max_daily_trades": 10,
+    "max_position_concentration": 0.10,
+    "buying_power_usage": 0.20,
+    "risk_per_trade_gbp": 5,
+    "max_gap_risk_pct": 0.05,
+    "crypto_scaling_factor": 1,
+    "min_crypto_units": 0.001,
+    "min_stock_shares": 0.01,
+    "comment": "VERY CONSERVATIVE - for real money trading"
+  },
+  "testing_limits": {
+    "max_order_value": 100000,
+    "max_position_value": 500000,
+    "max_daily_loss": 50000,
+    "max_daily_trades": 100,
+    "max_position_concentration": 0.30,
+    "buying_power_usage": 0.80,
+    "risk_per_trade_gbp": 100,
+    "max_gap_risk_pct": 0.15,
+    "crypto_scaling_factor": 10000,
+    "min_crypto_units": 1,
+    "min_stock_shares": 0.01,
+    "comment": "RELAXED - for paper trading and testing"
+  },
+  "position_limits": {
+    "BTCUSD": {
+      "max_position": 10000,
+      "max_order": 5000,
+      "description": "Scaled x1000 units for paper trading"
+    },
+    "ETHUSD": {
+      "max_position": 100000,
+      "max_order": 50000,
+      "description": "Scaled x1000 units for paper trading"
+    },
+    "SOLUSD": {
+      "max_position": 500000,
+      "max_order": 250000,
+      "description": "Scaled x1000 units for paper trading"
+    },
+    "default_crypto": {
+      "max_position": 100000,
+      "max_order": 50000
+    },
+    "default_stock": {
+      "max_position": 10000,
+      "max_order": 5000
+    }
+  },
+  "monitoring_thresholds": {
+    "slippage_warning_bps": 10,
+    "slippage_critical_bps": 50,
+    "order_timeout_seconds": 300,
+    "partial_fill_timeout_seconds": 60,
+    "price_improvement_target_bps": 5
+  },
+  "algo_limits": {
+    "AggressiveMarketable": {
+      "max_chase_pct": 0.02,
+      "max_slippage_bps": 100,
+      "timeout_seconds": 30
+    },
+    "PatientPegged": {
+      "price_improvement_bps": 10,
+      "max_wait_seconds": 300,
+      "adjustment_frequency_seconds": 30
+    },
+    "AdaptiveMarketable": {
+      "initial_passive_seconds": 30,
+      "aggressive_threshold_seconds": 60,
+      "max_slippage_bps": 50
+    }
+  },
+  "kill_switch": {
+    "enabled": false,
+    "daily_loss_limit": 50000,
+    "consecutive_losses": 5,
+    "error_rate_threshold": 0.20,
+    "manual_override": false
+  },
+  "blocked_symbols": {
+    "symbols": ["BTCUSD", "BTC", "BTCUSDT", "ADAUSD"],
+    "reason": "High-priced crypto causing position sizing issues with fractional quantities, or unsupported by Alpaca",
+    "alternatives": ["DOGEUSD", "SOLUSD", "SHIBUSD", "ETHUSD"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "results": {
+    "MongoDB": "\u2705 REAL - Connected",
+    "Redis": "\u2705 REAL - Connected",
+    "Trading Server": "\u2705 REAL - Running",
+    "Web App": "\u2705 REAL - Healthy",
+    "Alpaca API": "\u2705 REAL - Connected ($156521464.04)",
+    "Order Lifecycle": "\u274c FAKE - Orders never fill (timeout after 120s)",
+    "Order Fills": "\u26a0\ufe0f  SIMULATED - 241 simulated fills, 0 real"
+  },
+  "real": 5,
+  "fake": 1,
+  "partial": 1,
+  "alpaca_working": true,
+  "lifecycle_working": false
+}

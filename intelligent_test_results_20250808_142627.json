@@ -1,0 +1,12 @@
+{
+  "test_time": "2025-08-08T14:26:27.273738",
+  "total_tests": 0,
+  "algorithms_tested": [
+    "MARKETABLE_LIMIT",
+    "VWAP",
+    "ADAPTIVE_NORMAL",
+    "ADAPTIVE_PATIENT",
+    "TWAP"
+  ],
+  "results": []
+}

@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-08-11T19:55:40.349161+00:00",
+  "trades_analyzed": 20,
+  "successful_trades": 20,
+  "fill_rate": 100.0,
+  "net_pnl": -20.15,
+  "commission": 20.0,
+  "algorithms_tested": [
+    "IB_SMART",
+    "IB_PREMARKET",
+    "IB_ADAPTIVE",
+    "IB_PEGGED",
+    "IB_MARKETABLE_LIMIT"
+  ],
+  "session_score": 100.0
+}

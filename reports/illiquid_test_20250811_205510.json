@@ -1,0 +1,181 @@
+{
+  "test_type": "illiquid_stocks",
+  "timestamp": "2025-08-11T20:55:10.173798",
+  "stocks_tested": [
+    "ARCC",
+    "STAG",
+    "PSEC",
+    "MAIN",
+    "GAIN"
+  ],
+  "algorithms_tested": [
+    "IB_MARKETABLE_LIMIT",
+    "IB_ADAPTIVE",
+    "IB_PEGGED",
+    "IB_SMART"
+  ],
+  "total_attempts": 20,
+  "successful": 0,
+  "trades": [
+    {
+      "symbol": "ARCC",
+      "side": "buy",
+      "algo": "IB_MARKETABLE_LIMIT",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:01.283270"
+    },
+    {
+      "symbol": "ARCC",
+      "side": "sell",
+      "algo": "IB_ADAPTIVE",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:04.756808"
+    },
+    {
+      "symbol": "ARCC",
+      "side": "buy",
+      "algo": "IB_PEGGED",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:08.212629"
+    },
+    {
+      "symbol": "ARCC",
+      "side": "sell",
+      "algo": "IB_SMART",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:11.679428"
+    },
+    {
+      "symbol": "STAG",
+      "side": "buy",
+      "algo": "IB_MARKETABLE_LIMIT",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:15.152105"
+    },
+    {
+      "symbol": "STAG",
+      "side": "sell",
+      "algo": "IB_ADAPTIVE",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:18.667000"
+    },
+    {
+      "symbol": "STAG",
+      "side": "buy",
+      "algo": "IB_PEGGED",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:22.127079"
+    },
+    {
+      "symbol": "STAG",
+      "side": "sell",
+      "algo": "IB_SMART",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:25.579086"
+    },
+    {
+      "symbol": "PSEC",
+      "side": "buy",
+      "algo": "IB_MARKETABLE_LIMIT",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:29.066538"
+    },
+    {
+      "symbol": "PSEC",
+      "side": "sell",
+      "algo": "IB_ADAPTIVE",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:32.530844"
+    },
+    {
+      "symbol": "PSEC",
+      "side": "buy",
+      "algo": "IB_PEGGED",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:36.009716"
+    },
+    {
+      "symbol": "PSEC",
+      "side": "sell",
+      "algo": "IB_SMART",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:39.477942"
+    },
+    {
+      "symbol": "MAIN",
+      "side": "buy",
+      "algo": "IB_MARKETABLE_LIMIT",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:42.949415"
+    },
+    {
+      "symbol": "MAIN",
+      "side": "sell",
+      "algo": "IB_ADAPTIVE",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:46.435577"
+    },
+    {
+      "symbol": "MAIN",
+      "side": "buy",
+      "algo": "IB_PEGGED",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:49.881583"
+    },
+    {
+      "symbol": "MAIN",
+      "side": "sell",
+      "algo": "IB_SMART",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:53.325194"
+    },
+    {
+      "symbol": "GAIN",
+      "side": "buy",
+      "algo": "IB_MARKETABLE_LIMIT",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:54:56.794432"
+    },
+    {
+      "symbol": "GAIN",
+      "side": "sell",
+      "algo": "IB_ADAPTIVE",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:55:00.247339"
+    },
+    {
+      "symbol": "GAIN",
+      "side": "buy",
+      "algo": "IB_PEGGED",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:55:03.705621"
+    },
+    {
+      "symbol": "GAIN",
+      "side": "sell",
+      "algo": "IB_SMART",
+      "status": "failed",
+      "error": "usage: intelligent_oracle_cli.py [-h] [--symbol SYMBOL]\n                                 [--num-tests NUM_TESTS] [--algo ALGO]\n                                 [--side {BUY,SELL}] [--quantity QUANTITY",
+      "time": "2025-08-11T20:55:07.168662"
+    }
+  ]
+}

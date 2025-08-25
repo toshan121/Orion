@@ -1,0 +1,19 @@
+{
+  "backtest_config": {
+    "start_date": "2024-01-01T00:00:00",
+    "end_date": "2024-03-31T00:00:00",
+    "initial_cash": 100000,
+    "symbol": "DOGEUSD"
+  },
+  "performance": null,
+  "trades": [
+    {
+      "timestamp": "2024-01-08T00:00:00",
+      "side": "BUY",
+      "quantity": 123238.59061853241,
+      "execution_price": 0.20368693499985427,
+      "slippage_bps": 40.81840951150881,
+      "strategy": "urgent"
+    }
+  ]
+}

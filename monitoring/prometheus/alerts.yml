@@ -1,0 +1,74 @@
+groups:
+- name: orion_trading_alerts
+  rules:
+  - alert: HighRiskViolations
+    expr: increase(orion_risk_violations_total[5m]) > 5
+    for: 0m
+    labels:
+      severity: critical
+    annotations:
+      summary: High number of risk violations detected
+      description: "{{ $value }} risk violations in the last 5 minutes"
+
+  - alert: SlippageExceedsThreshold
+    expr: histogram_quantile(0.95, rate(orion_slippage_bps_bucket[5m])) > 50
+    for: 2m
+    labels:
+      severity: warning
+    annotations:
+      summary: High slippage detected
+      description: "95th percentile slippage is {{ $value }} basis points"
+
+  - alert: OrderProcessingLatencyHigh
+    expr: histogram_quantile(0.95, rate(orion_order_processing_seconds_bucket[5m])) > 10
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: High order processing latency
+      description: "95th percentile order processing time is {{ $value }} seconds"
+
+  - alert: MarketDataStale
+    expr: max(orion_market_data_age_seconds) > 30
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: Stale market data detected
+      description: "Market data is {{ $value }} seconds old"
+
+  - alert: SystemDown
+    expr: up{job="orion-trading"} == 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: Orion trading system is down
+      description: "Trading system has been down for more than 30 seconds"
+
+  - alert: LowFillRate
+    expr: orion_fill_rate < 80
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: Low order fill rate
+      description: "Order fill rate is {{ $value }}%, below 80% threshold"
+
+  - alert: HighOrderFailureRate
+    expr: rate(orion_orders_total{status="error"}[5m]) / rate(orion_orders_total[5m]) * 100 > 10
+    for: 3m
+    labels:
+      severity: critical
+    annotations:
+      summary: High order failure rate
+      description: "Order failure rate is {{ $value }}% over the last 5 minutes"
+
+  - alert: PortfolioValueDrop
+    expr: rate(orion_portfolio_value_usd[5m]) < -1000
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: Rapid portfolio value decline
+      description: "Portfolio value dropping at {{ $value }} USD per minute"

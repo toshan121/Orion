@@ -1,0 +1,169 @@
+{
+  "timestamp": "2025-08-24T21:52:38.591538",
+  "summary": {
+    "total_tests": 8,
+    "passed_tests": 4,
+    "failed_tests": 4,
+    "success_rate": 50.0,
+    "total_duration": 84.97749018669128,
+    "bugs_found": 6,
+    "performance_issues": 2
+  },
+  "test_results": {
+    "Input Validation": {
+      "passed": false,
+      "duration": 2.2283270359039307,
+      "status": "FAILED"
+    },
+    "Risk Management": {
+      "passed": true,
+      "duration": 5.561625719070435,
+      "status": "PASSED"
+    },
+    "Order Monitoring": {
+      "passed": true,
+      "duration": 47.08918023109436,
+      "status": "PASSED"
+    },
+    "Data Flow": {
+      "passed": true,
+      "duration": 6.292895793914795,
+      "status": "PASSED"
+    },
+    "Database Integrity": {
+      "passed": false,
+      "duration": 0.012611150741577148,
+      "status": "FAILED"
+    },
+    "Performance": {
+      "passed": false,
+      "duration": 23.367671012878418,
+      "status": "FAILED"
+    },
+    "Security": {
+      "passed": false,
+      "duration": 0.12526297569274902,
+      "status": "FAILED"
+    },
+    "API Completeness": {
+      "passed": true,
+      "duration": 0.29981184005737305,
+      "status": "PASSED"
+    }
+  },
+  "bugs_found": [
+    {
+      "timestamp": "2025-08-24T21:51:15.831806",
+      "category": "INPUT_VALIDATION",
+      "severity": "HIGH",
+      "description": "Invalid signal accepted: test case 4",
+      "details": {
+        "signal": {
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "signal_strength": "0.5",
+          "urgency": "normal",
+          "strategy_id": "test"
+        },
+        "response": "{\"order_id\":\"ord-20250824-215115-0\",\"status\":\"ERROR\",\"error\":\"{\\\"code\\\":40010001,\\\"message\\\":\\\"qty must be \\\\u003e 0\\\"}\",\"multi_broker_result\":{\"status\":\"MULTI_BROKER_EXECUTED\",\"lean_analysis\":{\"status\":\"EXECUTED\",\"execution_engine\":\"REAL_DOTNET_LEAN\",\"urgency\":\"normal\",\"symbol\":\"BTCUSD\",\"side\":\"BUY\",\"market_data\":{\"bid\":112506.606,\"ask\":112629.7,\"spread\":123.09399999999732,\"data_age_seconds\":18.003,\"is_fresh\":true},\"algorithm\":\"LEAN_VolumeWeightedAveragePriceExecutionModel\",\"execution_price\":112568.1501,\"market_impact\":\"medium\",\"expected_fill\":\"95%\",\"execution_time\":\"5-15 minutes\",\"lean_engine\":true,\"dotnet_precision\":true,\"vwap_strategy\":true,\"timestamp\":\"2025-08-24T20:51:15.615478+00:00\",\"simulation_mode\":false},\"broker_executions\":[{\"broker\":\"alpaca\",\"execution_id\":\"alpaca_exec_20250824_215115\",\"execution_price\":112629.7,\"fees\":50.027296997499995,\"is_real_money\":true,\"status\":\"FILLED\"},{\"broker\":\"simulated\",\"execution_id\":\"sim_exec_20250824_215115\",\"execution_price\":112555.8436,\"fees\":24.997245915515,\"is_real_money\":false,\"status\":\"FILLED\"}],\"total_executions\":2,\"real_money_executions\":1,\"paper_executions\":1}}"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:52:14.788781",
+      "category": "DATA_INTEGRITY",
+      "severity": "HIGH",
+      "description": "Found 25 duplicate order_id entries",
+      "details": {
+        "duplicates": [
+          {
+            "_id": "oracle_1754912636354",
+            "count": 3
+          },
+          {
+            "_id": "oracle_1754912816401",
+            "count": 3
+          },
+          {
+            "_id": "oracle_1754912636355",
+            "count": 3
+          },
+          {
+            "_id": "oracle_1754914102820",
+            "count": 2
+          },
+          {
+            "_id": "oracle_1754911961224",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:52:14.797139",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Collection signals missing indexes",
+      "details": {
+        "missing": [
+          "symbol_1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:52:14.797927",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Collection risk_checks missing indexes",
+      "details": {
+        "missing": [
+          "order_id_1",
+          "symbol_1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:52:14.798667",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Collection order_fills missing indexes",
+      "details": {
+        "missing": [
+          "symbol_1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:52:38.275118",
+      "category": "SECURITY",
+      "severity": "CRITICAL",
+      "description": "Path traversal attack succeeded: /api/signal/../system/health",
+      "details": {
+        "status_code": 200
+      }
+    }
+  ],
+  "performance_issues": [
+    {
+      "timestamp": "2025-08-24T21:52:33.164302",
+      "test": "CONCURRENT_LOAD",
+      "metric": "avg_response_time_seconds",
+      "value": 12.261508905887604,
+      "threshold": 5.0,
+      "severity": "HIGH"
+    },
+    {
+      "timestamp": "2025-08-24T21:52:33.164323",
+      "test": "CONCURRENT_LOAD",
+      "metric": "max_response_time_seconds",
+      "value": 18.36093807220459,
+      "threshold": 15.0,
+      "severity": "MEDIUM"
+    }
+  ],
+  "recommendations": [
+    "Strengthen input validation with more comprehensive edge case testing",
+    "Conduct security audit and implement additional protective measures",
+    "Address all critical bugs immediately before production deployment",
+    "Optimize system performance and investigate memory usage patterns"
+  ]
+}

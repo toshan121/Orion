@@ -1,0 +1,149 @@
+{
+  "confidence_levels": {
+    "excellent": {
+      "min_score": 0.90,
+      "color": "green",
+      "action": "continue",
+      "description": "System performing optimally"
+    },
+    "good": {
+      "min_score": 0.75,
+      "color": "yellow-green",
+      "action": "monitor",
+      "description": "System performing well, minor issues"
+    },
+    "warning": {
+      "min_score": 0.60,
+      "color": "yellow",
+      "action": "review",
+      "description": "System needs attention"
+    },
+    "critical": {
+      "min_score": 0.40,
+      "color": "orange",
+      "action": "investigate",
+      "description": "System has significant issues"
+    },
+    "failure": {
+      "min_score": 0.0,
+      "color": "red",
+      "action": "halt",
+      "description": "System failing, immediate action required"
+    }
+  },
+  "metrics": {
+    "fill_rate": {
+      "excellent": 0.95,
+      "good": 0.85,
+      "warning": 0.70,
+      "critical": 0.50,
+      "weight": 0.25
+    },
+    "slippage": {
+      "excellent": 5,
+      "good": 10,
+      "warning": 20,
+      "critical": 50,
+      "weight": 0.20,
+      "unit": "bps",
+      "inverse": true
+    },
+    "risk_compliance": {
+      "excellent": 1.0,
+      "good": 0.98,
+      "warning": 0.95,
+      "critical": 0.90,
+      "weight": 0.30
+    },
+    "system_latency": {
+      "excellent": 100,
+      "good": 250,
+      "warning": 500,
+      "critical": 1000,
+      "weight": 0.15,
+      "unit": "ms",
+      "inverse": true
+    },
+    "error_rate": {
+      "excellent": 0.01,
+      "good": 0.02,
+      "warning": 0.05,
+      "critical": 0.10,
+      "weight": 0.10,
+      "inverse": true
+    }
+  },
+  "alerts": {
+    "high_slippage": {
+      "threshold_bps": 50,
+      "frequency": "per_order",
+      "channels": ["log", "ui", "email"]
+    },
+    "low_fill_rate": {
+      "threshold_pct": 70,
+      "frequency": "hourly",
+      "channels": ["log", "ui"]
+    },
+    "risk_breach": {
+      "threshold": "any",
+      "frequency": "immediate",
+      "channels": ["log", "ui", "email", "sms"]
+    },
+    "system_error": {
+      "threshold_rate": 0.10,
+      "frequency": "5_minutes",
+      "channels": ["log", "ui", "email"]
+    },
+    "daily_loss": {
+      "threshold_gbp": 5000,
+      "frequency": "immediate",
+      "channels": ["log", "ui", "email", "sms"]
+    }
+  },
+  "ui_display": {
+    "refresh_interval_seconds": 5,
+    "chart_history_minutes": 60,
+    "show_scaled_values": true,
+    "crypto_display_mode": "actual_and_scaled",
+    "decimal_places": {
+      "crypto_actual": 6,
+      "crypto_scaled": 0,
+      "stocks": 2,
+      "prices": 2,
+      "percentages": 2
+    },
+    "dashboard_widgets": [
+      "overall_confidence",
+      "fill_rate",
+      "slippage_chart",
+      "risk_metrics",
+      "recent_orders",
+      "daily_pnl",
+      "position_summary",
+      "alert_log"
+    ]
+  },
+  "scaling_display": {
+    "BTCUSD": {
+      "display_name": "BTC/USD",
+      "scaling_factor": 1000,
+      "actual_unit": "BTC",
+      "scaled_unit": "mBTC",
+      "show_both": true
+    },
+    "ETHUSD": {
+      "display_name": "ETH/USD",
+      "scaling_factor": 1000,
+      "actual_unit": "ETH",
+      "scaled_unit": "mETH",
+      "show_both": true
+    },
+    "SOLUSD": {
+      "display_name": "SOL/USD",
+      "scaling_factor": 1000,
+      "actual_unit": "SOL",
+      "scaled_unit": "mSOL",
+      "show_both": true
+    }
+  }
+}

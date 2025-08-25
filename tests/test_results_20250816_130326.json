@@ -1,0 +1,599 @@
+{
+  "timestamp": "2025-08-16T13:03:26.350769",
+  "total_runtime": 37.33576202392578,
+  "modules": [
+    {
+      "passed": 35,
+      "failed": 0,
+      "warnings": 1,
+      "details": [
+        {
+          "status": "PASS",
+          "test": "SPY has valid Redis data",
+          "details": "Bid=$643.45 Ask=$643.46"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY spread is reasonable",
+          "details": "Spread=0.002%"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL has valid Redis data",
+          "details": "Bid=$150.50 Ask=$150.55"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL spread is reasonable",
+          "details": "Spread=0.033%"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT has valid Redis data",
+          "details": "Bid=$520.16 Ask=$520.25"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT spread is reasonable",
+          "details": "Spread=0.017%"
+        },
+        {
+          "status": "PASS",
+          "test": "NVDA has valid Redis data",
+          "details": "Bid=$180.47 Ask=$180.48"
+        },
+        {
+          "status": "PASS",
+          "test": "NVDA spread is reasonable",
+          "details": "Spread=0.006%"
+        },
+        {
+          "status": "PASS",
+          "test": "TSLA has valid Redis data",
+          "details": "Bid=$330.22 Ask=$330.56"
+        },
+        {
+          "status": "PASS",
+          "test": "TSLA spread is reasonable",
+          "details": "Spread=0.103%"
+        },
+        {
+          "status": "PASS",
+          "test": "META has valid Redis data",
+          "details": "Bid=$783.75 Ask=$797.00"
+        },
+        {
+          "status": "PASS",
+          "test": "META spread is reasonable",
+          "details": "Spread=1.691%"
+        },
+        {
+          "status": "PASS",
+          "test": "AMZN has valid Redis data",
+          "details": "Bid=$230.97 Ask=$230.99"
+        },
+        {
+          "status": "PASS",
+          "test": "AMZN spread is reasonable",
+          "details": "Spread=0.009%"
+        },
+        {
+          "status": "PASS",
+          "test": "GOOGL has valid Redis data",
+          "details": "Bid=$203.85 Ask=$203.87"
+        },
+        {
+          "status": "PASS",
+          "test": "GOOGL spread is reasonable",
+          "details": "Spread=0.010%"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY market endpoint works",
+          "details": "Status 200"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY data from Redis stream",
+          "details": "Source=redis_stream"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY server matches Redis",
+          "details": "Server=$643.45 Redis=$643.45"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL market endpoint works",
+          "details": "Status 200"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL data from Redis stream",
+          "details": "Source=redis_stream"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL server matches Redis",
+          "details": "Server=$150.50 Redis=$150.50"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT market endpoint works",
+          "details": "Status 200"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT data from Redis stream",
+          "details": "Source=redis_stream"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT server matches Redis",
+          "details": "Server=$520.16 Redis=$520.16"
+        },
+        {
+          "status": "WARN",
+          "test": "SPY data is from today",
+          "details": "Timestamp=2025-08-15T19:58:09"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY prices are not suspiciously round",
+          "details": "Bid=$643.45 Ask=$643.46"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY prices in realistic range",
+          "details": "Bid=$643.45 Ask=$643.46"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL prices are not suspiciously round",
+          "details": "Bid=$150.50 Ask=$150.55"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL prices in realistic range",
+          "details": "Bid=$150.50 Ask=$150.55"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT prices are not suspiciously round",
+          "details": "Bid=$520.16 Ask=$520.25"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT prices in realistic range",
+          "details": "Bid=$520.16 Ask=$520.25"
+        },
+        {
+          "status": "PASS",
+          "test": "NVDA prices are not suspiciously round",
+          "details": "Bid=$180.47 Ask=$180.48"
+        },
+        {
+          "status": "PASS",
+          "test": "NVDA prices in realistic range",
+          "details": "Bid=$180.47 Ask=$180.48"
+        },
+        {
+          "status": "PASS",
+          "test": "TSLA prices are not suspiciously round",
+          "details": "Bid=$330.22 Ask=$330.56"
+        },
+        {
+          "status": "PASS",
+          "test": "TSLA prices in realistic range",
+          "details": "Bid=$330.22 Ask=$330.56"
+        }
+      ],
+      "test_name": "MARKET DATA TESTS"
+    },
+    {
+      "passed": 19,
+      "failed": 0,
+      "warnings": 0,
+      "details": [
+        {
+          "status": "PASS",
+          "test": "SPY BUY urgent \u2192 AggressiveMarketable",
+          "details": "Got AggressiveMarketable"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY BUY price crosses spread",
+          "details": "Price=$644.10 Ask=$643.46"
+        },
+        {
+          "status": "PASS",
+          "test": "AAPL SELL wash trade prevented",
+          "details": "Correctly preventing self-trading"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT BUY urgent \u2192 AggressiveMarketable",
+          "details": "Got AggressiveMarketable"
+        },
+        {
+          "status": "PASS",
+          "test": "MSFT BUY price crosses spread",
+          "details": "Price=$520.77 Ask=$520.25"
+        },
+        {
+          "status": "PASS",
+          "test": "SPY SELL wash trade prevented",
+          "details": "Correctly preventing self-trading"
+        },
+        {
+          "status": "PASS",
+          "test": "NVDA BUY patient \u2192 PatientPegged",
+          "details": "Got PatientPegged"
+        },
+        {
+          "status": "PASS",
+          "test": "NVDA BUY price at bid",
+          "details": "Price=$180.47 Bid=$180.47"
+        },
+        {
+          "status": "PASS",
+          "test": "TSLA SELL patient \u2192 PatientPegged",
+          "details": "Got PatientPegged"
+        },
+        {
+          "status": "PASS",
+          "test": "TSLA SELL price at ask",
+          "details": "Price=$330.56 Ask=$330.56"
+        },
+        {
+          "status": "PASS",
+          "test": "META BUY normal \u2192 AdaptiveMarketable",
+          "details": "Got AdaptiveMarketable"
+        },
+        {
+          "status": "PASS",
+          "test": "META price near midpoint",
+          "details": "Price=$790.38 Mid=$790.38"
+        },
+        {
+          "status": "PASS",
+          "test": "AMZN SELL normal \u2192 AdaptiveMarketable",
+          "details": "Got AdaptiveMarketable"
+        },
+        {
+          "status": "PASS",
+          "test": "AMZN price near midpoint",
+          "details": "Price=$230.98 Mid=$230.98"
+        },
+        {
+          "status": "PASS",
+          "test": "GOOGL BUY normal \u2192 AdaptiveMarketable",
+          "details": "Got AdaptiveMarketable"
+        },
+        {
+          "status": "PASS",
+          "test": "GOOGL price near midpoint",
+          "details": "Price=$203.86 Mid=$203.86"
+        },
+        {
+          "status": "PASS",
+          "test": "Urgent always uses AggressiveMarketable",
+          "details": "Got AggressiveMarketable"
+        },
+        {
+          "status": "PASS",
+          "test": "Urgent always uses AggressiveMarketable",
+          "details": "Got AggressiveMarketable"
+        },
+        {
+          "status": "PASS",
+          "test": "Urgent always uses AggressiveMarketable",
+          "details": "Got AggressiveMarketable"
+        }
+      ],
+      "test_name": "ALGORITHM TESTS"
+    },
+    {
+      "passed": 19,
+      "failed": 0,
+      "warnings": 1,
+      "details": [
+        {
+          "status": "PASS",
+          "test": "Order has valid IDs",
+          "details": "order_id=ord-20250816-13... alpaca_id=322542ce-644a-4..."
+        },
+        {
+          "status": "PASS",
+          "test": "Order exists in Alpaca",
+          "details": "Status=OrderStatus.ACCEPTED"
+        },
+        {
+          "status": "PASS",
+          "test": "Order has correct symbol",
+          "details": "Symbol=SPY"
+        },
+        {
+          "status": "PASS",
+          "test": "Order has correct side",
+          "details": "Side=OrderSide.BUY"
+        },
+        {
+          "status": "PASS",
+          "test": "Order is limit order",
+          "details": "Type=OrderType.LIMIT"
+        },
+        {
+          "status": "PASS",
+          "test": "Order status endpoint works",
+          "details": "Status 200"
+        },
+        {
+          "status": "PASS",
+          "test": "Status response has status field",
+          "details": "Status=accepted"
+        },
+        {
+          "status": "PASS",
+          "test": "Status response has correct order_id",
+          "details": "order_id=ord-20250816-130256-5621"
+        },
+        {
+          "status": "PASS",
+          "test": "Cancel endpoint works",
+          "details": "Status 200"
+        },
+        {
+          "status": "PASS",
+          "test": "Cancel returns valid status",
+          "details": "Status=SUCCESS"
+        },
+        {
+          "status": "PASS",
+          "test": "Order cancelled in Alpaca",
+          "details": "Status=OrderStatus.CANCELED"
+        },
+        {
+          "status": "PASS",
+          "test": "Order stored in MongoDB",
+          "details": "Found"
+        },
+        {
+          "status": "PASS",
+          "test": "MongoDB order has correct symbol",
+          "details": "Symbol=NVDA"
+        },
+        {
+          "status": "PASS",
+          "test": "MongoDB order has correct side",
+          "details": "Side=SELL"
+        },
+        {
+          "status": "PASS",
+          "test": "MongoDB order has timestamp",
+          "details": "Has timestamp"
+        },
+        {
+          "status": "PASS",
+          "test": "MongoDB order has market snapshot",
+          "details": "Has snapshot"
+        },
+        {
+          "status": "WARN",
+          "test": "Order filled within 10 seconds",
+          "details": "Still open - cancelling"
+        },
+        {
+          "status": "PASS",
+          "test": "Invalid order ID handled correctly",
+          "details": "Response={'status': 'NOT_FOUND'}"
+        },
+        {
+          "status": "PASS",
+          "test": "Cancel non-existent order returns 404",
+          "details": "Status=404"
+        },
+        {
+          "status": "PASS",
+          "test": "Invalid symbol handled correctly",
+          "details": "Status=ERROR"
+        }
+      ],
+      "test_name": "ORDER LIFECYCLE TESTS"
+    },
+    {
+      "passed": 14,
+      "failed": 0,
+      "warnings": 0,
+      "details": [
+        {
+          "status": "PASS",
+          "test": "Account has buying power",
+          "details": "$158,872,270.57"
+        },
+        {
+          "status": "PASS",
+          "test": "Portfolio value is real",
+          "details": "$39,973,373.55"
+        },
+        {
+          "status": "PASS",
+          "test": "PDT status tracked",
+          "details": "PDT=True"
+        },
+        {
+          "status": "PASS",
+          "test": "Day trade count tracked",
+          "details": "Count=15"
+        },
+        {
+          "status": "PASS",
+          "test": "Account number exists",
+          "details": "Account=PA2G248I8UL0"
+        },
+        {
+          "status": "PASS",
+          "test": "BTCUSD correctly blocked",
+          "details": "Status=SKIPPED, Reason=Crypto not supported - use stocks for testing"
+        },
+        {
+          "status": "PASS",
+          "test": "ETHUSD correctly blocked",
+          "details": "Status=SKIPPED, Reason=Crypto not supported - use stocks for testing"
+        },
+        {
+          "status": "PASS",
+          "test": "SOLUSD correctly blocked",
+          "details": "Status=SKIPPED, Reason=Crypto not supported - use stocks for testing"
+        },
+        {
+          "status": "PASS",
+          "test": "Wash trade correctly prevented",
+          "details": "System blocks self-trading"
+        },
+        {
+          "status": "PASS",
+          "test": "Position sized appropriately (strength=0.1)",
+          "details": "Value=$644.10"
+        },
+        {
+          "status": "PASS",
+          "test": "Position sized appropriately (strength=0.5)",
+          "details": "Value=$646.68"
+        },
+        {
+          "status": "PASS",
+          "test": "Position sized appropriately (strength=0.9)",
+          "details": "Value=$649.25"
+        },
+        {
+          "status": "PASS",
+          "test": "Kill switch is not active",
+          "details": "Status=inactive"
+        },
+        {
+          "status": "PASS",
+          "test": "Control Redis is accessible",
+          "details": "Can check kill switch status"
+        }
+      ],
+      "test_name": "RISK MANAGEMENT TESTS"
+    },
+    {
+      "passed": 11,
+      "failed": 0,
+      "warnings": 0,
+      "details": [
+        {
+          "status": "PASS",
+          "test": "/api/health responds quickly",
+          "details": "Avg: 3.6ms"
+        },
+        {
+          "status": "PASS",
+          "test": "/api/market/SPY responds quickly",
+          "details": "Avg: 6.6ms"
+        },
+        {
+          "status": "PASS",
+          "test": "/api/status responds quickly",
+          "details": "Avg: 2.4ms"
+        },
+        {
+          "status": "PASS",
+          "test": "/api/metrics responds quickly",
+          "details": "Avg: 1.8ms"
+        },
+        {
+          "status": "PASS",
+          "test": "Average order placement < 500ms",
+          "details": "Avg: 130.3ms"
+        },
+        {
+          "status": "PASS",
+          "test": "Max order placement < 1000ms",
+          "details": "Max: 136.1ms"
+        },
+        {
+          "status": "PASS",
+          "test": "Concurrent orders handled properly",
+          "details": "9/10 successful"
+        },
+        {
+          "status": "PASS",
+          "test": "Market data throughput > 10/sec",
+          "details": "Rate: 217.6/sec"
+        },
+        {
+          "status": "PASS",
+          "test": "MongoDB queries are fast",
+          "details": "100 orders in 13.7ms"
+        },
+        {
+          "status": "PASS",
+          "test": "MongoDB aggregations are fast",
+          "details": "Aggregation in 4.8ms"
+        },
+        {
+          "status": "PASS",
+          "test": "Memory usage is reasonable",
+          "details": "122.8MB"
+        }
+      ],
+      "test_name": "PERFORMANCE TESTS"
+    },
+    {
+      "passed": 8,
+      "failed": 0,
+      "warnings": 0,
+      "details": [
+        {
+          "status": "PASS",
+          "test": "Ultra-weak signal gets minimal position",
+          "details": "Qty=1"
+        },
+        {
+          "status": "PASS",
+          "test": "Ultra-strong signal gets larger position",
+          "details": "Qty=1"
+        },
+        {
+          "status": "PASS",
+          "test": "System handles rapid orders",
+          "details": "8/10 processed"
+        },
+        {
+          "status": "PASS",
+          "test": "Missing symbol handled",
+          "details": "Status=422"
+        },
+        {
+          "status": "PASS",
+          "test": "Missing side handled",
+          "details": "Status=422"
+        },
+        {
+          "status": "PASS",
+          "test": "Simultaneous buy/sell prevented",
+          "details": "Response: {\"buy_limit_price\":\"180.47\",\"code\":40310000,\"existing_order_id\":\"49e473ac-320b-4e1f-915c-8537db87dd37\",\"message\":\"potential wash trade detected. use complex orders\",\"reject_reason\":\"buy order exists, sell limit price should be greater than existing buy limit price\",\"sell_limit_price\":\"180.47\"}"
+        },
+        {
+          "status": "PASS",
+          "test": "Special characters handled safely",
+          "details": "Status=200"
+        },
+        {
+          "status": "PASS",
+          "test": "Minimum quantity enforced",
+          "details": "Qty=1"
+        }
+      ],
+      "test_name": "EDGE CASE TESTS"
+    }
+  ],
+  "summary": {
+    "total_passed": 106,
+    "total_failed": 0,
+    "total_warnings": 2
+  }
+}

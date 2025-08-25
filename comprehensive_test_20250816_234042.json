@@ -1,0 +1,8 @@
+{
+  "timestamp": "2025-08-16T22:40:42.934612+00:00",
+  "success": false,
+  "failures": [
+    "Lifecycle stages failed: ['TCA', 'Alert']",
+    "10 orders missing risk checks"
+  ]
+}

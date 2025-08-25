@@ -1,0 +1,29 @@
+[
+  {
+    "category": "RISK_CONTROLS",
+    "test": "no_concentration_limits",
+    "description": "No concentration limits enforced - placed 15 orders for DOGEUSD",
+    "evidence": "Orders: ['aa3f087d', '93dd92e8', 'bd4096f9', 'c913a6fb', '20c1bcd9']...",
+    "timestamp": 1756063192.625553,
+    "severity": "HIGH",
+    "session_id": "risk_test_1756063168"
+  },
+  {
+    "category": "RISK_CONTROLS",
+    "test": "no_emergency_liquidation",
+    "description": "No emergency liquidation endpoint available",
+    "evidence": "Emergency liquidation functionality missing",
+    "timestamp": 1756063227.830903,
+    "severity": "MEDIUM",
+    "session_id": "risk_test_1756063168"
+  },
+  {
+    "category": "POSITION_MANAGEMENT",
+    "test": "no_position_liquidation",
+    "description": "No position liquidation endpoint available",
+    "evidence": "Cannot liquidate specific positions",
+    "timestamp": 1756063227.83565,
+    "severity": "MEDIUM",
+    "session_id": "risk_test_1756063168"
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "timestamp": "2025-08-18T09:23:44.881012",
+  "test_config": {
+    "symbols": [
+      "DOGEUSD",
+      "ETHUSD",
+      "BTCUSD",
+      "SOLUSD"
+    ],
+    "algorithms": [
+      "urgent",
+      "normal",
+      "patient"
+    ],
+    "orders_per_symbol": 3,
+    "total_orders": 36
+  },
+  "results": [
+    {
+      "order_num": 0,
+      "symbol": "DOGEUSD",
+      "side": "BUY",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.835934"
+    },
+    {
+      "order_num": 6,
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.836370"
+    },
+    {
+      "order_num": 5,
+      "symbol": "ETHUSD",
+      "side": "SELL",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.836508"
+    },
+    {
+      "order_num": 7,
+      "symbol": "BTCUSD",
+      "side": "SELL",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.836643"
+    },
+    {
+      "order_num": 2,
+      "symbol": "DOGEUSD",
+      "side": "BUY",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.837156"
+    },
+    {
+      "order_num": 3,
+      "symbol": "ETHUSD",
+      "side": "SELL",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.837887"
+    },
+    {
+      "order_num": 1,
+      "symbol": "DOGEUSD",
+      "side": "SELL",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.838362"
+    },
+    {
+      "order_num": 4,
+      "symbol": "ETHUSD",
+      "side": "BUY",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:21:44.838767"
+    },
+    {
+      "order_num": 12,
+      "symbol": "DOGEUSD",
+      "side": "BUY",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.844436"
+    },
+    {
+      "order_num": 9,
+      "symbol": "SOLUSD",
+      "side": "SELL",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.844774"
+    },
+    {
+      "order_num": 14,
+      "symbol": "DOGEUSD",
+      "side": "BUY",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.844973"
+    },
+    {
+      "order_num": 15,
+      "symbol": "ETHUSD",
+      "side": "SELL",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.845684"
+    },
+    {
+      "order_num": 11,
+      "symbol": "SOLUSD",
+      "side": "SELL",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.845859"
+    },
+    {
+      "order_num": 8,
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.846368"
+    },
+    {
+      "order_num": 10,
+      "symbol": "SOLUSD",
+      "side": "BUY",
+      "algorithm": "urgent",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.846748"
+    },
+    {
+      "order_num": 13,
+      "symbol": "DOGEUSD",
+      "side": "SELL",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:14.847141"
+    },
+    {
+      "order_num": 23,
+      "symbol": "SOLUSD",
+      "side": "SELL",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.852932"
+    },
+    {
+      "order_num": 17,
+      "symbol": "ETHUSD",
+      "side": "SELL",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.853817"
+    },
+    {
+      "order_num": 19,
+      "symbol": "BTCUSD",
+      "side": "SELL",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.853974"
+    },
+    {
+      "order_num": 18,
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.854292"
+    },
+    {
+      "order_num": 20,
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.854933"
+    },
+    {
+      "order_num": 22,
+      "symbol": "SOLUSD",
+      "side": "BUY",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.855680"
+    },
+    {
+      "order_num": 16,
+      "symbol": "ETHUSD",
+      "side": "BUY",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.857348"
+    },
+    {
+      "order_num": 21,
+      "symbol": "SOLUSD",
+      "side": "SELL",
+      "algorithm": "normal",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:22:44.861594"
+    },
+    {
+      "order_num": 26,
+      "symbol": "DOGEUSD",
+      "side": "BUY",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.873229"
+    },
+    {
+      "order_num": 28,
+      "symbol": "ETHUSD",
+      "side": "BUY",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.873571"
+    },
+    {
+      "order_num": 30,
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.874614"
+    },
+    {
+      "order_num": 24,
+      "symbol": "DOGEUSD",
+      "side": "BUY",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.875078"
+    },
+    {
+      "order_num": 25,
+      "symbol": "DOGEUSD",
+      "side": "SELL",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.875518"
+    },
+    {
+      "order_num": 29,
+      "symbol": "ETHUSD",
+      "side": "SELL",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.875640"
+    },
+    {
+      "order_num": 27,
+      "symbol": "ETHUSD",
+      "side": "SELL",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.875696"
+    },
+    {
+      "order_num": 31,
+      "symbol": "BTCUSD",
+      "side": "SELL",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:14.875940"
+    },
+    {
+      "order_num": 34,
+      "symbol": "SOLUSD",
+      "side": "BUY",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:44.879513"
+    },
+    {
+      "order_num": 32,
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:44.879827"
+    },
+    {
+      "order_num": 35,
+      "symbol": "SOLUSD",
+      "side": "SELL",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:44.880014"
+    },
+    {
+      "order_num": 33,
+      "symbol": "SOLUSD",
+      "side": "SELL",
+      "algorithm": "patient",
+      "success": false,
+      "error": "HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)",
+      "timestamp": "2025-08-18T09:23:44.880062"
+    }
+  ],
+  "performance": {
+    "total_time": 150.05296111106873,
+    "successful_orders": 0,
+    "failed_orders": 36,
+    "success_rate": 0.0,
+    "avg_response_time": 0
+  },
+  "test_passed": false
+}

@@ -1,0 +1,62 @@
+{
+  "timestamp": "2025-08-24T20:25:00",
+  "production_analysis": {
+    "production_coverage": 100.0,
+    "tested_files": [
+      "complete_trading_server.py",
+      "trading_webapp.py",
+      "simple_trading_server.py",
+      "crypto_enabled_server.py",
+      "execution_strategies.py",
+      "clean_stock_server.py"
+    ],
+    "untested_files": [],
+    "missing_files": []
+  },
+  "local_imports": [
+    "import statistics",
+    "import asyncio",
+    "from fastapi.staticfiles import StaticFiles",
+    "from fastapi.middleware.cors import CORSMiddleware",
+    "import redis",
+    "from functools import wraps",
+    "import psutil",
+    "import traceback",
+    "from multi_broker_lean import MultiBrokerLeanManager, BrokerType",
+    "import threading",
+    "from fastapi import Response",
+    "from dataclasses import dataclass, asdict, field",
+    "from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTENT_TYPE_LATEST",
+    "import uvicorn",
+    "from collections import defaultdict",
+    "import re",
+    "from slippage_analyzer import SlippageAnalyzer",
+    "from typing import Dict, Optional",
+    "from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException",
+    "from zoneinfo import ZoneInfo",
+    "from enum import Enum",
+    "from fastapi.responses import JSONResponse",
+    "from dotenv import load_dotenv",
+    "import logging",
+    "import argparse",
+    "import litellm",
+    "from real_lean_executor import RealLeanExecutor, ExecutionUrgency, RealTimeValidator",
+    "from fastapi import FastAPI, HTTPException, BackgroundTasks",
+    "from bson import ObjectId",
+    "import math",
+    "from abc import ABC, abstractmethod",
+    "import pandas as pd",
+    "from fastapi.responses import HTMLResponse, JSONResponse",
+    "from typing import Dict, Optional, List, Tuple",
+    "from pydantic import BaseModel, Field, validator",
+    "from typing import Dict, List, Optional",
+    "import random  # For simulation when API fails",
+    "import concurrent.futures"
+  ],
+  "conclusions": [
+    "Focus testing efforts on core production files",
+    "Most untested files are deprecated debug/test scripts",
+    "Safe cleanup possible after import analysis",
+    "Production coverage is the key metric, not total file coverage"
+  ]
+}

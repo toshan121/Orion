@@ -1,0 +1,26 @@
+EMERGENCY KILL ALL EXECUTED AT 2025-08-08 03:25:22.667342
+Total orders: 19
+Cancelled: 0
+Failed: 19
+Remaining active: 19
+
+ACTIVE ORDERS THAT NEED MANUAL ATTENTION:
+Order 36: Submitted
+Order 37: Submitted
+Order 38: Submitted
+Order 34: PreSubmitted
+Order 35: Submitted
+Order 44: PreSubmitted
+Order 45: PreSubmitted
+Order 46: Submitted
+Order 47: Submitted
+Order 40: Submitted
+Order 41: Submitted
+Order 42: Submitted
+Order 43: Submitted
+Order 52: Submitted
+Order 53: PreSubmitted
+Order 48: Submitted
+Order 49: Submitted
+Order 50: Submitted
+Order 51: PreSubmitted

@@ -1,0 +1,12 @@
+strategy,liquidity,tests,successful,success_rate,avg_fill_qty,avg_commission,avg_exec_time,avg_fill_rate
+ADAPTIVE_NORMAL,liquid,1,1,1.0,2.0,1.0,3.31,100.0
+ADAPTIVE_PATIENT,liquid,1,0,0.0,0.0,0.0,63.04,0.0
+ADAPTIVE_URGENT,illiquid,1,0,0.0,0.0,0.0,63.07,0.0
+MARKETABLE_LIMIT,illiquid,2,0,0.0,0.0,0.0,63.07,0.0
+MARKETABLE_LIMIT,liquid,2,2,1.0,1.0,1.0,3.47,100.0
+PEGGED,illiquid,2,0,0.0,0.0,0.0,62.16,0.0
+PEGGED,liquid,3,1,0.33,0.33,0.33,42.8,33.33
+PEGGED,medium,2,0,0.0,0.0,0.0,62.17,0.0
+TWAP,illiquid,1,1,1.0,2.0,0.45,3.31,100.0
+TWAP,liquid,1,0,0.0,0.0,0.0,63.02,0.0
+VWAP,liquid,1,1,1.0,5.0,1.0,3.31,100.0

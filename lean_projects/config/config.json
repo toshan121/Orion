@@ -1,0 +1,21 @@
+{
+  "environment": "backtesting",
+  "algorithm-type-name": "OrionTradingAlgorithm",
+  "algorithm-language": "Python",
+  "algorithm-location": "/Users/toshan/PycharmProjects/Orion/lean_projects/algorithms/orion_trading_algorithm.py",
+  "data-folder": "/Users/toshan/PycharmProjects/Orion/lean_projects/data",
+  "cache-location": "/Users/toshan/PycharmProjects/Orion/lean_projects/cache",
+  "debugging": true,
+  "debugging-method": "PTVSD",
+  "log-handler": "FileLogHandler",
+  "messaging-handler": "QuantConnect.Messaging.StreamingMessageHandler",
+  "job-queue-handler": "FileJobQueueHandler",
+  "api-handler": "FileApiHandler",
+  "map-file-provider": "LocalDiskMapFileProvider",
+  "factor-file-provider": "LocalDiskFactorFileProvider",
+  "data-provider": "DefaultDataProvider",
+  "alpha-handler": "DefaultAlphaHandler",
+  "data-channel-provider": "DataChannelProvider",
+  "object-store": "LocalObjectStore",
+  "data-permission-manager": "DataPermissionManager"
+}

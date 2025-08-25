@@ -1,0 +1,170 @@
+{
+  "timestamp": "2025-08-24T22:39:33.672397",
+  "summary": {
+    "total_checks": 16,
+    "passed_checks": 11,
+    "warnings": 1,
+    "critical_issues": 4,
+    "success_rate": 68.75,
+    "readiness_level": "MAJOR_ISSUES",
+    "readiness_status": "\ud83d\udea8 MAJOR ISSUES - Extensive fixes required"
+  },
+  "validation_results": {
+    "config_alpaca_api_key": {
+      "check": "config_alpaca_api_key",
+      "status": "FAIL",
+      "details": "ALPACA_API_KEY missing",
+      "timestamp": "2025-08-24T22:39:31.104013",
+      "severity": "critical"
+    },
+    "config_alpaca_secret_key": {
+      "check": "config_alpaca_secret_key",
+      "status": "FAIL",
+      "details": "ALPACA_SECRET_KEY missing",
+      "timestamp": "2025-08-24T22:39:31.104017",
+      "severity": "critical"
+    },
+    "config_mongo_connection_string": {
+      "check": "config_mongo_connection_string",
+      "status": "FAIL",
+      "details": "MONGO_CONNECTION_STRING missing",
+      "timestamp": "2025-08-24T22:39:31.104020",
+      "severity": "critical"
+    },
+    "config_file_requirements.txt": {
+      "check": "config_file_requirements.txt",
+      "status": "PASS",
+      "details": "requirements.txt present",
+      "timestamp": "2025-08-24T22:39:31.104027",
+      "severity": "info"
+    },
+    "config_file_CLAUDE.md": {
+      "check": "config_file_CLAUDE.md",
+      "status": "PASS",
+      "details": "CLAUDE.md present",
+      "timestamp": "2025-08-24T22:39:31.104032",
+      "severity": "info"
+    },
+    "main_server_health": {
+      "check": "main_server_health",
+      "status": "PASS",
+      "details": "Main trading server is healthy",
+      "timestamp": "2025-08-24T22:39:31.221749",
+      "severity": "info"
+    },
+    "webapp_accessible": {
+      "check": "webapp_accessible",
+      "status": "FAIL",
+      "details": "Cannot access webapp: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x105d33c10>: Failed to establish a new connection: [Errno 61] Connection refused'))",
+      "timestamp": "2025-08-24T22:39:31.223982",
+      "severity": "info"
+    },
+    "signal_processing": {
+      "check": "signal_processing",
+      "status": "PASS",
+      "details": "Signal processing endpoint working",
+      "timestamp": "2025-08-24T22:39:32.611114",
+      "severity": "info"
+    },
+    "kill_switch": {
+      "check": "kill_switch",
+      "status": "PASS",
+      "details": "Kill switch properly blocks orders",
+      "timestamp": "2025-08-24T22:39:33.284005",
+      "severity": "info"
+    },
+    "data_positions": {
+      "check": "data_positions",
+      "status": "PASS",
+      "details": "positions endpoint working",
+      "timestamp": "2025-08-24T22:39:33.290304",
+      "severity": "info"
+    },
+    "data_active_orders": {
+      "check": "data_active_orders",
+      "status": "PASS",
+      "details": "active_orders endpoint working",
+      "timestamp": "2025-08-24T22:39:33.336667",
+      "severity": "info"
+    },
+    "data_portfolio_summary": {
+      "check": "data_portfolio_summary",
+      "status": "PASS",
+      "details": "portfolio_summary endpoint working",
+      "timestamp": "2025-08-24T22:39:33.340955",
+      "severity": "info"
+    },
+    "monitoring_metrics": {
+      "check": "monitoring_metrics",
+      "status": "PASS",
+      "details": "System monitoring data available",
+      "timestamp": "2025-08-24T22:39:33.448136",
+      "severity": "info"
+    },
+    "security_path_traversal": {
+      "check": "security_path_traversal",
+      "status": "FAIL",
+      "details": "Path traversal vulnerability detected",
+      "timestamp": "2025-08-24T22:39:33.557722",
+      "severity": "critical"
+    },
+    "security_error_handling": {
+      "check": "security_error_handling",
+      "status": "PASS",
+      "details": "Proper error handling",
+      "timestamp": "2025-08-24T22:39:33.562751",
+      "severity": "info"
+    },
+    "performance_response_time": {
+      "check": "performance_response_time",
+      "status": "PASS",
+      "details": "Good response time: 0.11s",
+      "timestamp": "2025-08-24T22:39:33.672221",
+      "severity": "info"
+    }
+  },
+  "critical_issues": [
+    {
+      "check": "config_alpaca_api_key",
+      "status": "FAIL",
+      "details": "ALPACA_API_KEY missing",
+      "timestamp": "2025-08-24T22:39:31.104013",
+      "severity": "critical"
+    },
+    {
+      "check": "config_alpaca_secret_key",
+      "status": "FAIL",
+      "details": "ALPACA_SECRET_KEY missing",
+      "timestamp": "2025-08-24T22:39:31.104017",
+      "severity": "critical"
+    },
+    {
+      "check": "config_mongo_connection_string",
+      "status": "FAIL",
+      "details": "MONGO_CONNECTION_STRING missing",
+      "timestamp": "2025-08-24T22:39:31.104020",
+      "severity": "critical"
+    },
+    {
+      "check": "security_path_traversal",
+      "status": "FAIL",
+      "details": "Path traversal vulnerability detected",
+      "timestamp": "2025-08-24T22:39:33.557722",
+      "severity": "critical"
+    }
+  ],
+  "warnings": [
+    {
+      "check": "webapp_accessible",
+      "status": "FAIL",
+      "details": "Cannot access webapp: HTTPConnectionPool(host='localhost', port=8080): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x105d33c10>: Failed to establish a new connection: [Errno 61] Connection refused'))",
+      "timestamp": "2025-08-24T22:39:31.223982",
+      "severity": "info"
+    }
+  ],
+  "recommendations": [
+    "Fix all critical issues before production deployment",
+    "Improve system reliability before go-live"
+  ],
+  "production_ready": false
+}

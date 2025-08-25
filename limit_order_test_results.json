@@ -1,0 +1,11 @@
+{
+  "timestamp": "2025-08-17T18:09:41.840658+00:00",
+  "tests": {
+    "Normal Limit Placement": "PASSED",
+    "Patient Passive Placement": "ERROR: {\"code\":42210000,\"message\":\"order is already in \\\"filled\\\" state\"}",
+    "Cancel and Replace": "FAILED",
+    "Urgent Chase Behavior": "PASSED",
+    "Timeout Behavior": "PASSED",
+    "Wash Trade Prevention": "FAILED"
+  }
+}

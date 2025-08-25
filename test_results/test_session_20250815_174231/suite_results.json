@@ -1,0 +1,49 @@
+{
+  "session_id": "test_session_20250815_174231",
+  "start_time": "2025-08-15 17:42:31.339639",
+  "end_time": "2025-08-15 17:42:43.071612",
+  "total_tests_run": 0,
+  "successful_tests": 0,
+  "failed_tests": 0,
+  "llm_validations_requested": 0,
+  "llm_validations_completed": 0,
+  "llm_approvals_received": 0,
+  "llm_rejections_received": 0,
+  "average_validation_score": 0.0,
+  "aggressive_marketable_results": {
+    "tests_run": 0,
+    "validations_completed": 0,
+    "approval_rate": 0.0,
+    "average_score": 0.0,
+    "key_strengths": [],
+    "areas_for_improvement": [],
+    "assessment": "NO_DATA"
+  },
+  "patient_pegged_results": {
+    "tests_run": 0,
+    "validations_completed": 0,
+    "approval_rate": 0.0,
+    "average_score": 0.0,
+    "key_strengths": [],
+    "areas_for_improvement": [],
+    "assessment": "NO_DATA"
+  },
+  "adaptive_marketable_results": {
+    "tests_run": 0,
+    "validations_completed": 0,
+    "approval_rate": 0.0,
+    "average_score": 0.0,
+    "key_strengths": [],
+    "areas_for_improvement": [],
+    "assessment": "NO_DATA"
+  },
+  "suite_approved": false,
+  "critical_issues": [],
+  "recommendations": [
+    "Overall algorithm performance could be improved",
+    "Review algorithm selection logic for edge cases",
+    "Continue monitoring algorithm performance in production",
+    "Regular validation testing recommended",
+    "Consider implementing additional edge case handling"
+  ]
+}

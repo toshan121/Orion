@@ -1,0 +1,44 @@
+[
+  {
+    "algorithm": "Aggressive",
+    "urgency": "urgent",
+    "symbol": "BTCUSD",
+    "order_id": "ord-20250816-182452-9",
+    "success": true,
+    "stages": {
+      "order": true,
+      "risk_check": true,
+      "tca": true,
+      "alert": true
+    },
+    "error": null
+  },
+  {
+    "algorithm": "Adaptive",
+    "urgency": "normal",
+    "symbol": "ETHUSD",
+    "order_id": "ord-20250816-182458-5",
+    "success": true,
+    "stages": {
+      "order": true,
+      "risk_check": true,
+      "tca": true,
+      "alert": true
+    },
+    "error": null
+  },
+  {
+    "algorithm": "Patient",
+    "urgency": "patient",
+    "symbol": "SOLUSD",
+    "order_id": "ord-20250816-182503-9",
+    "success": true,
+    "stages": {
+      "order": true,
+      "risk_check": true,
+      "tca": true,
+      "alert": true
+    },
+    "error": null
+  }
+]

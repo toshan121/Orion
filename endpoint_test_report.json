@@ -1,0 +1,33 @@
+{
+  "passed": [
+    "/api/market/BTCUSD",
+    "/api/signal",
+    "/api/order",
+    "/api/order/{order_id}",
+    "/api/order/{order_id}/cancel",
+    "/api/risk/status",
+    "/api/kill/status",
+    "/api/tca/recent",
+    "/api/alerts",
+    "/api/account",
+    "/api/status",
+    "/test/connections",
+    "/test/risk",
+    "/test/sor",
+    "/test/tca"
+  ],
+  "failed": [],
+  "endpoints_tested": 15,
+  "coverage": {
+    "total_endpoints": 17,
+    "tested_endpoints": 15,
+    "passed": 15,
+    "failed": 0,
+    "coverage_percentage": 88.23529411764706,
+    "untested": [
+      "/api/market/{symbol}",
+      "/api/kill",
+      "/api/kill/deactivate"
+    ]
+  }
+}

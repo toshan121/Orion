@@ -1,0 +1,26 @@
+{
+  "name": "orion",
+  "version": "1.0.0",
+  "description": "[![Status](https://img.shields.io/badge/Status-Production%20Ready-green)](https://github.com/user/orion-trading) [![Tests](https://img.shields.io/badge/Tests-100%25%20Pass-green)](./tests) [![Components](https://img.shields.io/badge/Components-10-blue)](#components) [![Endpoints](https://img.shields.io/badge/API%20Endpoints-45+-blue)](#api-endpoints)",
+  "main": "index.js",
+  "directories": {
+    "example": "example",
+    "lib": "lib",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "playwright": "^1.55.0"
+  },
+  "dependencies": {
+    "fsevents": "^2.3.2",
+    "playwright-core": "^1.55.0"
+  }
+}

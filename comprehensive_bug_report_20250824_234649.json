@@ -1,0 +1,87 @@
+{
+  "timestamp": "2025-08-24T23:46:49.311557",
+  "summary": {
+    "total_tests": 6,
+    "passed_tests": 6,
+    "failed_tests": 0,
+    "total_duration": 36.183712005615234,
+    "bugs_found": 4,
+    "performance_issues": 0,
+    "success_rate": 100.0
+  },
+  "test_results": {
+    "Input Validation": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Concurrent Load": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Security Vulnerabilities": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "API Coverage": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Risk Management": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Memory Leaks": {
+      "status": "PASSED",
+      "duration": 0
+    }
+  },
+  "bugs_found": [
+    {
+      "timestamp": "2025-08-24T23:46:13.142510",
+      "category": "STABILITY",
+      "severity": "MEDIUM",
+      "description": "Exception on edge case 7: [Errno 54] Connection reset by peer",
+      "details": {
+        "input": {
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "signal_strength": NaN
+        }
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:46:36.419657",
+      "category": "SECURITY",
+      "severity": "CRITICAL",
+      "description": "Path traversal attack succeeded: /api/signal/../system/health",
+      "details": {
+        "status_code": 200
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:46:36.636665",
+      "category": "API_COMPLETENESS",
+      "severity": "MEDIUM",
+      "description": "Endpoint /api/system/status not found",
+      "details": {
+        "method": "GET",
+        "endpoint": "/api/system/status"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:46:39.226043",
+      "category": "RISK_MANAGEMENT",
+      "severity": "CRITICAL",
+      "description": "Risk management bypass: 5 large orders accepted",
+      "details": {
+        "orders_accepted": 5
+      }
+    }
+  ],
+  "performance_issues": [],
+  "recommendations": [
+    "Address all critical bugs immediately before production deployment",
+    "Conduct comprehensive security audit and implement additional protective measures",
+    "Review and enhance risk management controls and enforcement"
+  ]
+}

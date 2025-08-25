@@ -1,0 +1,71 @@
+{
+  "timestamp": "2025-08-17T18:23:04.522870+00:00",
+  "tests": [
+    {
+      "name": "All components active",
+      "passed": true,
+      "details": "6 components",
+      "timestamp": "2025-08-17 18:22:08.790262+00:00"
+    },
+    {
+      "name": "All connections working",
+      "passed": true,
+      "details": "",
+      "timestamp": "2025-08-17 18:22:08.790271+00:00"
+    },
+    {
+      "name": "Urgent uses market orders",
+      "passed": true,
+      "details": "",
+      "timestamp": "2025-08-17 18:22:18.760893+00:00"
+    },
+    {
+      "name": "Normal more aggressive than patient",
+      "passed": true,
+      "details": "",
+      "timestamp": "2025-08-17 18:22:18.760902+00:00"
+    },
+    {
+      "name": "Cancel/Replace triggers",
+      "passed": false,
+      "details": "No adjustments detected",
+      "timestamp": "2025-08-17 18:22:51.230662+00:00"
+    },
+    {
+      "name": "Wash trade prevention",
+      "passed": true,
+      "details": "Buy order cancelled when sell placed",
+      "timestamp": "2025-08-17 18:22:59.353090+00:00"
+    }
+  ],
+  "suspicious_patterns": [
+    {
+      "pattern": "NO_ADJUSTMENTS",
+      "details": "Urgent order did not adjust in 30 seconds",
+      "timestamp": "2025-08-17 18:22:51.230655+00:00"
+    }
+  ],
+  "failures": [
+    {
+      "component": "price_DOGEUSD",
+      "error": "'TradingClient' object has no attribute 'get_latest_crypto_quote'",
+      "timestamp": "2025-08-17 18:22:09.119727+00:00"
+    },
+    {
+      "component": "price_SHIBUSD",
+      "error": "'TradingClient' object has no attribute 'get_latest_crypto_quote'",
+      "timestamp": "2025-08-17 18:22:09.418673+00:00"
+    },
+    {
+      "component": "price_ETHUSD",
+      "error": "'TradingClient' object has no attribute 'get_latest_crypto_quote'",
+      "timestamp": "2025-08-17 18:22:09.730655+00:00"
+    }
+  ],
+  "warnings": [
+    {
+      "message": "No recent orders in database",
+      "timestamp": "2025-08-17 18:23:04.519293+00:00"
+    }
+  ]
+}

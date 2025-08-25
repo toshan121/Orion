@@ -1,0 +1,223 @@
+{
+  "timestamp": "20250808_034712",
+  "stats": {
+    "total_iterations": 10,
+    "scenario_counts": {
+      "split_order": 5,
+      "fx_order": 4,
+      "smart_order": 1
+    },
+    "success_counts": {
+      "fx_order": 4
+    },
+    "overall_success_rate": 40.0,
+    "avg_execution_time": 4.538748073577881,
+    "total_fills": 310000.0,
+    "total_requested": 310360,
+    "fill_rate": 99.88400567083387
+  },
+  "results": [
+    {
+      "iteration": 1,
+      "scenario": {
+        "type": "split_order",
+        "symbol": "AMZN",
+        "side": "BUY",
+        "quantity": 50,
+        "price_range": [
+          372.34538165538237,
+          394.22796675188687
+        ],
+        "split_strategy": "VWAP",
+        "num_splits": 4,
+        "max_duration": 13
+      },
+      "result": {
+        "success": false,
+        "filled": 0,
+        "requested": 50,
+        "fill_rate": 0.0,
+        "execution_time": 5.002624988555908
+      }
+    },
+    {
+      "iteration": 2,
+      "scenario": {
+        "type": "fx_order",
+        "pair": "GBP/USD",
+        "side": "BUY",
+        "quantity": 10000,
+        "order_type": "MKT"
+      },
+      "result": {
+        "success": true,
+        "filled": 10000.0,
+        "status": "Filled",
+        "execution_time": 2.0032308101654053
+      }
+    },
+    {
+      "iteration": 3,
+      "scenario": {
+        "type": "split_order",
+        "symbol": "SPY",
+        "side": "SELL",
+        "quantity": 100,
+        "price_range": [
+          327.1396364041158,
+          331.46763715064696
+        ],
+        "split_strategy": "AGGRESSIVE",
+        "num_splits": 4,
+        "max_duration": 5
+      },
+      "result": {
+        "success": false,
+        "filled": 0,
+        "requested": 100,
+        "fill_rate": 0.0,
+        "execution_time": 5.006889820098877
+      }
+    },
+    {
+      "iteration": 4,
+      "scenario": {
+        "type": "split_order",
+        "symbol": "AAPL",
+        "side": "BUY",
+        "quantity": 100,
+        "price_range": [
+          453.5018268145502,
+          469.8766120691655
+        ],
+        "split_strategy": "AGGRESSIVE",
+        "num_splits": 2,
+        "max_duration": 9
+      },
+      "result": {
+        "success": false,
+        "filled": 0,
+        "requested": 100,
+        "fill_rate": 0.0,
+        "execution_time": 5.006433010101318
+      }
+    },
+    {
+      "iteration": 5,
+      "scenario": {
+        "type": "fx_order",
+        "pair": "EUR/USD",
+        "side": "SELL",
+        "quantity": 100000,
+        "order_type": "MKT"
+      },
+      "result": {
+        "success": true,
+        "filled": 100000.0,
+        "status": "Filled",
+        "execution_time": 2.006119966506958
+      }
+    },
+    {
+      "iteration": 6,
+      "scenario": {
+        "type": "smart_order",
+        "symbol": "META",
+        "side": "SELL",
+        "quantity": 10,
+        "urgency": "AGGRESSIVE",
+        "max_seconds": 7
+      },
+      "result": {
+        "success": false,
+        "filled": 0.0,
+        "execution_time": 10.132746934890747,
+        "status": "Submitted"
+      }
+    },
+    {
+      "iteration": 7,
+      "scenario": {
+        "type": "split_order",
+        "symbol": "SPY",
+        "side": "SELL",
+        "quantity": 50,
+        "price_range": [
+          240.87633459525725,
+          253.77839590632752
+        ],
+        "split_strategy": "TWAP",
+        "num_splits": 4,
+        "max_duration": 9
+      },
+      "result": {
+        "success": false,
+        "filled": 0,
+        "requested": 50,
+        "fill_rate": 0.0,
+        "execution_time": 5.005771160125732
+      }
+    },
+    {
+      "iteration": 8,
+      "scenario": {
+        "type": "fx_order",
+        "pair": "USD/JPY",
+        "side": "BUY",
+        "quantity": 100000,
+        "order_type": "MKT"
+      },
+      "result": {
+        "success": true,
+        "filled": 100000.0,
+        "status": "Filled",
+        "execution_time": 2.004565954208374
+      }
+    },
+    {
+      "iteration": 9,
+      "scenario": {
+        "type": "split_order",
+        "symbol": "TSLA",
+        "side": "BUY",
+        "quantity": 50,
+        "price_range": [
+          422.66871049423133,
+          437.63215409764797
+        ],
+        "split_strategy": "FIXED",
+        "num_splits": 2,
+        "max_duration": 5
+      },
+      "result": {
+        "success": false,
+        "filled": 0,
+        "requested": 50,
+        "fill_rate": 0.0,
+        "execution_time": 7.213404893875122
+      }
+    },
+    {
+      "iteration": 10,
+      "scenario": {
+        "type": "fx_order",
+        "pair": "USD/JPY",
+        "side": "BUY",
+        "quantity": 100000,
+        "order_type": "MKT"
+      },
+      "result": {
+        "success": true,
+        "filled": 100000.0,
+        "status": "Filled",
+        "execution_time": 2.005693197250366
+      }
+    }
+  ],
+  "summary": {
+    "success_rate": 40.0,
+    "avg_execution_time": 4.538748073577881,
+    "fill_rate": 99.88400567083387,
+    "total_iterations": 10
+  }
+}

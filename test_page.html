@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orion Trading System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Courier New', monospace; 
+            background: #000; 
+            color: #0f0;
+            padding: 10px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { 
+            border: 2px solid #0f0; 
+            padding: 10px; 
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .nav button {
+            background: #000;
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav button:hover { background: #0f0; color: #000; }
+        .nav button.active { background: #0f0; color: #000; }
+        .content { border: 1px solid #0f0; padding: 20px; min-height: 500px; }
+        h1 { font-size: 24px; }
+        h2 { color: #0ff; margin: 20px 0 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .panel { 
+            border: 1px solid #0f0; 
+            padding: 10px;
+            background: #111;
+        }
+        .status { color: #ff0; }
+        .error { color: #f00; }
+        .success { color: #0f0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { 
+            border: 1px solid #0f0; 
+            padding: 5px; 
+            text-align: left;
+        }
+        th { background: #0f0; color: #000; }
+        input, select, button {
+            background: #000;
+            color: #0f0;
+            border: 1px solid #0f0;
+            padding: 5px;
+            font-family: inherit;
+        }
+        button { cursor: pointer; }
+        button:hover { background: #0f0; color: #000; }
+        #chart { height: 400px; border: 1px solid #0f0; }
+        .trade-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .buy-dot { background: #0f0; }
+        .sell-dot { background: #f00; }
+        .log { 
+            background: #000; 
+            color: #0f0; 
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            border: 1px solid #0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ORION TRADING SYSTEM</h1>
+            <div class="status">Status: <span id="server-status">Checking...</span></div>
+        </div>
+        
+        <div class="nav">
+            <button onclick="showPage('dashboard')" class="active">Dashboard</button>
+            <button onclick="showPage('docs')">📖 Documentation</button>
+            <button onclick="showPage('algo-execution')">Algo Execution</button>
+            <button onclick="showPage('approvals')">⚠️ Approvals</button>
+            <button onclick="showPage('charts')">Charts</button>
+            <button onclick="showPage('alerts')">Alerts</button>
+            <button onclick="showPage('risk-settings')">🛡️ Risk Settings</button>
+        </div>
+        
+        <div class="content" id="content">
+            <!-- Content loaded here -->
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 'dashboard';
+        let ws = null;
+        
+        // Check server status and trading mode
+        async function checkServerStatus() {
+            try {
+                const uiResponse = await fetch('/api/status');
+                const uiData = await uiResponse.json();
+                
+                const isOnline = uiData.trading_server;
+                const tradingMode = uiData.trading_mode;
+                
+                if (isOnline && tradingMode) {
+                    const mode = tradingMode.paper_trading ? 'PAPER MODE' : '🚨 LIVE MODE - REAL MONEY 🚨';
+                    const modeClass = tradingMode.paper_trading ? 'success' : 'error';
+                    document.getElementById('server-status').innerHTML = 
+                        `✓ ONLINE | <span class="${modeClass}">${mode}</span>`;
+                } else if (isOnline) {
+                    document.getElementById('server-status').textContent = '✓ ONLINE (Mode Unknown)';
+                } else {
+                    document.getElementById('server-status').textContent = '✗ OFFLINE';
+                }
+                
+                document.getElementById('server-status').className = 
+                    isOnline ? 'success' : 'error';
+            } catch (e) {
+                document.getElementById('server-status').textContent = '✗ ERROR';
+                document.getElementById('server-status').className = 'error';
+            }
+        }
+        
+        // Show page
+        function showPage(page) {
+            currentPage = page;
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            loadPageContent(page);
+        }
+        
+        // Load page content
+        async function loadPageContent(page) {
+            const content = document.getElementById('content');
+            
+            switch(page) {
+                case 'dashboard':
+                    content.innerHTML = await loadDashboard();
+                    break;
+                case 'docs':
+                    content.innerHTML = await loadDocumentation();
+                    break;
+                case 'algo-execution':
+                    content.innerHTML = await loadAlgoExecution();
+                    break;
+                case 'approvals':
+                    content.innerHTML = await loadApprovals();
+                    break;
+                case 'charts':
+                    content.innerHTML = await loadCharts();
+                    break;
+                case 'alerts':
+                    content.innerHTML = await loadAlerts();
+                    break;
+                case 'risk-settings':
+                    content.innerHTML = await loadRiskSettings();
+                    break;
+            }
+        }
+        
+        // Dashboard page
+        async function loadDashboard() {
+            const response = await fetch('/api/dashboard-data');
+            const data = await response.json();
+            
+            return `
+                <h2>System Overview</h2>
+                <div class="grid">
+                    <div class="panel">
+                        <h3>Today's Statistics</h3>
+                        <table>
+                            <tr><td>Signals</td><td>${data.stats.signals_today}</td></tr>
+                            <tr><td>Orders</td><td>${data.stats.orders_today}</td></tr>
+                            <tr><td>Risk Checks</td><td>${data.stats.risk_checks_today}</td></tr>
+                            <tr><td>TCA Records</td><td>${data.stats.tca_today}</td></tr>
+                            <tr><td>Alerts</td><td>${data.stats.alerts_today}</td></tr>
+                        </table>
+                    </div>
+                    <div class="panel">
+                        <h3>Recent Orders</h3>
+                        <table>
+                            <thead>
+                                <tr><th>Time</th><th>Symbol</th><th>Side</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                ${data.recent_orders.map(o => 
+                                    `<tr>
+                                        <td>${new Date(o.timestamp).toLocaleTimeString()}</td>
+                                        <td><a href="#" onclick="showOrderDetails('${o.order_id}')" style="color: #0ff; text-decoration: underline; cursor: pointer;">${o.symbol}</a></td>
+                                        <td>${o.side}</td>
+                                        <td>
+                                            ${o.status || 'WORKING'}
+                                            ${(o.status === 'WORKING' || o.status === 'NEW' || !o.status) ? 
+                                                `<button onclick="cancelOrder('${o.order_id}')" style="margin-left: 10px; background: #f00; color: #fff; border: 1px solid #f00; padding: 2px 6px; cursor: pointer; font-size: 10px;">CANCEL</button>` : 
+                                                ''}
+                                        </td>
+                                    </tr>`
+                                ).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <h2>System Log</h2>
+                <div class="log" id="system-log">
+                    ${data.logs.map(l => `[${new Date(l.timestamp).toLocaleTimeString()}] ${l.message}`).join('\n')}
+                </div>
+            `;
+        }
+        
+        // Documentation page
+        async function loadDocumentation() {
+            return `
+                <h2>📖 Orion Trading System Documentation</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+                    
+                    <!-- Quick Start Guide -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">🚀 Quick Start Guide</h3>
+                        <div style="margin: 10px 0;">
+                            <h4>1. Start the Servers:</h4>
+                            <pre style="background: #222; padding: 10px; margin: 5px 0; color: #0ff;">
+# Terminal 1: Start Trading Server (Backend)
+python3 complete_trading_server.py
+
+# Terminal 2: Start Web UI (Frontend) 
+python3 trading_webapp.py
+                            </pre>
+                            
+                            <h4>2. Access the System:</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>📊 Web UI: <a href="http://localhost:8080" style="color: #0ff;">http://localhost:8080</a></li>
+                                <li>🔗 API Server: <a href="http://localhost:8000" style="color: #0ff;">http://localhost:8000</a></li>
+                                <li>📋 API Docs: <a href="http://localhost:8000/docs" style="color: #0ff;">http://localhost:8000/docs</a></li>
+                            </ul>
+                            
+                            <h4>3. Send Your First Signal:</h4>
+                            <pre style="background: #222; padding: 10px; margin: 5px 0; color: #0ff;">
+curl -X POST http://localhost:8000/api/signal \
+  -H "Content-Type: application/json" \
+  -d '{
+    "symbol": "AAPL",
+    "side": "BUY",
+    "signal_strength": 0.1,
+    "urgency": "normal", 
+    "strategy_id": "my_strategy",
+    "reason": "Strong bullish momentum signal"
+  }'
+                            </pre>
+                        </div>
+                    </div>
+                    
+                    <!-- System Architecture -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">🏗️ System Architecture</h3>
+                        <div style="margin: 10px 0;">
+                            <pre style="color: #0f0; line-height: 1.4;">
+📡 Alpha Generator → 📨 Signal → 🧠 OMS → 🛡️ Risk Manager → 🎯 SOR → 🏦 Broker → 📊 TCA
+                                                                                    ↓
+                              📈 Position Manager ← 🔔 Alerts ← 📋 Monitoring ← 💰 Fills
+                            </pre>
+                            <div style="margin-top: 15px;">
+                                <strong>Components:</strong>
+                                <ul style="margin-left: 20px; line-height: 1.6;">
+                                    <li><span style="color: #ff0;">OMS</span>: Order Management System - converts signals to sized orders</li>
+                                    <li><span style="color: #ff0;">Risk Manager</span>: Pre-trade risk checks and kill switches</li>
+                                    <li><span style="color: #ff0;">SOR</span>: Smart Order Router - execution strategies</li>
+                                    <li><span style="color: #ff0;">Broker Gateway</span>: Alpaca API integration</li>
+                                    <li><span style="color: #ff0;">TCA</span>: Transaction Cost Analysis with real market data</li>
+                                    <li><span style="color: #ff0;">Monitoring</span>: Real-time order tracking and adjustments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- API Schemas -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">📋 API Schemas & Examples</h3>
+                        
+                        <h4 style="color: #0ff; margin: 15px 0 5px;">Signal Request (POST /api/signal)</h4>
+                        <pre style="background: #222; padding: 10px; margin: 5px 0; color: #0f0;">
+{
+  "symbol": "AAPL",                    // Stock/crypto symbol
+  "side": "BUY" | "SELL",             // Order side
+  "signal_strength": 0.1,              // 0.0 to 1.0 (affects position sizing)
+  "urgency": "patient" | "normal" | "aggressive" | "urgent",
+  "strategy_id": "my_strategy_v1",     // Your strategy identifier
+  "reason": "Strong bullish signal",   // Optional explanation
+  "decision_timestamp": "2025-08-18T16:35:00Z"  // When alpha decided (optional)
+}
+                        </pre>
+                        
+                        <h4 style="color: #0ff; margin: 15px 0 5px;">Direct Order Request (POST /api/order)</h4>
+                        <pre style="background: #222; padding: 10px; margin: 5px 0; color: #0f0;">
+{
+  "symbol": "NVDA",
+  "side": "BUY",
+  "quantity": 25.0,                    // Exact quantity 
+  "max_price": 500.0,                  // Max price willing to pay
+  "urgency": "normal",
+  "time_limit": 300,                   // Seconds before timeout
+  "strategy_id": "direct_order"
+}
+                        </pre>
+                        
+                        <h4 style="color: #0ff; margin: 15px 0 5px;">Response Format</h4>
+                        <pre style="background: #222; padding: 10px; margin: 5px 0; color: #0f0;">
+{
+  "signal_id": "sig-my_strategy-20250818-123456",
+  "order_id": "ord-20250818-123456-1", 
+  "alpaca_id": "12345678-abcd-1234-abcd-123456789abc",
+  "status": "WORKING",
+  "initial_price": 230.45
+}
+                        </pre>
+                    </div>
+                    
+                    <!-- Urgency Levels -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">⚡ Urgency Levels & Execution Strategies</h3>
+                        <table style="width: 100%; margin: 10px 0;">
+                            <tr>
+                                <th>Urgency</th>
+                                <th>Strategy</th>
+                                <th>Fill Time</th>
+                                <th>Slippage</th>
+                                <th>Use Case</th>
+                            </tr>
+                            <tr>
+                                <td style="color: #0ff;">patient</td>
+                                <td>Sit on bid/ask</td>
+                                <td>~5-30 min</td>
+                                <td>Low</td>
+                                <td>EOD signals, cost-sensitive</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #ff0;">normal</td>
+                                <td>Mid-market start</td>
+                                <td>~2-10 min</td>
+                                <td>Medium</td>
+                                <td>Standard signals</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #f80;">aggressive</td>
+                                <td>Near best prices</td>
+                                <td>~30s-2 min</td>
+                                <td>Higher</td>
+                                <td>Strong signals</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #f00;">urgent</td>
+                                <td>Cross spread</td>
+                                <td>~5-30s</td>
+                                <td>Highest</td>
+                                <td>Time-critical, stop losses</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Key Endpoints -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">🔗 Key API Endpoints</h3>
+                        <div style="margin: 10px 0;">
+                            <table style="width: 100%;">
+                                <tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr>
+                                <tr><td>/api/signal</td><td>POST</td><td>Send trading signal from alpha</td></tr>
+                                <tr><td>/api/order</td><td>POST</td><td>Place direct order (bypasses signal processing)</td></tr>
+                                <tr><td>/api/status</td><td>GET</td><td>System health check</td></tr>
+                                <tr><td>/api/orders/active</td><td>GET</td><td>Currently working orders</td></tr>
+                                <tr><td>/api/tca/recent</td><td>GET</td><td>Recent transaction cost analysis</td></tr>
+                                <tr><td>/api/account</td><td>GET</td><td>Account balance and positions</td></tr>
+                                <tr><td>/api/kill</td><td>POST</td><td>Emergency stop (cancel all orders)</td></tr>
+                                <tr><td>/api/order/{id}/cancel</td><td>POST</td><td>Cancel specific order</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Risk Management -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">🛡️ Risk Management & Safety Features</h3>
+                        <div style="margin: 10px 0;">
+                            <h4 style="color: #0ff;">Kill Switches (3 methods):</h4>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>API:</strong> <code>POST /api/kill</code> - Immediate emergency stop</li>
+                                <li><strong>Redis:</strong> <code>redis-cli set orion:kill_switch 1</code></li>  
+                                <li><strong>File:</strong> <code>touch /tmp/orion_kill_switch</code></li>
+                            </ul>
+                            
+                            <h4 style="color: #0ff;">Risk Limits:</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Max order size: $50,000</li>
+                                <li>Daily loss limit: $5,000</li>
+                                <li>Max position per symbol: $100,000</li>
+                                <li>Max daily trades: 100</li>
+                            </ul>
+                            
+                            <h4 style="color: #0ff;">Position Sizing:</h4>
+                            <p style="margin-left: 20px;">
+                                Automatic risk-based sizing: £10 risk per trade, 15% gap risk assumption.
+                                <br>Quantity = Risk Amount / (Price × Gap Risk %)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- TCA & Monitoring -->  
+                    <div class="panel">
+                        <h3 style="color: #ff0;">📊 Transaction Cost Analysis (TCA)</h3>
+                        <div style="margin: 10px 0;">
+                            <p>Our TCA uses <strong>REAL market data</strong> from Alpaca SIP feed:</p>
+                            <ul style="margin-left: 20px; line-height: 1.6;">
+                                <li><strong>Decision Time:</strong> When your alpha generated the signal</li>
+                                <li><strong>Arrival Time:</strong> When order hit the exchange</li>
+                                <li><strong>Fill Time:</strong> When order was executed</li>
+                                <li><strong>Market Data:</strong> Real bid/ask quotes ±30 seconds around execution</li>
+                            </ul>
+                            
+                            <h4 style="color: #0ff;">TCA Metrics:</h4>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>Spread Cost:</strong> Cost of crossing bid-ask spread</li>
+                                <li><strong>Market Impact:</strong> Price movement due to our order</li>
+                                <li><strong>Timing Slippage:</strong> Cost of delay from decision to execution</li>
+                                <li><strong>Implementation Shortfall:</strong> Total cost vs paper trade</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Troubleshooting -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">🔧 Troubleshooting</h3>
+                        <div style="margin: 10px 0;">
+                            <h4 style="color: #0ff;">Common Issues:</h4>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li><strong>Server Offline:</strong> Check if python3 complete_trading_server.py is running</li>
+                                <li><strong>Orders Rejected:</strong> Check buying power, risk limits, or kill switches</li>
+                                <li><strong>No Fills:</strong> Market may be closed, or prices moved away</li>
+                                <li><strong>TCA Analysis Missing:</strong> Wait for order fills to generate slippage data</li>
+                            </ul>
+                            
+                            <h4 style="color: #0ff;">Logs & Monitoring:</h4>
+                            <ul style="margin-left: 20px;">
+                                <li>Server logs appear in terminal running complete_trading_server.py</li>
+                                <li>Check /api/status for system health</li>
+                                <li>Monitor fills in Dashboard → Recent Orders</li>
+                                <li>Review TCA data for execution quality</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Environment Setup -->
+                    <div class="panel">
+                        <h3 style="color: #ff0;">⚙️ Environment Variables</h3>
+                        <pre style="background: #222; padding: 10px; margin: 5px 0; color: #0f0;">
+# Required environment variables (.env file):
+ALPACA_API_KEY=your_alpaca_api_key
+ALPACA_SECRET_KEY=your_alpaca_secret_key
+MONGO_CONNECTION_STRING=mongodb://admin:gapmining123@localhost:27017/
+REDIS_HOST=localhost
+REDIS_PORT=6380
+                        </pre>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Algorithm execution page
+        async function loadAlgoExecution() {
+            return `
+                <h2>Algorithm Execution</h2>
+                <div class="algo-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                    <!-- Aggressive Marketable -->
+                    <div class="algo-card" style="border: 2px solid #0f0; padding: 15px; background: #111;">
+                        <h3 style="color: #0ff;">⚡ AGGRESSIVE MARKETABLE</h3>
+                        <p>Immediate execution at market</p>
+                        <div class="algo-params" style="margin: 15px 0;">
+                            <input type="text" id="agg-symbol" placeholder="Symbol" value="DOGEUSD" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                            <select id="agg-side" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                                <option value="BUY">BUY</option>
+                                <option value="SELL">SELL</option>
+                            </select>
+                            <input type="number" id="agg-signal" placeholder="Signal Strength" value="0.8" step="0.1" min="0" max="1" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                        </div>
+                        <button class="execute-btn" onclick="executeAlgo('urgent', 'agg')" style="width: 100%; padding: 10px; background: #000; color: #0f0; border: 2px solid #0f0; cursor: pointer; font-weight: bold;">EXECUTE</button>
+                        <div id="agg-result" class="result" style="margin-top: 10px; padding: 10px; border: 1px solid #0f0;"></div>
+                    </div>
+                    
+                    <!-- Adaptive Marketable -->
+                    <div class="algo-card" style="border: 2px solid #0f0; padding: 15px; background: #111;">
+                        <h3 style="color: #0ff;">⚖️ ADAPTIVE MARKETABLE</h3>
+                        <p>Balanced execution strategy</p>
+                        <div class="algo-params" style="margin: 15px 0;">
+                            <input type="text" id="adapt-symbol" placeholder="Symbol" value="ETHUSD" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                            <select id="adapt-side" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                                <option value="BUY">BUY</option>
+                                <option value="SELL">SELL</option>
+                            </select>
+                            <input type="number" id="adapt-signal" placeholder="Signal Strength" value="0.6" step="0.1" min="0" max="1" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                        </div>
+                        <button class="execute-btn" onclick="executeAlgo('normal', 'adapt')" style="width: 100%; padding: 10px; background: #000; color: #0f0; border: 2px solid #0f0; cursor: pointer; font-weight: bold;">EXECUTE</button>
+                        <div id="adapt-result" class="result" style="margin-top: 10px; padding: 10px; border: 1px solid #0f0;"></div>
+                    </div>
+                    
+                    <!-- Patient Pegged -->
+                    <div class="algo-card" style="border: 2px solid #0f0; padding: 15px; background: #111;">
+                        <h3 style="color: #0ff;">🎣 PATIENT PEGGED</h3>
+                        <p>Price improvement focus</p>
+                        <div class="algo-params" style="margin: 15px 0;">
+                            <input type="text" id="patient-symbol" placeholder="Symbol" value="SOLUSD" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                            <select id="patient-side" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                                <option value="BUY">BUY</option>
+                                <option value="SELL">SELL</option>
+                            </select>
+                            <input type="number" id="patient-signal" placeholder="Signal Strength" value="0.4" step="0.1" min="0" max="1" style="width: 100%; margin: 5px 0; padding: 5px; background: #000; color: #0f0; border: 1px solid #0f0;">
+                        </div>
+                        <button class="execute-btn" onclick="executeAlgo('patient', 'patient')" style="width: 100%; padding: 10px; background: #000; color: #0f0; border: 2px solid #0f0; cursor: pointer; font-weight: bold;">EXECUTE</button>
+                        <div id="patient-result" class="result" style="margin-top: 10px; padding: 10px; border: 1px solid #0f0;"></div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Charts page (placeholder for now)
+        async function loadCharts() {
+            return `
+                <h2>Real-time Charts</h2>
+                <p style="color: #ff0;">Chart functionality will be implemented here</p>
+                <p>Features to include:</p>
+                <ul style="color: #0f0; margin-left: 20px;">
+                    <li>Real-time price data from Alpaca</li>
+                    <li>Entry/exit markers for executed orders</li>
+                    <li>Hover details for trade lifecycle</li>
+                    <li>Multi-symbol chart support</li>
+                </ul>
+            `;
+        }
+        
+        // Alerts page
+        async function loadAlerts() {
+            return `
+                <h2>System Alerts</h2>
+                <p style="color: #0f0;">Recent system alerts and notifications</p>
+            `;
+        }
+        
+        // Risk Settings page
+        async function loadRiskSettings() {
+            return `
+                <h2>🛡️ Risk Settings</h2>
+                <p style="color: #0f0;">Configure risk management parameters with units and explanations</p>
+                <p>Max Order Value: USD $100,000</p>
+            `;
+        }
+        
+        async function loadApprovals() {
+            return `
+                <h2>⚠️ PENDING APPROVALS</h2>
+                <div id="approvals-container">
+                    <div id="approvals-list">Loading...</div>
+                </div>
+                <script>
+                    async function fetchPendingApprovals() {
+                        try {
+                            const response = await fetch("/api/approvals/pending");
+                            const data = await response.json();
+                            const container = document.getElementById("approvals-list");
+                            if (data.error) {
+                                container.innerHTML = '<p style="color: #f00;">Error: ' + data.error + '</p>';
+                                return;
+                            }
+                            if (data.approvals && data.approvals.length > 0) {
+                                let html = '';
+                                data.approvals.forEach(a => {
+                                    html += '<div style="border: 1px solid #0f0; padding: 15px; margin: 10px 0; background: #111;">';
+                                    html += '<h3 style="color: #0ff;">' + a.order_details.symbol + ' - ' + a.order_details.side + '</h3>';
+                                    html += '<p>Quantity: ' + a.order_details.quantity + '</p>';
+                                    html += '<p>Max Price: $' + a.order_details.max_price + '</p>';
+                                    html += '<button onclick="approveOrder(\'' + a._id + '\')" style="background: #0f0; color: #000; padding: 10px 20px; margin-right: 10px; border: none; cursor: pointer;">✓ APPROVE</button>';
+                                    html += '<button onclick="disapproveOrder(\'' + a._id + '\')" style="background: #f00; color: #fff; padding: 10px 20px; border: none; cursor: pointer;">✗ DISAPPROVE</button>';
+                                    html += '</div>';
+                                });
+                                container.innerHTML = html;
+                            } else {
+                                container.innerHTML = '<p style="color: #888;">No pending approvals</p>';
+                            }
+                        } catch (error) {
+                            document.getElementById("approvals-list").innerHTML = '<p style="color: #f00;">Failed to load: ' + error.message + '</p>';
+                        }
+                    }
+
+                    async function approveOrder(id) {
+                        const response = await fetch('/api/approvals/' + id + '/approve', { method: "POST" });
+                        const result = await response.json();
+                        alert(result.success ? "✅ Approved!" : "❌ Failed");
+                        fetchPendingApprovals();
+                    }
+
+                    async function disapproveOrder(id) {
+                        const response = await fetch('/api/approvals/' + id + '/disapprove', { method: "POST" });
+                        const result = await response.json();
+                        alert(result.success ? "✅ Disapproved!" : "❌ Failed");
+                        fetchPendingApprovals();
+                    }
+
+                    fetchPendingApprovals();
+                    setInterval(fetchPendingApprovals, 5000);
+                </script>`;
+        }
+        
+        // Algorithm execution function
+        async function executeAlgo(urgency, prefix) {
+            const symbol = document.getElementById(`${prefix}-symbol`).value;
+            const side = document.getElementById(`${prefix}-side`).value;
+            const signal_strength = parseFloat(document.getElementById(`${prefix}-signal`).value);
+            const resultDiv = document.getElementById(`${prefix}-result`);
+            
+            const orderData = {
+                symbol: symbol,
+                side: side,
+                signal_strength: signal_strength,
+                urgency: urgency,
+                strategy_id: `ui_${urgency}_${Date.now()}`,
+                reason: `UI ${urgency} execution`
+            };
+            
+            try {
+                resultDiv.innerHTML = '<span style="color: #ff0;">⏳ Executing...</span>';
+                
+                const response = await fetch('/api/execute-algo', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(orderData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.order_id) {
+                    resultDiv.innerHTML = `<span style="color: #0f0;">✅ Success: ${result.order_id}</span>`;
+                } else {
+                    resultDiv.innerHTML = `<span style="color: #f00;">❌ ${result.reason || result.error || 'Failed'}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span style="color: #f00;">❌ Error: ${error.message}</span>`;
+            }
+        }
+        
+        // ESSENTIAL: Order Details Drill-down (Full Lifecycle View)
+        async function showOrderDetails(orderId) {
+            console.log('Showing order details for:', orderId);
+            try {
+                const response = await fetch(`/api/order/${orderId}/aggregate`);
+                const lifecycle = await response.json();
+                
+                if (response.ok) {
+                    const detailsHtml = `
+                        <div style="position: fixed; top: 50px; left: 50px; right: 50px; bottom: 50px; background: #000; border: 2px solid #0f0; padding: 20px; z-index: 1000; overflow-y: auto;">
+                            <h2 style="color: #0ff;">Order Lifecycle: ${orderId}</h2>
+                            <button onclick="closeOrderDetails()" style="float: right; background: #f00; color: #fff; border: 1px solid #f00; padding: 5px 10px; cursor: pointer;">CLOSE</button>
+                            
+                            <h3 style="color: #0f0; margin-top: 20px;">📊 Order Data (OMS Stage)</h3>
+                            <pre style="background: #111; padding: 10px; color: #0f0; overflow-x: auto;">${JSON.stringify(lifecycle.order_data, null, 2)}</pre>
+                            
+                            <h3 style="color: #0f0; margin-top: 20px;">🛡️ Risk Checks (Risk Manager Stage)</h3>
+                            <pre style="background: #111; padding: 10px; color: #0f0; overflow-x: auto;">${JSON.stringify(lifecycle.risk_data, null, 2)}</pre>
+                            
+                            <h3 style="color: #0f0; margin-top: 20px;">⚡ Order Adjustments (SOR Stage)</h3>
+                            <pre style="background: #111; padding: 10px; color: #0f0; overflow-x: auto;">${JSON.stringify(lifecycle.adjustment_data || {message: 'No SOR adjustments for this order'}, null, 2)}</pre>
+                            
+                            <h3 style="color: #0f0; margin-top: 20px;">📈 TCA Analysis (Execution Stage)</h3>
+                            <pre style="background: #111; padding: 10px; color: #0f0; overflow-x: auto;">${JSON.stringify(lifecycle.tca_data, null, 2)}</pre>
+                            
+                            <h3 style="color: #0f0; margin-top: 20px;">🚨 Alerts & Comments (Monitoring Stage)</h3>
+                            <pre style="background: #111; padding: 10px; color: #0f0; overflow-x: auto;">${JSON.stringify(lifecycle.alerts, null, 2)}</pre>
+                        </div>
+                    `;
+                    
+                    // Create overlay
+                    const overlay = document.createElement('div');
+                    overlay.id = 'order-details-overlay';
+                    overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999;';
+                    overlay.innerHTML = detailsHtml;
+                    
+                    document.body.appendChild(overlay);
+                } else {
+                    alert(`Failed to load order details: ${lifecycle.detail || 'Unknown error'}`);
+                }
+            } catch (error) {
+                alert(`Error loading order details: ${error.message}`);
+            }
+        }
+        
+        function closeOrderDetails() {
+            const overlay = document.getElementById('order-details-overlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+        
+        // ESSENTIAL: Order Cancellation
+        async function cancelOrder(orderId) {
+            if (!confirm(`Are you sure you want to CANCEL order ${orderId}?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/order/${orderId}/cancel`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'}
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert(`✅ Order ${orderId} cancelled successfully!`);
+                    // Reload dashboard to show updated status
+                    loadPageContent('dashboard');
+                } else {
+                    alert(`❌ Failed to cancel order: ${result.detail || result.error || 'Unknown error'}`);
+                }
+            } catch (error) {
+                alert(`❌ Error cancelling order: ${error.message}`);
+            }
+        }
+        
+        
+        // Initialize
+        checkServerStatus();
+        setInterval(checkServerStatus, 5000);
+        loadPageContent('dashboard');
+    </script>
+</body>
+</html>
+    

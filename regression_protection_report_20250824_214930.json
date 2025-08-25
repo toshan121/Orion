@@ -1,0 +1,102 @@
+{
+  "timestamp": "2025-08-24T21:49:30.715759",
+  "summary": {
+    "total_tests": 6,
+    "passed_tests": 5,
+    "failed_tests": 1,
+    "success_rate": 83.33333333333334
+  },
+  "test_results": [
+    {
+      "test": "kill_switch_blocking",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:26.753283",
+      "details": "Kill switch properly blocks orders"
+    },
+    {
+      "test": "input_validation_case_0",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:26.756773",
+      "details": "Invalid signal properly rejected"
+    },
+    {
+      "test": "input_validation_case_1",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:26.759569",
+      "details": "Invalid signal properly rejected"
+    },
+    {
+      "test": "input_validation_case_2",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:26.762478",
+      "details": "Invalid signal properly rejected"
+    },
+    {
+      "test": "input_validation_case_3",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:26.764783",
+      "details": "Invalid signal properly rejected"
+    },
+    {
+      "test": "input_validation_case_4",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:26.767127",
+      "details": "Invalid signal properly rejected"
+    },
+    {
+      "test": "risk_limits_content",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:26.769431",
+      "details": "Risk limits properly configured"
+    },
+    {
+      "test": "order_id_field",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:30.445382",
+      "details": "Order properly created with order_id field"
+    },
+    {
+      "test": "path_traversal_blocked",
+      "passed": false,
+      "timestamp": "2025-08-24T21:49:30.568363",
+      "details": "REGRESSION: Path traversal attack succeeded: /api/signal/../system/health"
+    },
+    {
+      "test": "path_traversal_blocked",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:30.570487",
+      "details": "Path traversal properly blocked: /api/../monitoring/health"
+    },
+    {
+      "test": "path_traversal_blocked",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:30.571993",
+      "details": "Path traversal properly blocked: /api/orders/../../../etc/passwd"
+    },
+    {
+      "test": "endpoint__api_positions",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:30.575675",
+      "details": "Endpoint returns valid JSON"
+    },
+    {
+      "test": "endpoint__api_portfolio_summary",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:30.578762",
+      "details": "Endpoint returns valid JSON"
+    },
+    {
+      "test": "endpoint__api_orders_active",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:30.612292",
+      "details": "Endpoint returns valid JSON"
+    },
+    {
+      "test": "endpoint__api_system_health",
+      "passed": true,
+      "timestamp": "2025-08-24T21:49:30.715713",
+      "details": "Endpoint returns valid JSON"
+    }
+  ],
+  "regression_status": "REGRESSIONS_DETECTED"
+}

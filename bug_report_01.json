@@ -1,0 +1,50 @@
+[
+  {
+    "category": "CLIENT_EXCEPTION",
+    "test": "client_side_exception",
+    "description": "Client exception on signal #8",
+    "evidence": "Exception: Out of range float values are not JSON compliant, Signal: {'symbol': 'ETHUSD', 'side': 'BUY', 'signal_strength': inf}",
+    "timestamp": 1756062834.318033,
+    "severity": "MEDIUM"
+  },
+  {
+    "category": "CLIENT_EXCEPTION",
+    "test": "client_side_exception",
+    "description": "Client exception on signal #9",
+    "evidence": "Exception: Out of range float values are not JSON compliant, Signal: {'symbol': 'ETHUSD', 'side': 'BUY', 'signal_strength': -inf}",
+    "timestamp": 1756062834.3181062,
+    "severity": "MEDIUM"
+  },
+  {
+    "category": "CONCURRENCY",
+    "test": "concurrent_request_failures",
+    "description": "Concurrent request errors: 20/20",
+    "evidence": "Errors: [{'id': 0, 'error': \"HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\"}, {'id': 1, 'error': \"HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\"}, {'id': 2, 'error': \"HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\"}]",
+    "timestamp": 1756062844.344963,
+    "severity": "MEDIUM"
+  },
+  {
+    "category": "DATA_CONSISTENCY",
+    "test": "duplicate_strategy_ids",
+    "description": "Found 258 duplicate strategy IDs",
+    "evidence": "Duplicates: ['premarket_breakout', 'rapid_test_4', 'memory_leak_test']",
+    "timestamp": 1756062848.774333,
+    "severity": "MEDIUM"
+  },
+  {
+    "category": "DATA_QUALITY",
+    "test": "invalid_timestamps",
+    "description": "Found 5 records with invalid timestamps",
+    "evidence": "Missing or invalid timestamp_utc fields",
+    "timestamp": 1756062848.775511,
+    "severity": "MEDIUM"
+  },
+  {
+    "category": "ROUTING",
+    "test": "invalid_endpoint_success",
+    "description": "Invalid endpoint returned 200: /api/signal/../system/health",
+    "evidence": "Response: {\"status\":\"healthy\",\"timestamp\":\"2025-08-24T20:14:08.787036\",\"system\":{\"memory_mb\":123.03,\"cpu_percent\":68.6},\"resources\":{\"active_monitoring_tasks\":0,\"thread_pool_size\":20,\"thread_pool_active\":20,\"ac",
+    "timestamp": 1756062848.892589,
+    "severity": "MEDIUM"
+  }
+]

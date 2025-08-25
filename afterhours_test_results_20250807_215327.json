@@ -1,0 +1,49 @@
+{
+  "timestamp": "20250807_215327",
+  "results": [
+    {
+      "test": "simple_limit",
+      "success": true,
+      "symbol": "AAPL",
+      "order_id": 2,
+      "filled": true
+    },
+    {
+      "test": "test_2_adaptive_algo",
+      "success": false,
+      "error": "'str' object has no attribute 'manualOrderCancelTime'"
+    },
+    {
+      "test": "executor_aggressive",
+      "success": false,
+      "symbol": "NVDA",
+      "strategy": "AGGRESSIVE",
+      "filled": 0,
+      "remaining": 2,
+      "fill_rate": 0.0,
+      "avg_price": 0,
+      "orders_placed": 0
+    },
+    {
+      "test": "test_4_premarket_executor_patient",
+      "success": false,
+      "error": "'str' object has no attribute 'manualOrderCancelTime'"
+    },
+    {
+      "test": "test_5_dynamic_adjustment",
+      "success": false,
+      "error": "'str' object has no attribute 'manualOrderCancelTime'"
+    },
+    {
+      "test": "test_6_multiple_symbols",
+      "success": false,
+      "error": "dictionary changed size during iteration"
+    }
+  ],
+  "summary": {
+    "successful": 1,
+    "failed": 5,
+    "total": 6,
+    "success_rate": 16.666666666666664
+  }
+}

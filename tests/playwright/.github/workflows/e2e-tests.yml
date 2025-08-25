@@ -1,0 +1,189 @@
+name: Orion Trading System E2E Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # Run tests daily at 2 AM UTC
+    - cron: '0 2 * * *'
+
+jobs:
+  e2e-tests:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        browser: [chromium, firefox]
+        test-type: [smoke, critical, features]
+        
+    steps:
+    - uses: actions/checkout@v4
+    
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: tests/playwright/package-lock.json
+    
+    - uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Install Playwright dependencies
+      working-directory: tests/playwright
+      run: |
+        npm ci
+        npx playwright install --with-deps ${{ matrix.browser }}
+    
+    - name: Start MongoDB
+      run: |
+        docker run -d --name mongodb -p 27017:27017 mongo:latest
+    
+    - name: Wait for MongoDB
+      run: |
+        timeout 30 bash -c 'until nc -z localhost 27017; do sleep 1; done'
+    
+    - name: Run Playwright tests
+      working-directory: tests/playwright
+      env:
+        BROWSER: ${{ matrix.browser }}
+        CI: true
+      run: |
+        npx playwright test --project=${{ matrix.browser }} --grep="@${{ matrix.test-type }}"
+    
+    - name: Upload test results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: playwright-report-${{ matrix.browser }}-${{ matrix.test-type }}
+        path: tests/playwright/test-results/
+        retention-days: 30
+    
+    - name: Upload HTML report
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: playwright-html-report-${{ matrix.browser }}-${{ matrix.test-type }}
+        path: tests/playwright/test-results/html-report/
+        retention-days: 30
+
+  performance-tests:
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || contains(github.event.head_commit.message, '[perf-test]')
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: tests/playwright/package-lock.json
+    
+    - uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        cd tests/playwright && npm ci
+        npx playwright install chromium
+    
+    - name: Start MongoDB
+      run: |
+        docker run -d --name mongodb -p 27017:27017 mongo:latest
+        timeout 30 bash -c 'until nc -z localhost 27017; do sleep 1; done'
+    
+    - name: Run performance tests
+      working-directory: tests/playwright
+      env:
+        CI: true
+      run: |
+        npx playwright test --project=chromium --grep="@performance"
+    
+    - name: Upload performance results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: performance-test-results
+        path: tests/playwright/test-results/
+        retention-days: 60
+
+  error-handling-tests:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: tests/playwright/package-lock.json
+    
+    - uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        cd tests/playwright && npm ci
+        npx playwright install chromium
+    
+    - name: Start MongoDB
+      run: |
+        docker run -d --name mongodb -p 27017:27017 mongo:latest
+        timeout 30 bash -c 'until nc -z localhost 27017; do sleep 1; done'
+    
+    - name: Run error handling tests
+      working-directory: tests/playwright
+      env:
+        CI: true
+      run: |
+        npx playwright test --project=chromium --grep="@error-handling"
+    
+    - name: Upload error handling results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: error-handling-test-results
+        path: tests/playwright/test-results/
+        retention-days: 30
+
+  test-summary:
+    needs: [e2e-tests, performance-tests, error-handling-tests]
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+    - name: Download all artifacts
+      uses: actions/download-artifact@v3
+      
+    - name: Generate test summary
+      run: |
+        echo "# Orion Trading System E2E Test Results" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "## Test Execution Summary" >> $GITHUB_STEP_SUMMARY
+        echo "- **E2E Tests**: ${{ needs.e2e-tests.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Performance Tests**: ${{ needs.performance-tests.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Error Handling Tests**: ${{ needs.error-handling-tests.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "## Test Artifacts" >> $GITHUB_STEP_SUMMARY
+        echo "Test reports and screenshots are available in the artifacts section." >> $GITHUB_STEP_SUMMARY

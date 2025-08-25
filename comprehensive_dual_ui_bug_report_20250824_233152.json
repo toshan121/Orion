@@ -1,0 +1,90 @@
+{
+  "timestamp": "2025-08-24T23:31:52.098495+00:00",
+  "test_type": "COMPREHENSIVE_DUAL_UI_BUG_HUNTING",
+  "summary": {
+    "total_bugs": 3,
+    "critical_bugs": 0,
+    "high_bugs": 3,
+    "medium_bugs": 0,
+    "low_bugs": 0,
+    "interactions_tested": 120,
+    "crashes_detected": 0
+  },
+  "ui_breakdown": {
+    "algorithm_ui_bugs": 1,
+    "dashboard_bugs": 1,
+    "integration_bugs": 1
+  },
+  "bugs_by_category": {
+    "NAVIGATION": [
+      {
+        "timestamp": "2025-08-24T23:31:21.211070+00:00",
+        "ui": "ALGORITHM_UI",
+        "category": "NAVIGATION",
+        "severity": "HIGH",
+        "description": "Navigation failed to http://localhost:8080/docs",
+        "details": {
+          "error": "Page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:8080/docs\", waiting until \"load\"\n"
+        }
+      }
+    ],
+    "TESTING": [
+      {
+        "timestamp": "2025-08-24T23:31:38.245899+00:00",
+        "ui": "DASHBOARD",
+        "category": "TESTING",
+        "severity": "HIGH",
+        "description": "Dashboard testing failed",
+        "details": {
+          "error": "Locator.count: Execution context was destroyed, most likely because of a navigation"
+        }
+      }
+    ],
+    "DATA_SYNC": [
+      {
+        "timestamp": "2025-08-24T23:31:44.420996+00:00",
+        "ui": "INTEGRATION",
+        "category": "DATA_SYNC",
+        "severity": "HIGH",
+        "description": "Order execution not reflected in dashboard",
+        "details": {
+          "initial_count": "0",
+          "after_execution": "0"
+        }
+      }
+    ]
+  },
+  "all_bugs": [
+    {
+      "timestamp": "2025-08-24T23:31:21.211070+00:00",
+      "ui": "ALGORITHM_UI",
+      "category": "NAVIGATION",
+      "severity": "HIGH",
+      "description": "Navigation failed to http://localhost:8080/docs",
+      "details": {
+        "error": "Page.goto: Timeout 10000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:8080/docs\", waiting until \"load\"\n"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:31:38.245899+00:00",
+      "ui": "DASHBOARD",
+      "category": "TESTING",
+      "severity": "HIGH",
+      "description": "Dashboard testing failed",
+      "details": {
+        "error": "Locator.count: Execution context was destroyed, most likely because of a navigation"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:31:44.420996+00:00",
+      "ui": "INTEGRATION",
+      "category": "DATA_SYNC",
+      "severity": "HIGH",
+      "description": "Order execution not reflected in dashboard",
+      "details": {
+        "initial_count": "0",
+        "after_execution": "0"
+      }
+    }
+  ]
+}

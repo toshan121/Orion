@@ -1,0 +1,11 @@
+{
+  "session_id": "6bd3a110-7a54-44ea-8784-98301e63c553",
+  "transcript_path": "/Users/toshan/.claude/projects/-Users-toshan-PycharmProjects-Orion/6bd3a110-7a54-44ea-8784-98301e63c553.jsonl",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "/Users/toshan/PycharmProjects/Orion/complete_trading_server.py",
+    "old_string": "                if market['ask'] < state.initial_ask * 0.99:  # 1% move",
+    "new_string": "                if market['ask'] < state.initial_ask - market['spread']:  # 1 spread move, not arbitrary 1%"
+  }
+}

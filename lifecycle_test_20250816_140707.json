@@ -1,0 +1,515 @@
+{
+  "timestamp": "2025-08-16T13:07:07.130599+00:00",
+  "scenario": {
+    "symbol": "BTCUSD",
+    "side": "SELL",
+    "quantity": 7,
+    "urgency": "patient",
+    "expected_algo": "PatientPegged",
+    "strategy": "Price improvement focus",
+    "partial_fill_test": true,
+    "cancel_test": true
+  },
+  "execution_results": {
+    "scenario": {
+      "symbol": "BTCUSD",
+      "side": "SELL",
+      "quantity": 7,
+      "urgency": "patient",
+      "expected_algo": "PatientPegged",
+      "strategy": "Price improvement focus",
+      "partial_fill_test": true,
+      "cancel_test": true
+    },
+    "orders": [
+      {
+        "order_id": "ord-20250816-140644-6",
+        "part": 1,
+        "status": "ERROR"
+      },
+      {
+        "order_id": "ord-20250816-140646-1",
+        "part": 2,
+        "status": "ERROR"
+      },
+      {
+        "order_id": "ord-20250816-140649-6",
+        "part": 3,
+        "status": "ERROR"
+      }
+    ],
+    "fills": [],
+    "cancellations": [
+      {
+        "order_id": "ord-20250816-140646-1",
+        "timestamp": "2025-08-16T13:06:48.520773+00:00"
+      }
+    ],
+    "adjustments": [],
+    "timestamps": {},
+    "mongodb_data": {
+      "signals": [
+        {
+          "_id": "68a082648c8787aa91f07f56",
+          "signal_id": "sig-20250816-140644",
+          "timestamp": "2025-08-16T13:06:44.501000",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "strength": 0.8500000000000001,
+          "urgency": "patient",
+          "strategy_id": "stress_test_1",
+          "reason": "Partial fill test 1/3"
+        },
+        {
+          "_id": "68a082658c8787aa91f07f5a",
+          "signal_id": "sig-20250816-140645",
+          "timestamp": "2025-08-16T13:06:45.847000",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "strength": 0.9,
+          "urgency": "patient",
+          "strategy_id": "stress_test_2",
+          "reason": "Partial fill test 2/3"
+        },
+        {
+          "_id": "68a082698c8787aa91f07f5e",
+          "signal_id": "sig-20250816-140649",
+          "timestamp": "2025-08-16T13:06:49.531000",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "strength": 0.9500000000000001,
+          "urgency": "patient",
+          "strategy_id": "stress_test_3",
+          "reason": "Partial fill test 3/3"
+        }
+      ],
+      "orders": [
+        {
+          "_id": "68a082648c8787aa91f07f59",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "quantity": 9.0,
+          "max_price": 64447.0,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1",
+          "order_id": "ord-20250816-140644-6",
+          "timestamp": "2025-08-16T13:06:44.616000",
+          "signal_id": "sig-20250816-140644",
+          "source": "signal"
+        },
+        {
+          "_id": "68a082668c8787aa91f07f5d",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "quantity": 9.0,
+          "max_price": 64414.5,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2",
+          "order_id": "ord-20250816-140646-1",
+          "timestamp": "2025-08-16T13:06:46.125000",
+          "signal_id": "sig-20250816-140645",
+          "source": "signal",
+          "cancelled_at": "2025-08-16T13:06:48.517000",
+          "status": "CANCELLED"
+        },
+        {
+          "_id": "68a082698c8787aa91f07f61",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "quantity": 10.0,
+          "max_price": 64382.0,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3",
+          "order_id": "ord-20250816-140649-6",
+          "timestamp": "2025-08-16T13:06:49.648000",
+          "signal_id": "sig-20250816-140649",
+          "source": "signal"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "68a082648c8787aa91f07f57",
+          "signal_id": "sig-20250816-140644",
+          "timestamp": "2025-08-16T13:06:44.504000",
+          "symbol": "BTCUSD",
+          "market_price": 65000.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.8500000000000001,
+          "calculated_shares": 0.009487179487179488,
+          "final_shares": 9,
+          "position_value_gbp": 585.0,
+          "max_loss_gbp": 87.75,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a392.50 on BTCUSD at $65000.00. With 15% gap risk, need 0.009487 shares. Scaled x1000: 9 units (actual: 0.009000 shares), \u00a3585.00 position, max loss \u00a387.75"
+        },
+        {
+          "_id": "68a082658c8787aa91f07f5b",
+          "signal_id": "sig-20250816-140645",
+          "timestamp": "2025-08-16T13:06:45.850000",
+          "symbol": "BTCUSD",
+          "market_price": 65000.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 0.009743589743589744,
+          "final_shares": 9,
+          "position_value_gbp": 585.0,
+          "max_loss_gbp": 87.75,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on BTCUSD at $65000.00. With 15% gap risk, need 0.009744 shares. Scaled x1000: 9 units (actual: 0.009000 shares), \u00a3585.00 position, max loss \u00a387.75"
+        },
+        {
+          "_id": "68a082698c8787aa91f07f5f",
+          "signal_id": "sig-20250816-140649",
+          "timestamp": "2025-08-16T13:06:49.535000",
+          "symbol": "BTCUSD",
+          "market_price": 65000.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9500000000000001,
+          "calculated_shares": 0.010000000000000002,
+          "final_shares": 10,
+          "position_value_gbp": 650.0,
+          "max_loss_gbp": 97.5,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a397.50 on BTCUSD at $65000.00. With 15% gap risk, need 0.010000 shares. Scaled x1000: 10 units (actual: 0.010000 shares), \u00a3650.00 position, max loss \u00a397.50"
+        }
+      ],
+      "risk_checks": [],
+      "order_adjustments": [],
+      "executions": [],
+      "tca_analysis": [],
+      "alerts": [],
+      "system_logs": [],
+      "monitoring_events": []
+    },
+    "lifecycle_data": {
+      "signals": [
+        {
+          "_id": "68a082648c8787aa91f07f56",
+          "signal_id": "sig-20250816-140644",
+          "timestamp": "2025-08-16T13:06:44.501000",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "strength": 0.8500000000000001,
+          "urgency": "patient",
+          "strategy_id": "stress_test_1",
+          "reason": "Partial fill test 1/3"
+        },
+        {
+          "_id": "68a082658c8787aa91f07f5a",
+          "signal_id": "sig-20250816-140645",
+          "timestamp": "2025-08-16T13:06:45.847000",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "strength": 0.9,
+          "urgency": "patient",
+          "strategy_id": "stress_test_2",
+          "reason": "Partial fill test 2/3"
+        },
+        {
+          "_id": "68a082698c8787aa91f07f5e",
+          "signal_id": "sig-20250816-140649",
+          "timestamp": "2025-08-16T13:06:49.531000",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "strength": 0.9500000000000001,
+          "urgency": "patient",
+          "strategy_id": "stress_test_3",
+          "reason": "Partial fill test 3/3"
+        }
+      ],
+      "orders": [
+        {
+          "_id": "68a082648c8787aa91f07f59",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "quantity": 9.0,
+          "max_price": 64447.0,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1",
+          "order_id": "ord-20250816-140644-6",
+          "timestamp": "2025-08-16T13:06:44.616000",
+          "signal_id": "sig-20250816-140644",
+          "source": "signal"
+        },
+        {
+          "_id": "68a082668c8787aa91f07f5d",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "quantity": 9.0,
+          "max_price": 64414.5,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2",
+          "order_id": "ord-20250816-140646-1",
+          "timestamp": "2025-08-16T13:06:46.125000",
+          "signal_id": "sig-20250816-140645",
+          "source": "signal",
+          "cancelled_at": "2025-08-16T13:06:48.517000",
+          "status": "CANCELLED"
+        },
+        {
+          "_id": "68a082698c8787aa91f07f61",
+          "symbol": "BTCUSD",
+          "side": "SELL",
+          "quantity": 10.0,
+          "max_price": 64382.0,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3",
+          "order_id": "ord-20250816-140649-6",
+          "timestamp": "2025-08-16T13:06:49.648000",
+          "signal_id": "sig-20250816-140649",
+          "source": "signal"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "68a082648c8787aa91f07f57",
+          "signal_id": "sig-20250816-140644",
+          "timestamp": "2025-08-16T13:06:44.504000",
+          "symbol": "BTCUSD",
+          "market_price": 65000.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.8500000000000001,
+          "calculated_shares": 0.009487179487179488,
+          "final_shares": 9,
+          "position_value_gbp": 585.0,
+          "max_loss_gbp": 87.75,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a392.50 on BTCUSD at $65000.00. With 15% gap risk, need 0.009487 shares. Scaled x1000: 9 units (actual: 0.009000 shares), \u00a3585.00 position, max loss \u00a387.75"
+        },
+        {
+          "_id": "68a082658c8787aa91f07f5b",
+          "signal_id": "sig-20250816-140645",
+          "timestamp": "2025-08-16T13:06:45.850000",
+          "symbol": "BTCUSD",
+          "market_price": 65000.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 0.009743589743589744,
+          "final_shares": 9,
+          "position_value_gbp": 585.0,
+          "max_loss_gbp": 87.75,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on BTCUSD at $65000.00. With 15% gap risk, need 0.009744 shares. Scaled x1000: 9 units (actual: 0.009000 shares), \u00a3585.00 position, max loss \u00a387.75"
+        },
+        {
+          "_id": "68a082698c8787aa91f07f5f",
+          "signal_id": "sig-20250816-140649",
+          "timestamp": "2025-08-16T13:06:49.535000",
+          "symbol": "BTCUSD",
+          "market_price": 65000.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9500000000000001,
+          "calculated_shares": 0.010000000000000002,
+          "final_shares": 10,
+          "position_value_gbp": 650.0,
+          "max_loss_gbp": 97.5,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a397.50 on BTCUSD at $65000.00. With 15% gap risk, need 0.010000 shares. Scaled x1000: 10 units (actual: 0.010000 shares), \u00a3650.00 position, max loss \u00a397.50"
+        }
+      ],
+      "risk_checks": [],
+      "order_adjustments": [],
+      "executions": [],
+      "tca_analysis": [],
+      "alerts": [],
+      "system_logs": [],
+      "monitoring_events": []
+    }
+  },
+  "lifecycle_data": {
+    "signals": [
+      {
+        "_id": "68a082648c8787aa91f07f56",
+        "signal_id": "sig-20250816-140644",
+        "timestamp": "2025-08-16T13:06:44.501000",
+        "symbol": "BTCUSD",
+        "side": "SELL",
+        "strength": 0.8500000000000001,
+        "urgency": "patient",
+        "strategy_id": "stress_test_1",
+        "reason": "Partial fill test 1/3"
+      },
+      {
+        "_id": "68a082658c8787aa91f07f5a",
+        "signal_id": "sig-20250816-140645",
+        "timestamp": "2025-08-16T13:06:45.847000",
+        "symbol": "BTCUSD",
+        "side": "SELL",
+        "strength": 0.9,
+        "urgency": "patient",
+        "strategy_id": "stress_test_2",
+        "reason": "Partial fill test 2/3"
+      },
+      {
+        "_id": "68a082698c8787aa91f07f5e",
+        "signal_id": "sig-20250816-140649",
+        "timestamp": "2025-08-16T13:06:49.531000",
+        "symbol": "BTCUSD",
+        "side": "SELL",
+        "strength": 0.9500000000000001,
+        "urgency": "patient",
+        "strategy_id": "stress_test_3",
+        "reason": "Partial fill test 3/3"
+      }
+    ],
+    "orders": [
+      {
+        "_id": "68a082648c8787aa91f07f59",
+        "symbol": "BTCUSD",
+        "side": "SELL",
+        "quantity": 9.0,
+        "max_price": 64447.0,
+        "urgency": "patient",
+        "time_limit": 120,
+        "strategy_id": "stress_test_1",
+        "order_id": "ord-20250816-140644-6",
+        "timestamp": "2025-08-16T13:06:44.616000",
+        "signal_id": "sig-20250816-140644",
+        "source": "signal"
+      },
+      {
+        "_id": "68a082668c8787aa91f07f5d",
+        "symbol": "BTCUSD",
+        "side": "SELL",
+        "quantity": 9.0,
+        "max_price": 64414.5,
+        "urgency": "patient",
+        "time_limit": 120,
+        "strategy_id": "stress_test_2",
+        "order_id": "ord-20250816-140646-1",
+        "timestamp": "2025-08-16T13:06:46.125000",
+        "signal_id": "sig-20250816-140645",
+        "source": "signal",
+        "cancelled_at": "2025-08-16T13:06:48.517000",
+        "status": "CANCELLED"
+      },
+      {
+        "_id": "68a082698c8787aa91f07f61",
+        "symbol": "BTCUSD",
+        "side": "SELL",
+        "quantity": 10.0,
+        "max_price": 64382.0,
+        "urgency": "patient",
+        "time_limit": 120,
+        "strategy_id": "stress_test_3",
+        "order_id": "ord-20250816-140649-6",
+        "timestamp": "2025-08-16T13:06:49.648000",
+        "signal_id": "sig-20250816-140649",
+        "source": "signal"
+      }
+    ],
+    "position_sizing": [
+      {
+        "_id": "68a082648c8787aa91f07f57",
+        "signal_id": "sig-20250816-140644",
+        "timestamp": "2025-08-16T13:06:44.504000",
+        "symbol": "BTCUSD",
+        "market_price": 65000.0,
+        "risk_per_trade_gbp": 100,
+        "max_gap_risk_pct": 0.15,
+        "signal_strength": 0.8500000000000001,
+        "calculated_shares": 0.009487179487179488,
+        "final_shares": 9,
+        "position_value_gbp": 585.0,
+        "max_loss_gbp": 87.75,
+        "sizing_method": "crypto_scaled_x1000",
+        "explanation": "Risking \u00a392.50 on BTCUSD at $65000.00. With 15% gap risk, need 0.009487 shares. Scaled x1000: 9 units (actual: 0.009000 shares), \u00a3585.00 position, max loss \u00a387.75"
+      },
+      {
+        "_id": "68a082658c8787aa91f07f5b",
+        "signal_id": "sig-20250816-140645",
+        "timestamp": "2025-08-16T13:06:45.850000",
+        "symbol": "BTCUSD",
+        "market_price": 65000.0,
+        "risk_per_trade_gbp": 100,
+        "max_gap_risk_pct": 0.15,
+        "signal_strength": 0.9,
+        "calculated_shares": 0.009743589743589744,
+        "final_shares": 9,
+        "position_value_gbp": 585.0,
+        "max_loss_gbp": 87.75,
+        "sizing_method": "crypto_scaled_x1000",
+        "explanation": "Risking \u00a395.00 on BTCUSD at $65000.00. With 15% gap risk, need 0.009744 shares. Scaled x1000: 9 units (actual: 0.009000 shares), \u00a3585.00 position, max loss \u00a387.75"
+      },
+      {
+        "_id": "68a082698c8787aa91f07f5f",
+        "signal_id": "sig-20250816-140649",
+        "timestamp": "2025-08-16T13:06:49.535000",
+        "symbol": "BTCUSD",
+        "market_price": 65000.0,
+        "risk_per_trade_gbp": 100,
+        "max_gap_risk_pct": 0.15,
+        "signal_strength": 0.9500000000000001,
+        "calculated_shares": 0.010000000000000002,
+        "final_shares": 10,
+        "position_value_gbp": 650.0,
+        "max_loss_gbp": 97.5,
+        "sizing_method": "crypto_scaled_x1000",
+        "explanation": "Risking \u00a397.50 on BTCUSD at $65000.00. With 15% gap risk, need 0.010000 shares. Scaled x1000: 10 units (actual: 0.010000 shares), \u00a3650.00 position, max loss \u00a397.50"
+      }
+    ],
+    "risk_checks": [],
+    "order_adjustments": [],
+    "executions": [],
+    "tca_analysis": [],
+    "alerts": [],
+    "system_logs": [],
+    "monitoring_events": []
+  },
+  "llm_validation": {
+    "working": false,
+    "algorithm_selection": {
+      "correct": true,
+      "expected": "PatientPegged",
+      "actual": "PatientPegged",
+      "reasoning": "The 'urgency' was set to 'patient', which corresponds to the 'PatientPegged' algorithm as expected."
+    },
+    "position_sizing": {
+      "correct": true,
+      "risk_managed": true,
+      "reasoning": "Position sizing appears to be calculated correctly based on the provided market price, risk per trade, and gap risk percentage. The 'crypto_scaled_x1000' method is used as expected, and the explanations align with the calculations."
+    },
+    "risk_checks": {
+      "performed": false,
+      "passed": null,
+      "reasoning": "The Risk Check Data is empty, indicating that risk checks were not performed during this test. This is a concern."
+    },
+    "partial_fills": {
+      "tested": true,
+      "handled_correctly": false,
+      "reasoning": "The orders resulted in errors, indicating that partial fills were not handled correctly. The system should be able to handle partial fills gracefully."
+    },
+    "cancellations": {
+      "tested": true,
+      "handled_correctly": false,
+      "reasoning": "One order was cancelled, but all orders resulted in errors. The system should be able to handle cancellations without errors."
+    },
+    "overall_assessment": {
+      "score": 30,
+      "issues_found": [
+        "Orders resulted in errors.",
+        "Risk checks were not performed.",
+        "Partial fills were not handled correctly.",
+        "Cancellations were not processed correctly."
+      ],
+      "strengths": [
+        "Correct algorithm selection.",
+        "Position sizing is calculated correctly."
+      ],
+      "recommendation": "The system is not working correctly and is not ready for production use. The errors need to be investigated and resolved. Risk checks need to be implemented and tested. Partial fill and cancellation handling needs to be improved."
+    }
+  },
+  "working": false
+}

@@ -1,0 +1,32 @@
+{
+  "timestamp": "2025-08-17T02:32:58.863480+00:00",
+  "components": {
+    "1. OMS (Order Management)": true,
+    "2. Risk Manager": true,
+    "3. SOR (Smart Order Router)": true,
+    "4. Order Monitor": true,
+    "5. TCA (Transaction Cost Analysis)": false,
+    "6. Alert System": false,
+    "7. Position Manager": true,
+    "8. Broker Gateway": true,
+    "9. MongoDB Connection": true,
+    "10. Redis Connection": true,
+    "11. Alpaca Connection": true,
+    "12. Kafka/Messaging": true,
+    "13. Market Data Feed": true,
+    "14. Signal Processing": true,
+    "15. Position Sizing": true,
+    "16. Aggressive Algorithm": true,
+    "17. Adaptive Algorithm": true,
+    "18. Patient Algorithm": true,
+    "19. Performance Metrics": true
+  },
+  "monitor_ok": true,
+  "webapp_ok": true,
+  "silent_failures": [],
+  "all_failures": [
+    "Alert System not generating alerts"
+  ],
+  "passed": false,
+  "pass_rate": 0.8947368421052632
+}

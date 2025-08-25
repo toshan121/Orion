@@ -1,0 +1,242 @@
+[
+  {
+    "algo": "MARKETABLE_LIMIT",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.027132987976074,
+    "errors": [
+      "{'_id': '68963ef91ca23c9113b467f3', 'order_id': 'ord-9e3f3fbd-6532-4ff0-9087-efc86a1d112d', 'trace_id': 'test-MARKETABLE_LIMIT-BUY-1754676981272', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:16:25.289000', 'raw_event': {'order_id': 'ord-9e3f3fbd-6532-4ff0-9087-efc86a1d112d', 'trace_id': 'test-MARKETABLE_LIMIT-BUY-1754676981272', 'child_order_id': 'child-1754676981.279055', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-MARKETABLE_LIMIT-BUY-1754676981272",
+    "order_id": "ord-9e3f3fbd-6532-4ff0-9087-efc86a1d112d"
+  },
+  {
+    "algo": "MARKETABLE_LIMIT",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.032786130905151,
+    "errors": [
+      "{'_id': '68963eff1ca23c9113b467f4', 'order_id': 'ord-f8245838-a38e-4690-b991-49b9acdb8160', 'trace_id': 'test-MARKETABLE_LIMIT-SELL-1754676987309', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:16:31.319000', 'raw_event': {'order_id': 'ord-f8245838-a38e-4690-b991-49b9acdb8160', 'trace_id': 'test-MARKETABLE_LIMIT-SELL-1754676987309', 'child_order_id': 'child-1754676987.314571', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-MARKETABLE_LIMIT-SELL-1754676987309",
+    "order_id": "ord-f8245838-a38e-4690-b991-49b9acdb8160"
+  },
+  {
+    "algo": "ADAPTIVE_URGENT",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.037575960159302,
+    "errors": [
+      "{'_id': '68963f051ca23c9113b467f5', 'order_id': 'ord-323d81af-523e-4424-a69d-d76be080745a', 'trace_id': 'test-ADAPTIVE_URGENT-BUY-1754676993356', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:16:37.374000', 'raw_event': {'order_id': 'ord-323d81af-523e-4424-a69d-d76be080745a', 'trace_id': 'test-ADAPTIVE_URGENT-BUY-1754676993356', 'child_order_id': 'child-1754676993.364099', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-ADAPTIVE_URGENT-BUY-1754676993356",
+    "order_id": "ord-323d81af-523e-4424-a69d-d76be080745a"
+  },
+  {
+    "algo": "ADAPTIVE_URGENT",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 6.06341814994812,
+    "errors": [
+      "{'_id': '68963f0c1ca23c9113b467f6', 'order_id': 'ord-85827529-eb2b-403c-af29-fafe13235e24', 'trace_id': 'test-ADAPTIVE_URGENT-SELL-1754676999413', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:16:44.447000', 'raw_event': {'order_id': 'ord-85827529-eb2b-403c-af29-fafe13235e24', 'trace_id': 'test-ADAPTIVE_URGENT-SELL-1754676999413', 'child_order_id': 'child-1754676999.430859', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-ADAPTIVE_URGENT-SELL-1754676999413",
+    "order_id": "ord-85827529-eb2b-403c-af29-fafe13235e24"
+  },
+  {
+    "algo": "ADAPTIVE_NORMAL",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.034242868423462,
+    "errors": [
+      "{'_id': '68963f131ca23c9113b467f8', 'order_id': 'ord-0c708389-22e8-4159-ac32-75dd762e6bbb', 'trace_id': 'test-ADAPTIVE_NORMAL-BUY-1754677007496', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:16:51.514000', 'raw_event': {'order_id': 'ord-0c708389-22e8-4159-ac32-75dd762e6bbb', 'trace_id': 'test-ADAPTIVE_NORMAL-BUY-1754677007496', 'child_order_id': 'child-1754677007.503647', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-ADAPTIVE_NORMAL-BUY-1754677007496",
+    "order_id": "ord-0c708389-22e8-4159-ac32-75dd762e6bbb"
+  },
+  {
+    "algo": "ADAPTIVE_NORMAL",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.029149055480957,
+    "errors": [
+      "{'_id': '68963f191ca23c9113b467f9', 'order_id': 'ord-5155009b-630a-40f1-8231-68dbc3b62077', 'trace_id': 'test-ADAPTIVE_NORMAL-SELL-1754677013542', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:16:57.566000', 'raw_event': {'order_id': 'ord-5155009b-630a-40f1-8231-68dbc3b62077', 'trace_id': 'test-ADAPTIVE_NORMAL-SELL-1754677013542', 'child_order_id': 'child-1754677013.554741', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-ADAPTIVE_NORMAL-SELL-1754677013542",
+    "order_id": "ord-5155009b-630a-40f1-8231-68dbc3b62077"
+  },
+  {
+    "algo": "ADAPTIVE_PATIENT",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.0412757396698,
+    "errors": [
+      "{'_id': '68963f1f1ca23c9113b467fa', 'order_id': 'ord-f0877290-ca02-4be7-a677-bc34273f8e29', 'trace_id': 'test-ADAPTIVE_PATIENT-BUY-1754677019590', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:03.609000', 'raw_event': {'order_id': 'ord-f0877290-ca02-4be7-a677-bc34273f8e29', 'trace_id': 'test-ADAPTIVE_PATIENT-BUY-1754677019590', 'child_order_id': 'child-1754677019.602806', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-ADAPTIVE_PATIENT-BUY-1754677019590",
+    "order_id": "ord-f0877290-ca02-4be7-a677-bc34273f8e29"
+  },
+  {
+    "algo": "ADAPTIVE_PATIENT",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.04127836227417,
+    "errors": [
+      "{'_id': '68963f251ca23c9113b467fb', 'order_id': 'ord-1b5bdf9b-edcc-4bc1-9d5b-6d3667db9cca', 'trace_id': 'test-ADAPTIVE_PATIENT-SELL-1754677025648', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:09.673000', 'raw_event': {'order_id': 'ord-1b5bdf9b-edcc-4bc1-9d5b-6d3667db9cca', 'trace_id': 'test-ADAPTIVE_PATIENT-SELL-1754677025648', 'child_order_id': 'child-1754677025.663201', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-ADAPTIVE_PATIENT-SELL-1754677025648",
+    "order_id": "ord-1b5bdf9b-edcc-4bc1-9d5b-6d3667db9cca"
+  },
+  {
+    "algo": "VWAP",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.036130905151367,
+    "errors": [
+      "{'_id': '68963f2b1ca23c9113b467fc', 'order_id': 'ord-75954faa-b715-4e69-ab59-07b18970952d', 'trace_id': 'test-VWAP-BUY-1754677031711', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:15.735000', 'raw_event': {'order_id': 'ord-75954faa-b715-4e69-ab59-07b18970952d', 'trace_id': 'test-VWAP-BUY-1754677031711', 'child_order_id': 'child-1754677031.728419', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-VWAP-BUY-1754677031711",
+    "order_id": "ord-75954faa-b715-4e69-ab59-07b18970952d"
+  },
+  {
+    "algo": "VWAP",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.0365800857543945,
+    "errors": [
+      "{'_id': '68963f311ca23c9113b467fd', 'order_id': 'ord-d5e0e3b4-c81c-4f0a-8a48-218856c4c271', 'trace_id': 'test-VWAP-SELL-1754677037759', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:21.786000', 'raw_event': {'order_id': 'ord-d5e0e3b4-c81c-4f0a-8a48-218856c4c271', 'trace_id': 'test-VWAP-SELL-1754677037759', 'child_order_id': 'child-1754677037.774678', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-VWAP-SELL-1754677037759",
+    "order_id": "ord-d5e0e3b4-c81c-4f0a-8a48-218856c4c271"
+  },
+  {
+    "algo": "TWAP",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.0302979946136475,
+    "errors": [
+      "{'_id': '68963f371ca23c9113b467fe', 'order_id': 'ord-b0e003a9-ade5-47bc-b9d3-ef5281d23ae8', 'trace_id': 'test-TWAP-BUY-1754677043807', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:27.828000', 'raw_event': {'order_id': 'ord-b0e003a9-ade5-47bc-b9d3-ef5281d23ae8', 'trace_id': 'test-TWAP-BUY-1754677043807', 'child_order_id': 'child-1754677043.81676', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-TWAP-BUY-1754677043807",
+    "order_id": "ord-b0e003a9-ade5-47bc-b9d3-ef5281d23ae8"
+  },
+  {
+    "algo": "TWAP",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.0476720333099365,
+    "errors": [
+      "{'_id': '68963f3d1ca23c9113b467ff', 'order_id': 'ord-b950ab6e-8dfe-49c8-9396-588a1b343f65', 'trace_id': 'test-TWAP-SELL-1754677049856', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:33.883000', 'raw_event': {'order_id': 'ord-b950ab6e-8dfe-49c8-9396-588a1b343f65', 'trace_id': 'test-TWAP-SELL-1754677049856', 'child_order_id': 'child-1754677049.870186', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-TWAP-SELL-1754677049856",
+    "order_id": "ord-b950ab6e-8dfe-49c8-9396-588a1b343f65"
+  },
+  {
+    "algo": "PEGGED_TO_MIDPOINT",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.037076950073242,
+    "errors": [
+      "{'_id': '68963f431ca23c9113b46800', 'order_id': 'ord-445d7fd4-d781-4ea0-bbd7-1b12698eaecb', 'trace_id': 'test-PEGGED_TO_MIDPOINT-BUY-1754677055920', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:39.938000', 'raw_event': {'order_id': 'ord-445d7fd4-d781-4ea0-bbd7-1b12698eaecb', 'trace_id': 'test-PEGGED_TO_MIDPOINT-BUY-1754677055920', 'child_order_id': 'child-1754677055.93402', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-PEGGED_TO_MIDPOINT-BUY-1754677055920",
+    "order_id": "ord-445d7fd4-d781-4ea0-bbd7-1b12698eaecb"
+  },
+  {
+    "algo": "PEGGED_TO_MIDPOINT",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.038467168807983,
+    "errors": [
+      "{'_id': '68963f491ca23c9113b46801', 'order_id': 'ord-bc8d6fed-17ac-487d-8f8b-4b912bf2f835', 'trace_id': 'test-PEGGED_TO_MIDPOINT-SELL-1754677061977', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:45.996000', 'raw_event': {'order_id': 'ord-bc8d6fed-17ac-487d-8f8b-4b912bf2f835', 'trace_id': 'test-PEGGED_TO_MIDPOINT-SELL-1754677061977', 'child_order_id': 'child-1754677061.988814', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-PEGGED_TO_MIDPOINT-SELL-1754677061977",
+    "order_id": "ord-bc8d6fed-17ac-487d-8f8b-4b912bf2f835"
+  },
+  {
+    "algo": "PEGGED_TO_BENCHMARK",
+    "side": "BUY",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.0357890129089355,
+    "errors": [
+      "{'_id': '68963f501ca23c9113b46802', 'order_id': 'ord-61ee5171-2869-4108-b8e7-46afea90a7d9', 'trace_id': 'test-PEGGED_TO_BENCHMARK-BUY-1754677068034', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:52.056000', 'raw_event': {'order_id': 'ord-61ee5171-2869-4108-b8e7-46afea90a7d9', 'trace_id': 'test-PEGGED_TO_BENCHMARK-BUY-1754677068034', 'child_order_id': 'child-1754677068.045165', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-PEGGED_TO_BENCHMARK-BUY-1754677068034",
+    "order_id": "ord-61ee5171-2869-4108-b8e7-46afea90a7d9"
+  },
+  {
+    "algo": "PEGGED_TO_BENCHMARK",
+    "side": "SELL",
+    "success": true,
+    "status": "SUCCESS",
+    "filled": true,
+    "fill_price": null,
+    "risk_approved": true,
+    "duration": 4.023432970046997,
+    "errors": [
+      "{'_id': '68963f561ca23c9113b46803', 'order_id': 'ord-2f8731c5-7d65-43ca-8c15-9637cfc9c09c', 'trace_id': 'test-PEGGED_TO_BENCHMARK-SELL-1754677074084', 'action': 'EXECUTION_UPDATE', 'status': 'SUCCESS', 'timestamp': '2025-08-08T18:17:58.097000', 'raw_event': {'order_id': 'ord-2f8731c5-7d65-43ca-8c15-9637cfc9c09c', 'trace_id': 'test-PEGGED_TO_BENCHMARK-SELL-1754677074084', 'child_order_id': 'child-1754677074.090151', 'status': 'SUCCESS', 'filled_quantity': 26.0, 'avg_price': 0, 'execution_time': 0, 'error': None, 'action': 'EXECUTION_UPDATE'}, '_collection': 'broker_events'}"
+    ],
+    "trace_id": "test-PEGGED_TO_BENCHMARK-SELL-1754677074084",
+    "order_id": "ord-2f8731c5-7d65-43ca-8c15-9637cfc9c09c"
+  }
+]

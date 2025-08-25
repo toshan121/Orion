@@ -1,0 +1,468 @@
+{
+  "timestamp": "2025-08-24T23:13:48.428406+00:00",
+  "summary": {
+    "total_bugs": 21,
+    "critical_bugs": 7,
+    "high_bugs": 7,
+    "medium_bugs": 7,
+    "low_bugs": 0
+  },
+  "bugs_by_category": {
+    "PAGE_LOAD": [
+      {
+        "timestamp": "2025-08-24T23:12:28.278596+00:00",
+        "category": "PAGE_LOAD",
+        "severity": "CRITICAL",
+        "description": "System Monitoring returns HTTP 404",
+        "details": {
+          "url": "http://localhost:8080/monitoring",
+          "status_code": 404
+        }
+      },
+      {
+        "timestamp": "2025-08-24T23:12:32.660663+00:00",
+        "category": "PAGE_LOAD",
+        "severity": "CRITICAL",
+        "description": "Portfolio Management returns HTTP 404",
+        "details": {
+          "url": "http://localhost:8080/portfolio",
+          "status_code": 404
+        }
+      },
+      {
+        "timestamp": "2025-08-24T23:12:34.669462+00:00",
+        "category": "PAGE_LOAD",
+        "severity": "CRITICAL",
+        "description": "Alert Management returns HTTP 404",
+        "details": {
+          "url": "http://localhost:8080/alerts",
+          "status_code": 404
+        }
+      }
+    ],
+    "JAVASCRIPT": [
+      {
+        "timestamp": "2025-08-24T23:12:28.278633+00:00",
+        "category": "JAVASCRIPT",
+        "severity": "HIGH",
+        "description": "System Monitoring has console errors",
+        "details": {
+          "errors": [
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          ],
+          "total_errors": 3
+        }
+      },
+      {
+        "timestamp": "2025-08-24T23:12:32.660706+00:00",
+        "category": "JAVASCRIPT",
+        "severity": "HIGH",
+        "description": "Portfolio Management has console errors",
+        "details": {
+          "errors": [
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          ],
+          "total_errors": 5
+        }
+      },
+      {
+        "timestamp": "2025-08-24T23:12:34.669481+00:00",
+        "category": "JAVASCRIPT",
+        "severity": "HIGH",
+        "description": "Alert Management has console errors",
+        "details": {
+          "errors": [
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          ],
+          "total_errors": 6
+        }
+      }
+    ],
+    "NETWORK": [
+      {
+        "timestamp": "2025-08-24T23:12:28.278641+00:00",
+        "category": "NETWORK",
+        "severity": "MEDIUM",
+        "description": "System Monitoring has failed network requests",
+        "details": {
+          "failures": [
+            "404: http://localhost:8080/monitoring",
+            "404: http://localhost:8080/monitoring",
+            "404: http://localhost:8080/monitoring"
+          ],
+          "total_failures": 3
+        }
+      },
+      {
+        "timestamp": "2025-08-24T23:12:32.660724+00:00",
+        "category": "NETWORK",
+        "severity": "MEDIUM",
+        "description": "Portfolio Management has failed network requests",
+        "details": {
+          "failures": [
+            "404: http://localhost:8080/portfolio",
+            "404: http://localhost:8080/portfolio",
+            "404: http://localhost:8080/portfolio",
+            "404: http://localhost:8080/portfolio",
+            "404: http://localhost:8080/portfolio"
+          ],
+          "total_failures": 5
+        }
+      },
+      {
+        "timestamp": "2025-08-24T23:12:34.669490+00:00",
+        "category": "NETWORK",
+        "severity": "MEDIUM",
+        "description": "Alert Management has failed network requests",
+        "details": {
+          "failures": [
+            "404: http://localhost:8080/alerts",
+            "404: http://localhost:8080/alerts",
+            "404: http://localhost:8080/alerts",
+            "404: http://localhost:8080/alerts",
+            "404: http://localhost:8080/alerts"
+          ],
+          "total_failures": 6
+        }
+      }
+    ],
+    "UI_MISSING": [
+      {
+        "timestamp": "2025-08-24T23:12:36.774541+00:00",
+        "category": "UI_MISSING",
+        "severity": "CRITICAL",
+        "description": "Symbol input field missing",
+        "details": {}
+      },
+      {
+        "timestamp": "2025-08-24T23:12:36.776054+00:00",
+        "category": "UI_MISSING",
+        "severity": "CRITICAL",
+        "description": "Side select field missing",
+        "details": {}
+      },
+      {
+        "timestamp": "2025-08-24T23:12:36.777186+00:00",
+        "category": "UI_MISSING",
+        "severity": "CRITICAL",
+        "description": "Urgency select field missing",
+        "details": {}
+      },
+      {
+        "timestamp": "2025-08-24T23:12:36.778735+00:00",
+        "category": "UI_MISSING",
+        "severity": "CRITICAL",
+        "description": "Execute button missing",
+        "details": {}
+      }
+    ],
+    "UI_TESTING": [
+      {
+        "timestamp": "2025-08-24T23:13:06.780778+00:00",
+        "category": "UI_TESTING",
+        "severity": "HIGH",
+        "description": "Algorithm execution UI test failed",
+        "details": {
+          "error": "Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#symbol\")\n"
+        }
+      }
+    ],
+    "WEBSOCKET": [
+      {
+        "timestamp": "2025-08-24T23:13:11.824390+00:00",
+        "category": "WEBSOCKET",
+        "severity": "HIGH",
+        "description": "No WebSocket connections established",
+        "details": {}
+      }
+    ],
+    "REALTIME": [
+      {
+        "timestamp": "2025-08-24T23:13:11.848463+00:00",
+        "category": "REALTIME",
+        "severity": "MEDIUM",
+        "description": "No real-time update elements found",
+        "details": {}
+      }
+    ],
+    "RESPONSIVE": [
+      {
+        "timestamp": "2025-08-24T23:13:15.093080+00:00",
+        "category": "RESPONSIVE",
+        "severity": "MEDIUM",
+        "description": "Horizontal scroll on Tablet",
+        "details": {
+          "viewport": "768x1024",
+          "scroll_width": 844
+        }
+      },
+      {
+        "timestamp": "2025-08-24T23:13:15.165160+00:00",
+        "category": "RESPONSIVE",
+        "severity": "MEDIUM",
+        "description": "Horizontal scroll on Mobile",
+        "details": {
+          "viewport": "375x667",
+          "scroll_width": 844
+        }
+      }
+    ],
+    "DATA_DISPLAY": [
+      {
+        "timestamp": "2025-08-24T23:13:18.252448+00:00",
+        "category": "DATA_DISPLAY",
+        "severity": "MEDIUM",
+        "description": "No health status displayed in UI",
+        "details": {}
+      }
+    ],
+    "ERROR_HANDLING_TESTING": [
+      {
+        "timestamp": "2025-08-24T23:13:48.358925+00:00",
+        "category": "ERROR_HANDLING_TESTING",
+        "severity": "HIGH",
+        "description": "Error handling testing failed",
+        "details": {
+          "error": "Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#symbol\")\n"
+        }
+      }
+    ],
+    "NAVIGATION": [
+      {
+        "timestamp": "2025-08-24T23:13:48.428354+00:00",
+        "category": "NAVIGATION",
+        "severity": "HIGH",
+        "description": "No navigation links found",
+        "details": {}
+      }
+    ]
+  },
+  "all_bugs": [
+    {
+      "timestamp": "2025-08-24T23:12:28.278596+00:00",
+      "category": "PAGE_LOAD",
+      "severity": "CRITICAL",
+      "description": "System Monitoring returns HTTP 404",
+      "details": {
+        "url": "http://localhost:8080/monitoring",
+        "status_code": 404
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:28.278633+00:00",
+      "category": "JAVASCRIPT",
+      "severity": "HIGH",
+      "description": "System Monitoring has console errors",
+      "details": {
+        "errors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "total_errors": 3
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:28.278641+00:00",
+      "category": "NETWORK",
+      "severity": "MEDIUM",
+      "description": "System Monitoring has failed network requests",
+      "details": {
+        "failures": [
+          "404: http://localhost:8080/monitoring",
+          "404: http://localhost:8080/monitoring",
+          "404: http://localhost:8080/monitoring"
+        ],
+        "total_failures": 3
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:32.660663+00:00",
+      "category": "PAGE_LOAD",
+      "severity": "CRITICAL",
+      "description": "Portfolio Management returns HTTP 404",
+      "details": {
+        "url": "http://localhost:8080/portfolio",
+        "status_code": 404
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:32.660706+00:00",
+      "category": "JAVASCRIPT",
+      "severity": "HIGH",
+      "description": "Portfolio Management has console errors",
+      "details": {
+        "errors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "total_errors": 5
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:32.660724+00:00",
+      "category": "NETWORK",
+      "severity": "MEDIUM",
+      "description": "Portfolio Management has failed network requests",
+      "details": {
+        "failures": [
+          "404: http://localhost:8080/portfolio",
+          "404: http://localhost:8080/portfolio",
+          "404: http://localhost:8080/portfolio",
+          "404: http://localhost:8080/portfolio",
+          "404: http://localhost:8080/portfolio"
+        ],
+        "total_failures": 5
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:34.669462+00:00",
+      "category": "PAGE_LOAD",
+      "severity": "CRITICAL",
+      "description": "Alert Management returns HTTP 404",
+      "details": {
+        "url": "http://localhost:8080/alerts",
+        "status_code": 404
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:34.669481+00:00",
+      "category": "JAVASCRIPT",
+      "severity": "HIGH",
+      "description": "Alert Management has console errors",
+      "details": {
+        "errors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "total_errors": 6
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:34.669490+00:00",
+      "category": "NETWORK",
+      "severity": "MEDIUM",
+      "description": "Alert Management has failed network requests",
+      "details": {
+        "failures": [
+          "404: http://localhost:8080/alerts",
+          "404: http://localhost:8080/alerts",
+          "404: http://localhost:8080/alerts",
+          "404: http://localhost:8080/alerts",
+          "404: http://localhost:8080/alerts"
+        ],
+        "total_failures": 6
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:12:36.774541+00:00",
+      "category": "UI_MISSING",
+      "severity": "CRITICAL",
+      "description": "Symbol input field missing",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T23:12:36.776054+00:00",
+      "category": "UI_MISSING",
+      "severity": "CRITICAL",
+      "description": "Side select field missing",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T23:12:36.777186+00:00",
+      "category": "UI_MISSING",
+      "severity": "CRITICAL",
+      "description": "Urgency select field missing",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T23:12:36.778735+00:00",
+      "category": "UI_MISSING",
+      "severity": "CRITICAL",
+      "description": "Execute button missing",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T23:13:06.780778+00:00",
+      "category": "UI_TESTING",
+      "severity": "HIGH",
+      "description": "Algorithm execution UI test failed",
+      "details": {
+        "error": "Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#symbol\")\n"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:13:11.824390+00:00",
+      "category": "WEBSOCKET",
+      "severity": "HIGH",
+      "description": "No WebSocket connections established",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T23:13:11.848463+00:00",
+      "category": "REALTIME",
+      "severity": "MEDIUM",
+      "description": "No real-time update elements found",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T23:13:15.093080+00:00",
+      "category": "RESPONSIVE",
+      "severity": "MEDIUM",
+      "description": "Horizontal scroll on Tablet",
+      "details": {
+        "viewport": "768x1024",
+        "scroll_width": 844
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:13:15.165160+00:00",
+      "category": "RESPONSIVE",
+      "severity": "MEDIUM",
+      "description": "Horizontal scroll on Mobile",
+      "details": {
+        "viewport": "375x667",
+        "scroll_width": 844
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:13:18.252448+00:00",
+      "category": "DATA_DISPLAY",
+      "severity": "MEDIUM",
+      "description": "No health status displayed in UI",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T23:13:48.358925+00:00",
+      "category": "ERROR_HANDLING_TESTING",
+      "severity": "HIGH",
+      "description": "Error handling testing failed",
+      "details": {
+        "error": "Locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#symbol\")\n"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:13:48.428354+00:00",
+      "category": "NAVIGATION",
+      "severity": "HIGH",
+      "description": "No navigation links found",
+      "details": {}
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Core dependencies
+python-dotenv==1.0.0
+pydantic==2.5.0
+
+# Interactive Brokers - installed from lib/IBJts
+# ibapi - manually installed from downloaded TWS API
+
+# MongoDB
+pymongo==4.6.0
+motor==3.3.2
+
+# Redis
+redis==5.0.1
+
+# API
+fastapi==0.108.0
+uvicorn==0.25.0
+requests==2.31.0
+
+# Alpaca Trading
+alpaca-py==0.42.0
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# Monitoring & Logging
+structlog==23.2.0
+
+# Utilities
+# numpy==1.26.2  # Skipping for Python 3.13 compatibility
+# pandas==2.1.4  # Skipping for Python 3.13 compatibility  
+pytz==2023.3

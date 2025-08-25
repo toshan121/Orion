@@ -1,0 +1,200 @@
+{
+  "timestamp": "2025-08-24T21:37:42.001436",
+  "summary": {
+    "total_tests": 8,
+    "passed_tests": 2,
+    "failed_tests": 6,
+    "success_rate": 25.0,
+    "total_duration": 69.97231006622314,
+    "bugs_found": 11,
+    "performance_issues": 1
+  },
+  "test_results": {
+    "Input Validation": {
+      "passed": false,
+      "duration": 2.5228018760681152,
+      "status": "FAILED"
+    },
+    "Risk Management": {
+      "passed": false,
+      "duration": 5.530318021774292,
+      "status": "FAILED"
+    },
+    "Order Monitoring": {
+      "passed": true,
+      "duration": 37.522608041763306,
+      "status": "PASSED"
+    },
+    "Data Flow": {
+      "passed": true,
+      "duration": 6.396270036697388,
+      "status": "PASSED"
+    },
+    "Database Integrity": {
+      "passed": false,
+      "duration": 0.028778076171875,
+      "status": "FAILED"
+    },
+    "Performance": {
+      "passed": false,
+      "duration": 17.301424026489258,
+      "status": "FAILED"
+    },
+    "Security": {
+      "passed": false,
+      "duration": 0.13772106170654297,
+      "status": "FAILED"
+    },
+    "API Completeness": {
+      "passed": false,
+      "duration": 0.5322070121765137,
+      "status": "FAILED"
+    }
+  },
+  "bugs_found": [
+    {
+      "timestamp": "2025-08-24T21:36:34.531409",
+      "category": "INPUT_VALIDATION",
+      "severity": "HIGH",
+      "description": "Invalid signal accepted: test case 4",
+      "details": {
+        "signal": {
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "signal_strength": "0.5",
+          "urgency": "normal",
+          "strategy_id": "test"
+        },
+        "response": "{\"status\":\"ERROR\",\"error\":\"'SmartOrderRouter' object has no attribute 'alpaca_client'\"}"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:36:40.082126",
+      "category": "RISK_MANAGEMENT",
+      "severity": "HIGH",
+      "description": "Daily loss limit not configured in risk limits",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T21:37:24.005271",
+      "category": "DATA_INTEGRITY",
+      "severity": "HIGH",
+      "description": "Found 1 duplicate order_id entries",
+      "details": {
+        "duplicates": [
+          {
+            "_id": null,
+            "count": 318
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:37:24.006536",
+      "category": "DATA_INTEGRITY",
+      "severity": "CRITICAL",
+      "description": "Found 318 orders without order_id field",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T21:37:24.025021",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Found 2058 orphaned risk checks",
+      "details": {
+        "sample_orphans": [
+          "ord-20250819-193857-7",
+          "ord-20250818-101935-8",
+          "ord-1b5bdf9b-edcc-4bc1-9d5b-6d3667db9cca",
+          "temp-20250824-155346",
+          "ord-20250818-102021-5"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:37:24.026517",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Collection orders missing indexes",
+      "details": {
+        "missing": [
+          "timestamp_-1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:37:24.027619",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Collection signals missing indexes",
+      "details": {
+        "missing": [
+          "order_id_1",
+          "timestamp_-1",
+          "symbol_1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:37:24.028675",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Collection risk_checks missing indexes",
+      "details": {
+        "missing": [
+          "order_id_1",
+          "timestamp_-1",
+          "symbol_1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:37:24.029695",
+      "category": "DATA_INTEGRITY",
+      "severity": "MEDIUM",
+      "description": "Collection order_fills missing indexes",
+      "details": {
+        "missing": [
+          "timestamp_-1",
+          "symbol_1"
+        ]
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:37:41.444517",
+      "category": "SECURITY",
+      "severity": "CRITICAL",
+      "description": "Path traversal attack succeeded: /api/signal/../system/health",
+      "details": {
+        "status_code": 200
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:37:41.856410",
+      "category": "API_COMPLETENESS",
+      "severity": "HIGH",
+      "description": "Endpoint /api/portfolio returned 500",
+      "details": {
+        "method": "GET",
+        "endpoint": "/api/portfolio"
+      }
+    }
+  ],
+  "performance_issues": [
+    {
+      "timestamp": "2025-08-24T21:37:36.325635",
+      "test": "CONCURRENT_LOAD",
+      "metric": "avg_response_time_seconds",
+      "value": 11.4092977643013,
+      "threshold": 5.0,
+      "severity": "HIGH"
+    }
+  ],
+  "recommendations": [
+    "Strengthen input validation with more comprehensive edge case testing",
+    "Review and enhance risk management controls and enforcement",
+    "Conduct security audit and implement additional protective measures",
+    "Address all critical bugs immediately before production deployment",
+    "Optimize system performance and investigate memory usage patterns"
+  ]
+}

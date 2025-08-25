@@ -1,0 +1,18 @@
+{
+  "code_coverage": 0,
+  "feature_coverage": 100.0,
+  "endpoint_coverage": 88.2,
+  "average_coverage": 62.73333333333333,
+  "dead_code_count": 7,
+  "dead_code_functions": [
+    "__post_init__",
+    "_simulate_tca_for_testing",
+    "place_order",
+    "cancel_order",
+    "deactivate_kill_switch",
+    "kill_switch_status",
+    "system_status"
+  ],
+  "total_classes": 12,
+  "total_functions": 64
+}

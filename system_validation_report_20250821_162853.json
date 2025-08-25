@@ -1,0 +1,10 @@
+{
+  "timestamp": "2025-08-21T16:28:53.432048",
+  "test_results": {},
+  "summary": {
+    "total_components": 8,
+    "total_endpoints": 0,
+    "total_passed": 0,
+    "failed_components": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-08-16T16:22:02.955826+00:00",
+  "success": false,
+  "failures": [
+    "Lifecycle stages failed: ['Signal']",
+    "Aggressive algo failed",
+    "Adaptive algo failed",
+    "Patient algo failed",
+    "10 orders missing risk checks",
+    "Chart Data endpoint error"
+  ]
+}

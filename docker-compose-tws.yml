@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  ibgateway:
+    build:
+      context: ./services/broker_infra/ibkr-docker/stable
+      dockerfile: Dockerfile
+    container_name: orion-ibgateway
+    ports:
+      # Paper trading port (matches our broker gateway config)
+      - "7497:4002"
+      # VNC web interface
+      - "6080:6080"
+      # API port
+      - "8888:8888"
+    environment:
+      # Account credentials
+      USERNAME: toshan237
+      PASSWORD: Yahoocomm12!
+      
+      # Use Gateway (not TWS) for headless operation
+      GATEWAY_OR_TWS: gateway
+      
+      # Paper trading mode
+      IBC_TradingMode: paper
+      
+      # Auto-accept prompts
+      IBC_AcceptNonBrokerageAccountWarning: "yes"
+      IBC_AcceptIncomingConnectionAction: "accept"
+      IBC_AllowBlindTrading: "yes"
+      IBC_DismissPasswordExpiryWarning: "yes"
+      IBC_DismissNSEComplianceNotice: "yes"
+      
+      # API Configuration
+      IBC_EnableApiPort: "yes"
+      IBC_ApiPort: "4002"
+      IBC_SocketPort: "4002"
+      
+      # Logging
+      IBC_LogLevel: "INFO"
+      
+      # Timezone
+      TZ: "America/New_York"
+      
+    ulimits:
+      nofile:
+        soft: 10000
+        hard: 10000
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "4002"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # Optional: Add a network monitor to check connection
+  network-monitor:
+    image: busybox
+    container_name: orion-network-monitor
+    depends_on:
+      - ibgateway
+    command: >
+      sh -c "
+      echo 'Waiting for IB Gateway to be ready...';
+      sleep 30;
+      while true; do
+        nc -z ibgateway 4002 && echo '[OK] IB Gateway is accessible' || echo '[ERROR] IB Gateway not responding';
+        sleep 60;
+      done
+      "
+    restart: unless-stopped
+
+networks:
+  default:
+    name: orion-network
+    driver: bridge

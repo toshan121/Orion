@@ -1,0 +1,23 @@
+{
+  "timestamp": "2025-08-16T16:43:00.128933+00:00",
+  "success": false,
+  "test_results": {
+    "Status": true,
+    "Dashboard": true,
+    "Chart Data": false,
+    "Trades": true,
+    "Alerts": true,
+    "Execute Algo": true,
+    "Portfolio": true,
+    "WebSocket": false,
+    "Consistency": false,
+    "Error Handling": true
+  },
+  "failures": [
+    "Chart data BTC-USD: {\"message\":\"invalid symbol: BTC-USD\"}\n",
+    "Chart data AAPL: No data available",
+    "Chart data ETH-USD: {\"message\":\"invalid symbol: ETH-USD\"}\n",
+    "WebSocket: server rejected WebSocket connection: HTTP 403",
+    "Consistency: Alerts mismatch: API=24, DB=685"
+  ]
+}

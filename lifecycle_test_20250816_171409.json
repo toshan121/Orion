@@ -1,0 +1,970 @@
+{
+  "timestamp": "2025-08-16T16:14:09.181084+00:00",
+  "scenario": {
+    "symbol": "SOLUSD",
+    "side": "BUY",
+    "quantity": 4607,
+    "urgency": "urgent",
+    "expected_algo": "AggressiveMarketable",
+    "strategy": "Immediate execution priority",
+    "partial_fill_test": true,
+    "cancel_test": true
+  },
+  "execution_results": {
+    "scenario": {
+      "symbol": "SOLUSD",
+      "side": "BUY",
+      "quantity": 4607,
+      "urgency": "urgent",
+      "expected_algo": "AggressiveMarketable",
+      "strategy": "Immediate execution priority",
+      "partial_fill_test": true,
+      "cancel_test": true
+    },
+    "orders": [
+      {
+        "order_id": "ord-20250816-171346-0",
+        "part": 1,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250816-171347-4",
+        "part": 2,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250816-171350-9",
+        "part": 3,
+        "status": "WORKING"
+      }
+    ],
+    "fills": [],
+    "cancellations": [
+      {
+        "order_id": "ord-20250816-171347-4",
+        "timestamp": "2025-08-16T16:13:49.891979+00:00"
+      }
+    ],
+    "adjustments": [],
+    "timestamps": {},
+    "mongodb_data": {
+      "signals": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd0",
+          "signal_id": "sig-20250816-171346",
+          "timestamp": "2025-08-16T16:13:46.090000",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "strength": 0.8500000000000001,
+          "urgency": "urgent",
+          "strategy_id": "stress_test_1",
+          "reason": "Partial fill test 1/3"
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd4",
+          "signal_id": "sig-20250816-171347",
+          "timestamp": "2025-08-16T16:13:47.436000",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "strength": 0.9,
+          "urgency": "urgent",
+          "strategy_id": "stress_test_2",
+          "reason": "Partial fill test 2/3"
+        },
+        {
+          "_id": "68a0ae3e1856e8dcc6129bde",
+          "signal_id": "sig-20250816-171350",
+          "timestamp": "2025-08-16T16:13:50.899000",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "strength": 0.9500000000000001,
+          "urgency": "urgent",
+          "strategy_id": "stress_test_3",
+          "reason": "Partial fill test 3/3"
+        }
+      ],
+      "orders": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd2",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3162.0,
+          "max_price": 196.71,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1",
+          "order_id": "ord-20250816-171346-0",
+          "timestamp": "2025-08-16T16:13:46.097000",
+          "signal_id": "sig-20250816-171346",
+          "source": "signal",
+          "alpaca_id": "49480253-bf7d-4c47-a389-b8354594400f",
+          "status": "WORKING"
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd6",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3247.0,
+          "max_price": 196.81,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2",
+          "order_id": "ord-20250816-171347-4",
+          "timestamp": "2025-08-16T16:13:47.443000",
+          "signal_id": "sig-20250816-171347",
+          "source": "signal",
+          "alpaca_id": "e3f2f152-c82b-4357-8566-f98742ad8e57",
+          "status": "CANCELLED",
+          "cancelled_at": "2025-08-16T16:13:49.886000"
+        },
+        {
+          "_id": "68a0ae3e1856e8dcc6129be0",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3333.0,
+          "max_price": 196.9,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3",
+          "order_id": "ord-20250816-171350-9",
+          "timestamp": "2025-08-16T16:13:50.905000",
+          "signal_id": "sig-20250816-171350",
+          "source": "signal",
+          "alpaca_id": "32e5e659-6045-4a06-85fb-53ee7edd6fd2",
+          "status": "WORKING"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd1",
+          "signal_id": "sig-20250816-171346",
+          "timestamp": "2025-08-16T16:13:46.094000",
+          "symbol": "SOLUSD",
+          "market_price": 195.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.8500000000000001,
+          "calculated_shares": 3.1623931623931623,
+          "final_shares": 3162,
+          "position_value_gbp": 616.59,
+          "max_loss_gbp": 92.4885,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a392.50 on SOLUSD at $195.00. With 15% gap risk, need 3.162393 shares. Scaled x1000: 3162 units (actual: 3.162000 shares), \u00a3616.59 position, max loss \u00a392.49"
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd5",
+          "signal_id": "sig-20250816-171347",
+          "timestamp": "2025-08-16T16:13:47.441000",
+          "symbol": "SOLUSD",
+          "market_price": 195.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 3.247863247863248,
+          "final_shares": 3247,
+          "position_value_gbp": 633.165,
+          "max_loss_gbp": 94.97474999999999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on SOLUSD at $195.00. With 15% gap risk, need 3.247863 shares. Scaled x1000: 3247 units (actual: 3.247000 shares), \u00a3633.16 position, max loss \u00a394.97"
+        },
+        {
+          "_id": "68a0ae3e1856e8dcc6129bdf",
+          "signal_id": "sig-20250816-171350",
+          "timestamp": "2025-08-16T16:13:50.904000",
+          "symbol": "SOLUSD",
+          "market_price": 195.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9500000000000001,
+          "calculated_shares": 3.333333333333334,
+          "final_shares": 3333,
+          "position_value_gbp": 649.9350000000001,
+          "max_loss_gbp": 97.49025,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a397.50 on SOLUSD at $195.00. With 15% gap risk, need 3.333333 shares. Scaled x1000: 3333 units (actual: 3.333000 shares), \u00a3649.94 position, max loss \u00a397.49"
+        }
+      ],
+      "risk_checks": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd3",
+          "timestamp": "2025-08-16T16:13:46.212000",
+          "order": {
+            "symbol": "SOLUSD",
+            "side": "BUY",
+            "quantity": 3162.0,
+            "max_price": 196.71,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "order_id": "ord-20250816-171346-0",
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($616.59)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($156468105.60)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd7",
+          "timestamp": "2025-08-16T16:13:47.544000",
+          "order": {
+            "symbol": "SOLUSD",
+            "side": "BUY",
+            "quantity": 3247.0,
+            "max_price": 196.81,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "order_id": "ord-20250816-171347-4",
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($633.16)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($156465637.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "68a0ae3f1856e8dcc6129be1",
+          "timestamp": "2025-08-16T16:13:51.007000",
+          "order": {
+            "symbol": "SOLUSD",
+            "side": "BUY",
+            "quantity": 3333.0,
+            "max_price": 196.9,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "order_id": "ord-20250816-171350-9",
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($649.94)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($156465637.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        }
+      ],
+      "order_adjustments": [],
+      "executions": [],
+      "tca_analysis": [
+        {
+          "_id": "68a0ae3c1856e8dcc6129bd8",
+          "timestamp": "2025-08-16T16:13:48.431000",
+          "order_id": "ord-20250816-171346-0",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3162.0,
+          "initial_price": 196.71,
+          "fill_price": 195.05,
+          "slippage_bps": 84.38818565400825,
+          "quality": "SIMULATED",
+          "test_mode": true
+        },
+        {
+          "_id": "68a0ae3d1856e8dcc6129bdb",
+          "timestamp": "2025-08-16T16:13:49.775000",
+          "order_id": "ord-20250816-171347-4",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3247.0,
+          "initial_price": 196.81,
+          "fill_price": 195.05,
+          "slippage_bps": 89.42635028707845,
+          "quality": "SIMULATED",
+          "test_mode": true
+        },
+        {
+          "_id": "68a0ae411856e8dcc6129be2",
+          "timestamp": "2025-08-16T16:13:53.229000",
+          "order_id": "ord-20250816-171350-9",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3333.0,
+          "initial_price": 196.9,
+          "fill_price": 195.05,
+          "slippage_bps": 93.95632300660205,
+          "quality": "SIMULATED",
+          "test_mode": true
+        }
+      ],
+      "alerts": [
+        {
+          "_id": "68a0ae3c1856e8dcc6129bda",
+          "timestamp": "2025-08-16T16:13:48.434000",
+          "alert_type": "test_order_completed",
+          "message": "Test order ord-20250816-171346-0 completed lifecycle",
+          "severity": "INFO",
+          "context": {
+            "order_id": "ord-20250816-171346-0",
+            "symbol": "SOLUSD"
+          },
+          "acknowledged": false
+        },
+        {
+          "_id": "68a0ae3d1856e8dcc6129bdd",
+          "timestamp": "2025-08-16T16:13:49.778000",
+          "alert_type": "test_order_completed",
+          "message": "Test order ord-20250816-171347-4 completed lifecycle",
+          "severity": "INFO",
+          "context": {
+            "order_id": "ord-20250816-171347-4",
+            "symbol": "SOLUSD"
+          },
+          "acknowledged": false
+        },
+        {
+          "_id": "68a0ae411856e8dcc6129be4",
+          "timestamp": "2025-08-16T16:13:53.231000",
+          "alert_type": "test_order_completed",
+          "message": "Test order ord-20250816-171350-9 completed lifecycle",
+          "severity": "INFO",
+          "context": {
+            "order_id": "ord-20250816-171350-9",
+            "symbol": "SOLUSD"
+          },
+          "acknowledged": false
+        }
+      ],
+      "system_logs": [],
+      "monitoring_events": []
+    },
+    "lifecycle_data": {
+      "signals": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd0",
+          "signal_id": "sig-20250816-171346",
+          "timestamp": "2025-08-16T16:13:46.090000",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "strength": 0.8500000000000001,
+          "urgency": "urgent",
+          "strategy_id": "stress_test_1",
+          "reason": "Partial fill test 1/3"
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd4",
+          "signal_id": "sig-20250816-171347",
+          "timestamp": "2025-08-16T16:13:47.436000",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "strength": 0.9,
+          "urgency": "urgent",
+          "strategy_id": "stress_test_2",
+          "reason": "Partial fill test 2/3"
+        },
+        {
+          "_id": "68a0ae3e1856e8dcc6129bde",
+          "signal_id": "sig-20250816-171350",
+          "timestamp": "2025-08-16T16:13:50.899000",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "strength": 0.9500000000000001,
+          "urgency": "urgent",
+          "strategy_id": "stress_test_3",
+          "reason": "Partial fill test 3/3"
+        }
+      ],
+      "orders": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd2",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3162.0,
+          "max_price": 196.71,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1",
+          "order_id": "ord-20250816-171346-0",
+          "timestamp": "2025-08-16T16:13:46.097000",
+          "signal_id": "sig-20250816-171346",
+          "source": "signal",
+          "alpaca_id": "49480253-bf7d-4c47-a389-b8354594400f",
+          "status": "WORKING"
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd6",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3247.0,
+          "max_price": 196.81,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2",
+          "order_id": "ord-20250816-171347-4",
+          "timestamp": "2025-08-16T16:13:47.443000",
+          "signal_id": "sig-20250816-171347",
+          "source": "signal",
+          "alpaca_id": "e3f2f152-c82b-4357-8566-f98742ad8e57",
+          "status": "CANCELLED",
+          "cancelled_at": "2025-08-16T16:13:49.886000"
+        },
+        {
+          "_id": "68a0ae3e1856e8dcc6129be0",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3333.0,
+          "max_price": 196.9,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3",
+          "order_id": "ord-20250816-171350-9",
+          "timestamp": "2025-08-16T16:13:50.905000",
+          "signal_id": "sig-20250816-171350",
+          "source": "signal",
+          "alpaca_id": "32e5e659-6045-4a06-85fb-53ee7edd6fd2",
+          "status": "WORKING"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd1",
+          "signal_id": "sig-20250816-171346",
+          "timestamp": "2025-08-16T16:13:46.094000",
+          "symbol": "SOLUSD",
+          "market_price": 195.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.8500000000000001,
+          "calculated_shares": 3.1623931623931623,
+          "final_shares": 3162,
+          "position_value_gbp": 616.59,
+          "max_loss_gbp": 92.4885,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a392.50 on SOLUSD at $195.00. With 15% gap risk, need 3.162393 shares. Scaled x1000: 3162 units (actual: 3.162000 shares), \u00a3616.59 position, max loss \u00a392.49"
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd5",
+          "signal_id": "sig-20250816-171347",
+          "timestamp": "2025-08-16T16:13:47.441000",
+          "symbol": "SOLUSD",
+          "market_price": 195.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 3.247863247863248,
+          "final_shares": 3247,
+          "position_value_gbp": 633.165,
+          "max_loss_gbp": 94.97474999999999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on SOLUSD at $195.00. With 15% gap risk, need 3.247863 shares. Scaled x1000: 3247 units (actual: 3.247000 shares), \u00a3633.16 position, max loss \u00a394.97"
+        },
+        {
+          "_id": "68a0ae3e1856e8dcc6129bdf",
+          "signal_id": "sig-20250816-171350",
+          "timestamp": "2025-08-16T16:13:50.904000",
+          "symbol": "SOLUSD",
+          "market_price": 195.0,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9500000000000001,
+          "calculated_shares": 3.333333333333334,
+          "final_shares": 3333,
+          "position_value_gbp": 649.9350000000001,
+          "max_loss_gbp": 97.49025,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a397.50 on SOLUSD at $195.00. With 15% gap risk, need 3.333333 shares. Scaled x1000: 3333 units (actual: 3.333000 shares), \u00a3649.94 position, max loss \u00a397.49"
+        }
+      ],
+      "risk_checks": [
+        {
+          "_id": "68a0ae3a1856e8dcc6129bd3",
+          "timestamp": "2025-08-16T16:13:46.212000",
+          "order": {
+            "symbol": "SOLUSD",
+            "side": "BUY",
+            "quantity": 3162.0,
+            "max_price": 196.71,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "order_id": "ord-20250816-171346-0",
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($616.59)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($156468105.60)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "68a0ae3b1856e8dcc6129bd7",
+          "timestamp": "2025-08-16T16:13:47.544000",
+          "order": {
+            "symbol": "SOLUSD",
+            "side": "BUY",
+            "quantity": 3247.0,
+            "max_price": 196.81,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "order_id": "ord-20250816-171347-4",
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($633.16)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($156465637.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "68a0ae3f1856e8dcc6129be1",
+          "timestamp": "2025-08-16T16:13:51.007000",
+          "order": {
+            "symbol": "SOLUSD",
+            "side": "BUY",
+            "quantity": 3333.0,
+            "max_price": 196.9,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "order_id": "ord-20250816-171350-9",
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($649.94)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($156465637.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        }
+      ],
+      "order_adjustments": [],
+      "executions": [],
+      "tca_analysis": [
+        {
+          "_id": "68a0ae3c1856e8dcc6129bd8",
+          "timestamp": "2025-08-16T16:13:48.431000",
+          "order_id": "ord-20250816-171346-0",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3162.0,
+          "initial_price": 196.71,
+          "fill_price": 195.05,
+          "slippage_bps": 84.38818565400825,
+          "quality": "SIMULATED",
+          "test_mode": true
+        },
+        {
+          "_id": "68a0ae3d1856e8dcc6129bdb",
+          "timestamp": "2025-08-16T16:13:49.775000",
+          "order_id": "ord-20250816-171347-4",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3247.0,
+          "initial_price": 196.81,
+          "fill_price": 195.05,
+          "slippage_bps": 89.42635028707845,
+          "quality": "SIMULATED",
+          "test_mode": true
+        },
+        {
+          "_id": "68a0ae411856e8dcc6129be2",
+          "timestamp": "2025-08-16T16:13:53.229000",
+          "order_id": "ord-20250816-171350-9",
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3333.0,
+          "initial_price": 196.9,
+          "fill_price": 195.05,
+          "slippage_bps": 93.95632300660205,
+          "quality": "SIMULATED",
+          "test_mode": true
+        }
+      ],
+      "alerts": [
+        {
+          "_id": "68a0ae3c1856e8dcc6129bda",
+          "timestamp": "2025-08-16T16:13:48.434000",
+          "alert_type": "test_order_completed",
+          "message": "Test order ord-20250816-171346-0 completed lifecycle",
+          "severity": "INFO",
+          "context": {
+            "order_id": "ord-20250816-171346-0",
+            "symbol": "SOLUSD"
+          },
+          "acknowledged": false
+        },
+        {
+          "_id": "68a0ae3d1856e8dcc6129bdd",
+          "timestamp": "2025-08-16T16:13:49.778000",
+          "alert_type": "test_order_completed",
+          "message": "Test order ord-20250816-171347-4 completed lifecycle",
+          "severity": "INFO",
+          "context": {
+            "order_id": "ord-20250816-171347-4",
+            "symbol": "SOLUSD"
+          },
+          "acknowledged": false
+        },
+        {
+          "_id": "68a0ae411856e8dcc6129be4",
+          "timestamp": "2025-08-16T16:13:53.231000",
+          "alert_type": "test_order_completed",
+          "message": "Test order ord-20250816-171350-9 completed lifecycle",
+          "severity": "INFO",
+          "context": {
+            "order_id": "ord-20250816-171350-9",
+            "symbol": "SOLUSD"
+          },
+          "acknowledged": false
+        }
+      ],
+      "system_logs": [],
+      "monitoring_events": []
+    }
+  },
+  "lifecycle_data": {
+    "signals": [
+      {
+        "_id": "68a0ae3a1856e8dcc6129bd0",
+        "signal_id": "sig-20250816-171346",
+        "timestamp": "2025-08-16T16:13:46.090000",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "strength": 0.8500000000000001,
+        "urgency": "urgent",
+        "strategy_id": "stress_test_1",
+        "reason": "Partial fill test 1/3"
+      },
+      {
+        "_id": "68a0ae3b1856e8dcc6129bd4",
+        "signal_id": "sig-20250816-171347",
+        "timestamp": "2025-08-16T16:13:47.436000",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "strength": 0.9,
+        "urgency": "urgent",
+        "strategy_id": "stress_test_2",
+        "reason": "Partial fill test 2/3"
+      },
+      {
+        "_id": "68a0ae3e1856e8dcc6129bde",
+        "signal_id": "sig-20250816-171350",
+        "timestamp": "2025-08-16T16:13:50.899000",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "strength": 0.9500000000000001,
+        "urgency": "urgent",
+        "strategy_id": "stress_test_3",
+        "reason": "Partial fill test 3/3"
+      }
+    ],
+    "orders": [
+      {
+        "_id": "68a0ae3a1856e8dcc6129bd2",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "quantity": 3162.0,
+        "max_price": 196.71,
+        "urgency": "urgent",
+        "time_limit": 120,
+        "strategy_id": "stress_test_1",
+        "order_id": "ord-20250816-171346-0",
+        "timestamp": "2025-08-16T16:13:46.097000",
+        "signal_id": "sig-20250816-171346",
+        "source": "signal",
+        "alpaca_id": "49480253-bf7d-4c47-a389-b8354594400f",
+        "status": "WORKING"
+      },
+      {
+        "_id": "68a0ae3b1856e8dcc6129bd6",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "quantity": 3247.0,
+        "max_price": 196.81,
+        "urgency": "urgent",
+        "time_limit": 120,
+        "strategy_id": "stress_test_2",
+        "order_id": "ord-20250816-171347-4",
+        "timestamp": "2025-08-16T16:13:47.443000",
+        "signal_id": "sig-20250816-171347",
+        "source": "signal",
+        "alpaca_id": "e3f2f152-c82b-4357-8566-f98742ad8e57",
+        "status": "CANCELLED",
+        "cancelled_at": "2025-08-16T16:13:49.886000"
+      },
+      {
+        "_id": "68a0ae3e1856e8dcc6129be0",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "quantity": 3333.0,
+        "max_price": 196.9,
+        "urgency": "urgent",
+        "time_limit": 120,
+        "strategy_id": "stress_test_3",
+        "order_id": "ord-20250816-171350-9",
+        "timestamp": "2025-08-16T16:13:50.905000",
+        "signal_id": "sig-20250816-171350",
+        "source": "signal",
+        "alpaca_id": "32e5e659-6045-4a06-85fb-53ee7edd6fd2",
+        "status": "WORKING"
+      }
+    ],
+    "position_sizing": [
+      {
+        "_id": "68a0ae3a1856e8dcc6129bd1",
+        "signal_id": "sig-20250816-171346",
+        "timestamp": "2025-08-16T16:13:46.094000",
+        "symbol": "SOLUSD",
+        "market_price": 195.0,
+        "risk_per_trade_gbp": 100,
+        "max_gap_risk_pct": 0.15,
+        "signal_strength": 0.8500000000000001,
+        "calculated_shares": 3.1623931623931623,
+        "final_shares": 3162,
+        "position_value_gbp": 616.59,
+        "max_loss_gbp": 92.4885,
+        "sizing_method": "crypto_scaled_x1000",
+        "explanation": "Risking \u00a392.50 on SOLUSD at $195.00. With 15% gap risk, need 3.162393 shares. Scaled x1000: 3162 units (actual: 3.162000 shares), \u00a3616.59 position, max loss \u00a392.49"
+      },
+      {
+        "_id": "68a0ae3b1856e8dcc6129bd5",
+        "signal_id": "sig-20250816-171347",
+        "timestamp": "2025-08-16T16:13:47.441000",
+        "symbol": "SOLUSD",
+        "market_price": 195.0,
+        "risk_per_trade_gbp": 100,
+        "max_gap_risk_pct": 0.15,
+        "signal_strength": 0.9,
+        "calculated_shares": 3.247863247863248,
+        "final_shares": 3247,
+        "position_value_gbp": 633.165,
+        "max_loss_gbp": 94.97474999999999,
+        "sizing_method": "crypto_scaled_x1000",
+        "explanation": "Risking \u00a395.00 on SOLUSD at $195.00. With 15% gap risk, need 3.247863 shares. Scaled x1000: 3247 units (actual: 3.247000 shares), \u00a3633.16 position, max loss \u00a394.97"
+      },
+      {
+        "_id": "68a0ae3e1856e8dcc6129bdf",
+        "signal_id": "sig-20250816-171350",
+        "timestamp": "2025-08-16T16:13:50.904000",
+        "symbol": "SOLUSD",
+        "market_price": 195.0,
+        "risk_per_trade_gbp": 100,
+        "max_gap_risk_pct": 0.15,
+        "signal_strength": 0.9500000000000001,
+        "calculated_shares": 3.333333333333334,
+        "final_shares": 3333,
+        "position_value_gbp": 649.9350000000001,
+        "max_loss_gbp": 97.49025,
+        "sizing_method": "crypto_scaled_x1000",
+        "explanation": "Risking \u00a397.50 on SOLUSD at $195.00. With 15% gap risk, need 3.333333 shares. Scaled x1000: 3333 units (actual: 3.333000 shares), \u00a3649.94 position, max loss \u00a397.49"
+      }
+    ],
+    "risk_checks": [
+      {
+        "_id": "68a0ae3a1856e8dcc6129bd3",
+        "timestamp": "2025-08-16T16:13:46.212000",
+        "order": {
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3162.0,
+          "max_price": 196.71,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1"
+        },
+        "order_id": "ord-20250816-171346-0",
+        "checks_passed": [
+          "Daily trade count OK",
+          "Order value OK ($616.59)",
+          "Position concentration OK",
+          "Daily P&L OK",
+          "Buying power OK ($156468105.60)"
+        ],
+        "checks_failed": [],
+        "approved": true
+      },
+      {
+        "_id": "68a0ae3b1856e8dcc6129bd7",
+        "timestamp": "2025-08-16T16:13:47.544000",
+        "order": {
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3247.0,
+          "max_price": 196.81,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2"
+        },
+        "order_id": "ord-20250816-171347-4",
+        "checks_passed": [
+          "Daily trade count OK",
+          "Order value OK ($633.16)",
+          "Position concentration OK",
+          "Daily P&L OK",
+          "Buying power OK ($156465637.96)"
+        ],
+        "checks_failed": [],
+        "approved": true
+      },
+      {
+        "_id": "68a0ae3f1856e8dcc6129be1",
+        "timestamp": "2025-08-16T16:13:51.007000",
+        "order": {
+          "symbol": "SOLUSD",
+          "side": "BUY",
+          "quantity": 3333.0,
+          "max_price": 196.9,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3"
+        },
+        "order_id": "ord-20250816-171350-9",
+        "checks_passed": [
+          "Daily trade count OK",
+          "Order value OK ($649.94)",
+          "Position concentration OK",
+          "Daily P&L OK",
+          "Buying power OK ($156465637.96)"
+        ],
+        "checks_failed": [],
+        "approved": true
+      }
+    ],
+    "order_adjustments": [],
+    "executions": [],
+    "tca_analysis": [
+      {
+        "_id": "68a0ae3c1856e8dcc6129bd8",
+        "timestamp": "2025-08-16T16:13:48.431000",
+        "order_id": "ord-20250816-171346-0",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "quantity": 3162.0,
+        "initial_price": 196.71,
+        "fill_price": 195.05,
+        "slippage_bps": 84.38818565400825,
+        "quality": "SIMULATED",
+        "test_mode": true
+      },
+      {
+        "_id": "68a0ae3d1856e8dcc6129bdb",
+        "timestamp": "2025-08-16T16:13:49.775000",
+        "order_id": "ord-20250816-171347-4",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "quantity": 3247.0,
+        "initial_price": 196.81,
+        "fill_price": 195.05,
+        "slippage_bps": 89.42635028707845,
+        "quality": "SIMULATED",
+        "test_mode": true
+      },
+      {
+        "_id": "68a0ae411856e8dcc6129be2",
+        "timestamp": "2025-08-16T16:13:53.229000",
+        "order_id": "ord-20250816-171350-9",
+        "symbol": "SOLUSD",
+        "side": "BUY",
+        "quantity": 3333.0,
+        "initial_price": 196.9,
+        "fill_price": 195.05,
+        "slippage_bps": 93.95632300660205,
+        "quality": "SIMULATED",
+        "test_mode": true
+      }
+    ],
+    "alerts": [
+      {
+        "_id": "68a0ae3c1856e8dcc6129bda",
+        "timestamp": "2025-08-16T16:13:48.434000",
+        "alert_type": "test_order_completed",
+        "message": "Test order ord-20250816-171346-0 completed lifecycle",
+        "severity": "INFO",
+        "context": {
+          "order_id": "ord-20250816-171346-0",
+          "symbol": "SOLUSD"
+        },
+        "acknowledged": false
+      },
+      {
+        "_id": "68a0ae3d1856e8dcc6129bdd",
+        "timestamp": "2025-08-16T16:13:49.778000",
+        "alert_type": "test_order_completed",
+        "message": "Test order ord-20250816-171347-4 completed lifecycle",
+        "severity": "INFO",
+        "context": {
+          "order_id": "ord-20250816-171347-4",
+          "symbol": "SOLUSD"
+        },
+        "acknowledged": false
+      },
+      {
+        "_id": "68a0ae411856e8dcc6129be4",
+        "timestamp": "2025-08-16T16:13:53.231000",
+        "alert_type": "test_order_completed",
+        "message": "Test order ord-20250816-171350-9 completed lifecycle",
+        "severity": "INFO",
+        "context": {
+          "order_id": "ord-20250816-171350-9",
+          "symbol": "SOLUSD"
+        },
+        "acknowledged": false
+      }
+    ],
+    "system_logs": [],
+    "monitoring_events": []
+  },
+  "llm_validation": {
+    "working": false,
+    "algorithm_selection": {
+      "correct": true,
+      "expected": "AggressiveMarketable",
+      "actual": "AggressiveMarketable",
+      "reasoning": "The urgency level 'urgent' maps to the 'AggressiveMarketable' algorithm, which is the expected behavior."
+    },
+    "position_sizing": {
+      "correct": false,
+      "risk_managed": true,
+      "reasoning": "Position sizing appears generally correct based on the provided data, scaling the number of shares by 1000. Risk is managed by limiting the maximum loss to a percentage of the position value. However, the initial quantity requested was 4607, but the orders were split into 3162, 3247, and 3333. The sum of these orders is 9742, which is not equal to the initial quantity. This indicates an issue with order splitting or initial quantity calculation."
+    },
+    "risk_checks": {
+      "performed": true,
+      "passed": true,
+      "reasoning": "Risk checks were performed and passed for all orders, indicating that the system is correctly evaluating risk parameters before executing trades."
+    },
+    "partial_fills": {
+      "tested": true,
+      "handled_correctly": true,
+      "reasoning": "Partial fills were tested implicitly as the order was split into multiple orders. The system appears to handle this correctly by creating multiple orders."
+    },
+    "cancellations": {
+      "tested": true,
+      "handled_correctly": true,
+      "reasoning": "One order was cancelled, and the system successfully processed the cancellation. The order status was updated to 'CANCELLED'."
+    },
+    "overall_assessment": {
+      "score": 60,
+      "issues_found": [
+        "Incorrect order splitting or initial quantity calculation.",
+        "The sum of the split orders (9742) does not match the initial quantity (4607)."
+      ],
+      "strengths": [
+        "Correct algorithm selection.",
+        "Risk checks are performed and passed.",
+        "Cancellation is handled correctly."
+      ],
+      "recommendation": "The system is not ready for production use due to the discrepancy in order splitting and initial quantity calculation. Investigate the logic behind order splitting and ensure that the total quantity of split orders matches the initial quantity. Once this issue is resolved, further testing is recommended."
+    }
+  },
+  "working": false
+}

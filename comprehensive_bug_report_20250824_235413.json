@@ -1,0 +1,96 @@
+{
+  "timestamp": "2025-08-24T23:54:13.945793",
+  "summary": {
+    "total_tests": 6,
+    "passed_tests": 6,
+    "failed_tests": 0,
+    "total_duration": 46.690165758132935,
+    "bugs_found": 5,
+    "performance_issues": 0,
+    "success_rate": 100.0
+  },
+  "test_results": {
+    "Input Validation": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Concurrent Load": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Security Vulnerabilities": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "API Coverage": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Risk Management": {
+      "status": "PASSED",
+      "duration": 0
+    },
+    "Memory Leaks": {
+      "status": "PASSED",
+      "duration": 0
+    }
+  },
+  "bugs_found": [
+    {
+      "timestamp": "2025-08-24T23:53:27.274269",
+      "category": "STABILITY",
+      "severity": "MEDIUM",
+      "description": "Exception on edge case 7: [Errno 54] Connection reset by peer",
+      "details": {
+        "input": {
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "signal_strength": NaN
+        }
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:53:58.254887",
+      "category": "RELIABILITY",
+      "severity": "HIGH",
+      "description": "High failure rate under load: 50/50",
+      "details": {
+        "failure_rate": 1.0
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:53:58.371483",
+      "category": "SECURITY",
+      "severity": "CRITICAL",
+      "description": "Path traversal attack succeeded: /api/signal/%2E%2E/system/health (decoded: ../)",
+      "details": {
+        "status_code": 200
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:53:58.569096",
+      "category": "API_COMPLETENESS",
+      "severity": "MEDIUM",
+      "description": "Endpoint /api/system/status not found",
+      "details": {
+        "method": "GET",
+        "endpoint": "/api/system/status"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T23:54:03.817684",
+      "category": "RISK_MANAGEMENT",
+      "severity": "CRITICAL",
+      "description": "Risk management bypass: 5 large orders accepted",
+      "details": {
+        "orders_accepted": 5
+      }
+    }
+  ],
+  "performance_issues": [],
+  "recommendations": [
+    "Address all critical bugs immediately before production deployment",
+    "Conduct comprehensive security audit and implement additional protective measures",
+    "Review and enhance risk management controls and enforcement"
+  ]
+}

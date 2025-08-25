@@ -1,0 +1,47 @@
+[
+  {
+    "category": "DATA_FLOW",
+    "test": "fill_not_recorded_in_db",
+    "description": "Order fill not recorded in database within 5s",
+    "evidence": "Order 993baba6-5810-4269-ac50-b61ec0ca47a5 filled but no database record",
+    "timestamp": 1756063044.669461,
+    "severity": "HIGH",
+    "session_id": "e2e_session_1756063037"
+  },
+  {
+    "category": "POSITION_MANAGEMENT",
+    "test": "position_not_updated_after_fill",
+    "description": "Position not updated after order fill",
+    "evidence": "Order 993baba6-5810-4269-ac50-b61ec0ca47a5 filled but no position update found",
+    "timestamp": 1756063044.670323,
+    "severity": "HIGH",
+    "session_id": "e2e_session_1756063037"
+  },
+  {
+    "category": "PERFORMANCE",
+    "test": "low_success_rate_under_stress",
+    "description": "System success rate dropped to 68.0% under stress",
+    "evidence": "Results: {'requests': 50, 'successes': 34, 'failures': 16, 'timeouts': 0}",
+    "timestamp": 1756063069.809072,
+    "severity": "HIGH",
+    "session_id": "e2e_session_1756063037"
+  },
+  {
+    "category": "KILL_SWITCH",
+    "test": "kill_switch_affects_non_trading",
+    "description": "Kill switch inappropriately affects /api/positions",
+    "evidence": "Status: 404",
+    "timestamp": 1756063073.5249732,
+    "severity": "MEDIUM",
+    "session_id": "e2e_session_1756063037"
+  },
+  {
+    "category": "KILL_SWITCH",
+    "test": "kill_switch_affects_non_trading",
+    "description": "Kill switch inappropriately affects /api/orders/active",
+    "evidence": "Status: 404",
+    "timestamp": 1756063073.527541,
+    "severity": "MEDIUM",
+    "session_id": "e2e_session_1756063037"
+  }
+]

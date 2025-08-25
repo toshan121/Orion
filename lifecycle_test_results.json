@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-08-17T16:08:16.797750+00:00",
+  "results": {
+    "Signal": true,
+    "OMS": true,
+    "Risk Manager": true,
+    "SOR": true,
+    "Broker Gateway": true,
+    "Position Manager": true,
+    "TCA": true,
+    "Alert System": true,
+    "Monitoring Service": true,
+    "Order Monitor": true
+  },
+  "summary": "10/10 working"
+}

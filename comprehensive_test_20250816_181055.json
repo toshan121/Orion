@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-08-16T17:10:55.992254+00:00",
+  "success": false,
+  "failures": [
+    "Trading Server returned 404",
+    "Order creation failed: {'detail': 'Not Found'}",
+    "Aggressive algo failed",
+    "Adaptive algo failed",
+    "Patient algo failed",
+    "10 orders missing risk checks"
+  ]
+}

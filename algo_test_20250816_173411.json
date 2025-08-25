@@ -1,0 +1,29 @@
+[
+  {
+    "algorithm": "Aggressive",
+    "urgency": "urgent",
+    "symbol": "BTCUSD",
+    "order_id": null,
+    "success": false,
+    "stages": {},
+    "error": "Unknown error"
+  },
+  {
+    "algorithm": "Adaptive",
+    "urgency": "normal",
+    "symbol": "ETHUSD",
+    "order_id": null,
+    "success": false,
+    "stages": {},
+    "error": "Unknown error"
+  },
+  {
+    "algorithm": "Patient",
+    "urgency": "patient",
+    "symbol": "SOLUSD",
+    "order_id": null,
+    "success": false,
+    "stages": {},
+    "error": "Unknown error"
+  }
+]

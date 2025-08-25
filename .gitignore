@@ -1,0 +1,182 @@
+# 🚀 ORION TRADING SYSTEM - .gitignore
+
+# === SECURITY - NEVER COMMIT THESE ===
+.env
+*.env
+.env.local
+.env.production
+config/secrets.json
+config/api_keys.json
+
+# Alpaca API Keys
+*alpaca*key*
+*ALPACA*KEY*
+alpaca_config.json
+
+# MongoDB credentials
+mongo_credentials.json
+mongodb.conf
+
+# Redis configuration with passwords
+redis.conf
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+orion_lean_env/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+test-results/
+test_reports/
+
+# === LEAN / .NET ===
+bin/
+obj/
+*.dll
+*.pdb
+*.exe
+*.user
+*.suo
+*.cache
+Lean/Launcher/bin/
+Lean/Launcher/obj/
+
+# === TRADING DATA ===
+# Logs (but keep structure)
+logs/*.log
+logs/*.txt
+*.log
+
+# Temporary data files
+data/temp/
+data/cache/
+*.tmp
+*.temp
+
+# Local database dumps
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+dump.rdb
+
+# Backup files
+backup/
+backups/
+*.backup
+*.bak
+
+# === IDE/EDITOR ===
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# === SYSTEM FILES ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# === DOCKER ===
+docker-compose.override.yml
+
+# === JUPYTER ===
+.ipynb_checkpoints/
+*.ipynb
+
+# === TEMPORARY FILES ===
+tmp/
+temp/
+*.pid
+*.seed
+*.pid.lock
+
+# === PLAYWRIGHT ===
+test-results/
+playwright-report/
+playwright/.cache/
+tests/playwright_python/test-results/
+tests/playwright_python/playwright-report/
+
+# === LOCAL DEVELOPMENT ===
+local_config.py
+debug_settings.py
+development.py
+local_settings.json
+
+# === TRADING SPECIFIC ===
+# Order files (sensitive)
+orders/live/
+orders/production/
+live_trades/
+production_orders/
+
+# Historical data (large files)
+historical_data/
+market_data/large_datasets/
+*.parquet
+*.h5
+*.hdf5
+
+# Risk management overrides
+risk_overrides.json
+manual_limits.json

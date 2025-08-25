@@ -1,0 +1,21 @@
+{
+  "timestamp": "2025-08-16T17:37:49.464995+00:00",
+  "passed": 4,
+  "total": 6,
+  "success": false,
+  "results": {
+    "Service Health": false,
+    "Order Lifecycle": false,
+    "Data Integrity": true,
+    "Real Algorithms": true,
+    "No Fake Data": true,
+    "Component Integration": true
+  },
+  "failures": [
+    "Trading server MongoDB not connected",
+    "Trading server Redis not connected",
+    "Trading server Alpaca not connected",
+    "Web app not healthy",
+    "Lifecycle stages failed: ['TCA Analysis']"
+  ]
+}

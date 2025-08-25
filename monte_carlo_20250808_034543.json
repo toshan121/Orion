@@ -1,0 +1,113 @@
+{
+  "timestamp": "20250808_034543",
+  "stats": {
+    "total_iterations": 5,
+    "scenario_counts": {
+      "fx_order": 2,
+      "cancel_test": 1,
+      "smart_order": 1,
+      "split_order": 1
+    },
+    "success_counts": {
+      "cancel_test": 1
+    },
+    "overall_success_rate": 20.0,
+    "avg_execution_time": 4.980895376205444,
+    "total_fills": 0.0,
+    "total_requested": 110160,
+    "fill_rate": 0.0
+  },
+  "results": [
+    {
+      "iteration": 1,
+      "scenario": {
+        "type": "fx_order",
+        "pair": "EUR/USD",
+        "side": "BUY",
+        "quantity": 10000,
+        "order_type": "MKT"
+      },
+      "result": {
+        "success": false,
+        "error": "'>' not supported between instances of 'str' and 'int'",
+        "execution_time": 2.0055880546569824
+      }
+    },
+    {
+      "iteration": 2,
+      "scenario": {
+        "type": "cancel_test",
+        "symbol": "AMZN",
+        "quantity": 10,
+        "cancel_after": 1.2233533050646237
+      },
+      "result": {
+        "success": true,
+        "cancelled": true,
+        "final_status": "Cancelled",
+        "execution_time": 1.336827039718628
+      }
+    },
+    {
+      "iteration": 3,
+      "scenario": {
+        "type": "smart_order",
+        "symbol": "NVDA",
+        "side": "BUY",
+        "quantity": 50,
+        "urgency": "PASSIVE",
+        "max_seconds": 9
+      },
+      "result": {
+        "success": false,
+        "filled": 0.0,
+        "execution_time": 12.128423929214478,
+        "status": "PreSubmitted"
+      }
+    },
+    {
+      "iteration": 4,
+      "scenario": {
+        "type": "split_order",
+        "symbol": "JPM",
+        "side": "BUY",
+        "quantity": 100,
+        "price_range": [
+          178.28689143609702,
+          185.35061712117357
+        ],
+        "split_strategy": "FIXED",
+        "num_splits": 4,
+        "max_duration": 10
+      },
+      "result": {
+        "success": false,
+        "filled": 0,
+        "requested": 100,
+        "fill_rate": 0.0,
+        "execution_time": 7.42753005027771
+      }
+    },
+    {
+      "iteration": 5,
+      "scenario": {
+        "type": "fx_order",
+        "pair": "EUR/USD",
+        "side": "BUY",
+        "quantity": 100000,
+        "order_type": "MKT"
+      },
+      "result": {
+        "success": false,
+        "error": "'>' not supported between instances of 'str' and 'int'",
+        "execution_time": 2.006107807159424
+      }
+    }
+  ],
+  "summary": {
+    "success_rate": 20.0,
+    "avg_execution_time": 4.980895376205444,
+    "fill_rate": 0.0,
+    "total_iterations": 5
+  }
+}

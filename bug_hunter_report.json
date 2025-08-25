@@ -1,0 +1,48 @@
+{
+  "timestamp": "2025-08-24T17:21:21.613336",
+  "total_bugs": 7,
+  "bugs": [
+    {
+      "timestamp": "2025-08-24T17:20:41.136707",
+      "category": "LEAN_FAKE",
+      "description": "Python.NET not working: Failed to create a default .NET runtime, which would\n                    have been \"mono\" on this system. Either install a\n                    compatible runtime or configure it explicitly via\n                    `set_runtime` or the `PYTHONNET_*` environment variables\n                    (see set_runtime_from_env).",
+      "severity": "CRITICAL"
+    },
+    {
+      "timestamp": "2025-08-24T17:20:41.716500",
+      "category": "REDIS_SUSPICIOUS",
+      "description": "Redis prices never change - might be static fake data",
+      "severity": "HIGH"
+    },
+    {
+      "timestamp": "2025-08-24T17:20:47.317502",
+      "category": "EDGE_CASE",
+      "description": "Edge case 4 should have failed but succeeded: {'symbol': 'DOGEUSD', 'side': 'BUY', 'urgency': 'urgent', 'strength': 0.0}",
+      "severity": "HIGH"
+    },
+    {
+      "timestamp": "2025-08-24T17:20:48.482059",
+      "category": "EDGE_CASE",
+      "description": "Edge case 5 should have failed but succeeded: {'symbol': 'DOGEUSD', 'side': 'BUY', 'urgency': 'urgent', 'strength': 1.5}",
+      "severity": "HIGH"
+    },
+    {
+      "timestamp": "2025-08-24T17:20:51.849687",
+      "category": "EDGE_CASE",
+      "description": "Edge case 6 should have failed but succeeded: {'symbol': 'DOGEUSD', 'side': 'BUY', 'urgency': 'urgent', 'strength': -0.5}",
+      "severity": "HIGH"
+    },
+    {
+      "timestamp": "2025-08-24T17:20:52.823187",
+      "category": "EDGE_CASE",
+      "description": "Edge case 7 should have failed but succeeded: {'symbol': 'DOGEUSD', 'side': 'INVALID', 'urgency': 'urgent', 'strength': 0.9}",
+      "severity": "HIGH"
+    },
+    {
+      "timestamp": "2025-08-24T17:20:55.141576",
+      "category": "EDGE_CASE",
+      "description": "Edge case 9 should have failed but succeeded: {'symbol': 'DOGEUSD', 'side': '', 'urgency': 'urgent', 'strength': 0.9}",
+      "severity": "HIGH"
+    }
+  ]
+}

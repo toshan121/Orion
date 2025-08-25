@@ -1,0 +1,88 @@
+{
+  "algorithm-type-name": "RedisDataAlgorithm",
+  "algorithm-language": "Python",
+  "parameters": {},
+  
+  "description": "LEAN configuration using Redis/Kafka data feed",
+  
+  "environments": {
+    "live-redis-data": {
+      "live-mode": true,
+      
+      "setup-handler": "RedisDataSetup",
+      "data-queue-handler": "CustomDataFeed",
+      "real-time-handler": "RedisRealTimeHandler",
+      "history-provider": "RedisHistoryProvider",
+      
+      "data-feed-config": {
+        "type": "custom",
+        "class": "RedisLEANDataFeed",
+        "redis-host": "localhost",
+        "redis-port": 6379,
+        "kafka-brokers": "localhost:9092",
+        "buffer-size": 10000,
+        "use-existing-streams": true
+      },
+      
+      "execution": {
+        "live-mode-brokerage": "InteractiveBrokersBrokerage",
+        "setup-handler": "BrokerageSetupHandler",
+        "ib-host": "192.168.0.15",
+        "ib-port": 4002,
+        "ib-client-id": 888,
+        "ib-account": "DU123456"
+      },
+      
+      "transactions-handler": "InteractiveBrokersTransactionHandler"
+    }
+  },
+  
+  "data-feeds": {
+    "redis-kafka-feed": {
+      "enabled": true,
+      "priority": 1,
+      "symbols-whitelist": ["*"],
+      "data-types": ["quotes", "trades", "orderbook"],
+      
+      "redis-config": {
+        "channels": [
+          "market:quotes:*",
+          "market:trades:*",
+          "market:orderbook:*"
+        ],
+        "cache-keys": [
+          "cache:quote:*",
+          "cache:trade:*",
+          "cache:orderbook:*"
+        ]
+      },
+      
+      "kafka-config": {
+        "topics": [
+          "market-ticks-*",
+          "market-depth-*",
+          "market-bars-*"
+        ],
+        "consumer-group": "lean-datafeed",
+        "auto-offset-reset": "latest"
+      }
+    },
+    
+    "fallback-feed": {
+      "enabled": false,
+      "description": "Disable default LEAN data feeds to prevent duplicate fetching"
+    }
+  },
+  
+  "risk-management": {
+    "maximum-drawdown": 0.05,
+    "maximum-daily-loss": 10000,
+    "maximum-position-value": 100000
+  },
+  
+  "logging": {
+    "level": "information",
+    "console-output": true,
+    "file-output": "lean-redis-feed.log"
+  }
+}

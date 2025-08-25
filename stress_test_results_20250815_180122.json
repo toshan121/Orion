@@ -1,0 +1,192 @@
+{
+  "timestamp": "2025-08-15T17:01:22.048930+00:00",
+  "scenario": {
+    "symbol": "BTCUSD",
+    "side": "BUY",
+    "quantity": 4,
+    "urgency": "urgent",
+    "expected_algo": "AggressiveMarketable",
+    "strategy": "Immediate execution priority",
+    "partial_fill_test": true,
+    "cancel_test": true
+  },
+  "execution_results": {
+    "scenario": {
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "quantity": 4,
+      "urgency": "urgent",
+      "expected_algo": "AggressiveMarketable",
+      "strategy": "Immediate execution priority",
+      "partial_fill_test": true,
+      "cancel_test": true
+    },
+    "orders": [
+      {
+        "order_id": "ord-20250815-180106-4",
+        "quantity": 1,
+        "part": 1,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250815-180107-7",
+        "quantity": 1,
+        "part": 2,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250815-180111-1",
+        "quantity": 2,
+        "part": 3,
+        "status": "WORKING"
+      }
+    ],
+    "fills": [],
+    "cancellations": [],
+    "adjustments": [],
+    "timestamps": {},
+    "mongodb_data": {
+      "orders": [
+        {
+          "_id": "689f67d25c9e621b168e6484",
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "quantity": 5.0,
+          "max_price": 118298.06,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1",
+          "order_id": "ord-20250815-180106-4",
+          "timestamp": "2025-08-15T17:01:06.424000",
+          "signal_id": "sig-20250815-180106",
+          "source": "signal"
+        },
+        {
+          "_id": "689f67d35c9e621b168e6488",
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "quantity": 5.0,
+          "max_price": 118356.71,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2",
+          "order_id": "ord-20250815-180107-7",
+          "timestamp": "2025-08-15T17:01:07.780000",
+          "signal_id": "sig-20250815-180107",
+          "source": "signal"
+        },
+        {
+          "_id": "689f67d75c9e621b168e648c",
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "quantity": 5.0,
+          "max_price": 118415.36,
+          "urgency": "urgent",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3",
+          "order_id": "ord-20250815-180111-1",
+          "timestamp": "2025-08-15T17:01:11.120000",
+          "signal_id": "sig-20250815-180111",
+          "source": "signal"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "689f67d25c9e621b168e6482",
+          "signal_id": "sig-20250815-180106",
+          "timestamp": "2025-08-15T17:01:06.323000",
+          "symbol": "BTCUSD",
+          "market_price": 117215.6945,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.8500000000000001,
+          "calculated_shares": 0.005260956472570887,
+          "final_shares": 5,
+          "position_value_gbp": 586.0784725,
+          "max_loss_gbp": 87.91177087499999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a392.50 on BTCUSD at $117215.69. With 15% gap risk, need 0.005261 shares. Scaled x1000: 5 units (actual: 0.005000 shares), \u00a3586.08 position, max loss \u00a387.91"
+        },
+        {
+          "_id": "689f67d35c9e621b168e6486",
+          "signal_id": "sig-20250815-180107",
+          "timestamp": "2025-08-15T17:01:07.665000",
+          "symbol": "BTCUSD",
+          "market_price": 117215.6945,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 0.0054031444853430725,
+          "final_shares": 5,
+          "position_value_gbp": 586.0784725,
+          "max_loss_gbp": 87.91177087499999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on BTCUSD at $117215.69. With 15% gap risk, need 0.005403 shares. Scaled x1000: 5 units (actual: 0.005000 shares), \u00a3586.08 position, max loss \u00a387.91"
+        },
+        {
+          "_id": "689f67d75c9e621b168e648a",
+          "signal_id": "sig-20250815-180111",
+          "timestamp": "2025-08-15T17:01:11.011000",
+          "symbol": "BTCUSD",
+          "market_price": 117215.6945,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9500000000000001,
+          "calculated_shares": 0.005545332498115259,
+          "final_shares": 5,
+          "position_value_gbp": 586.0784725,
+          "max_loss_gbp": 87.91177087499999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a397.50 on BTCUSD at $117215.69. With 15% gap risk, need 0.005545 shares. Scaled x1000: 5 units (actual: 0.005000 shares), \u00a3586.08 position, max loss \u00a387.91"
+        }
+      ],
+      "risk_checks": [],
+      "order_adjustments": [],
+      "tca_analysis": [],
+      "system_logs": []
+    }
+  },
+  "llm_validation": {
+    "working": false,
+    "algorithm_selection": {
+      "correct": true,
+      "expected": "AggressiveMarketable",
+      "actual": "AggressiveMarketable",
+      "reasoning": "Given the 'urgent' urgency level and 'Immediate execution priority' strategy, the 'AggressiveMarketable' algorithm is the correct choice."
+    },
+    "position_sizing": {
+      "correct": false,
+      "risk_managed": true,
+      "reasoning": "The position sizing data shows that the 'final_shares' are consistently 5, while the 'quantity' in the order data is also 5. However, the initial test scenario requested a quantity of 4. This discrepancy indicates an error in how the initial order quantity is being handled or passed through to the position sizing and order execution stages. While risk is managed according to the position sizing parameters, the initial order quantity is not respected."
+    },
+    "risk_checks": {
+      "performed": false,
+      "passed": true,
+      "reasoning": "The Risk Check Data is empty, indicating that risk checks were not performed. This is a critical failure, as risk checks are essential for preventing excessive losses."
+    },
+    "partial_fills": {
+      "tested": true,
+      "handled_correctly": true,
+      "reasoning": "The Orders Executed data shows that the order was split into three parts, indicating that partial fills were handled correctly. The system successfully created multiple orders to fulfill the total quantity."
+    },
+    "cancellations": {
+      "tested": true,
+      "handled_correctly": false,
+      "reasoning": "The test scenario includes a 'cancel_test': true, but there is no evidence in the provided data that a cancellation was actually attempted or processed. The orders are all in 'WORKING' status, suggesting that the cancellation functionality was not exercised or failed to execute. This is a failure."
+    },
+    "overall_assessment": {
+      "score": 40,
+      "issues_found": [
+        "Position sizing does not respect initial order quantity.",
+        "Risk checks were not performed.",
+        "Cancellation test was not executed or failed."
+      ],
+      "strengths": [
+        "Correct algorithm selection.",
+        "Partial fills handled correctly."
+      ],
+      "recommendation": "The system is not ready for production use. The position sizing logic needs to be corrected to respect the initial order quantity. Risk checks must be implemented and verified. The cancellation functionality needs to be tested and confirmed to be working correctly. Further testing is required after these issues are addressed."
+    }
+  },
+  "working": false
+}

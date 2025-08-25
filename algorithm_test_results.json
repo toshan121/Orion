@@ -1,0 +1,32 @@
+{
+  "timestamp": "2025-08-18T10:16:13.473626",
+  "results": [
+    {
+      "algorithm": "urgent",
+      "success": true,
+      "order_id": "ord-20250818-101604-1",
+      "response_time": 1.6027941703796387,
+      "timestamp": "2025-08-18T10:16:04.800672"
+    },
+    {
+      "algorithm": "normal",
+      "success": true,
+      "order_id": "ord-20250818-101607-7",
+      "response_time": 1.3291001319885254,
+      "timestamp": "2025-08-18T10:16:08.131170"
+    },
+    {
+      "algorithm": "patient",
+      "success": true,
+      "order_id": "ord-20250818-101611-0",
+      "response_time": 1.3350558280944824,
+      "timestamp": "2025-08-18T10:16:11.469565"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "successful": 3,
+    "failed": 0,
+    "all_working": true
+  }
+}

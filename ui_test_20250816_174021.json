@@ -1,0 +1,27 @@
+{
+  "timestamp": "2025-08-16T16:40:21.239427+00:00",
+  "success": false,
+  "test_results": {
+    "Status": false,
+    "Dashboard": false,
+    "Chart Data": false,
+    "Trades": false,
+    "Alerts": true,
+    "Execute Algo": true,
+    "Portfolio": false,
+    "WebSocket": false,
+    "Consistency": false,
+    "Error Handling": true
+  },
+  "failures": [
+    "Status: Missing field 'status'",
+    "Dashboard: Missing field 'orders_today'",
+    "Chart data BTCUSD: {\"message\":\"invalid symbol: BTCUSD does not match ^[A-Z]+/[A-Z]+$\"}\n",
+    "Chart data AAPL: No data available",
+    "Chart data ETHUSD: {\"message\":\"invalid symbol: ETHUSD does not match ^[A-Z]+/[A-Z]+$\"}\n",
+    "Trades endpoint: trade missing symbol",
+    "Portfolio endpoint returned 404",
+    "WebSocket: server rejected WebSocket connection: HTTP 403",
+    "Consistency check: 'orders_today'"
+  ]
+}

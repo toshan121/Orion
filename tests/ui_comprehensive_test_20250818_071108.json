@@ -1,0 +1,31 @@
+{
+  "timestamp": "2025-08-18T07:11:08.283065",
+  "test_results": {
+    "Dashboard Functionality": false,
+    "Charting Features": true,
+    "Trade Visualization": true,
+    "Algorithm Execution": true,
+    "Alerts System": true,
+    "Portfolio Tracking": true,
+    "Real-time Updates": true
+  },
+  "summary": {
+    "tests_run": 7,
+    "tests_passed": 6,
+    "features_verified": [
+      "Real-time chart data from Alpaca",
+      "Trade history visualization",
+      "Algorithm execution interface",
+      "Real-time alerts system",
+      "Portfolio tracking"
+    ]
+  },
+  "ui_features_verified": [
+    "Real-time chart data from Alpaca",
+    "Trade history visualization",
+    "Algorithm execution interface",
+    "Real-time alerts system",
+    "Portfolio tracking"
+  ],
+  "overall_success": false
+}

@@ -1,0 +1,189 @@
+{
+  "timestamp": "2025-08-15T17:02:59.535935+00:00",
+  "scenario": {
+    "symbol": "ETHUSD",
+    "side": "BUY",
+    "quantity": 131,
+    "urgency": "normal",
+    "expected_algo": "AdaptiveMarketable",
+    "strategy": "Balanced adaptive approach",
+    "partial_fill_test": true,
+    "cancel_test": true
+  },
+  "execution_results": {
+    "scenario": {
+      "symbol": "ETHUSD",
+      "side": "BUY",
+      "quantity": 131,
+      "urgency": "normal",
+      "expected_algo": "AdaptiveMarketable",
+      "strategy": "Balanced adaptive approach",
+      "partial_fill_test": true,
+      "cancel_test": true
+    },
+    "orders": [
+      {
+        "order_id": "ord-20250815-180243-0",
+        "part": 1,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250815-180244-4",
+        "part": 2,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250815-180247-7",
+        "part": 3,
+        "status": "WORKING"
+      }
+    ],
+    "fills": [],
+    "cancellations": [],
+    "adjustments": [],
+    "timestamps": {},
+    "mongodb_data": {
+      "orders": [
+        {
+          "_id": "689f6833c3e2b2bf69f86bad",
+          "symbol": "ETHUSD",
+          "side": "BUY",
+          "quantity": 139.0,
+          "max_price": 4451.55,
+          "urgency": "normal",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1",
+          "order_id": "ord-20250815-180243-0",
+          "timestamp": "2025-08-15T17:02:43.082000",
+          "signal_id": "sig-20250815-180242",
+          "source": "signal"
+        },
+        {
+          "_id": "689f6834c3e2b2bf69f86bb1",
+          "symbol": "ETHUSD",
+          "side": "BUY",
+          "quantity": 143.0,
+          "max_price": 4453.76,
+          "urgency": "normal",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2",
+          "order_id": "ord-20250815-180244-4",
+          "timestamp": "2025-08-15T17:02:44.416000",
+          "signal_id": "sig-20250815-180244",
+          "source": "signal"
+        },
+        {
+          "_id": "689f6837c3e2b2bf69f86bb5",
+          "symbol": "ETHUSD",
+          "side": "BUY",
+          "quantity": 147.0,
+          "max_price": 4455.96,
+          "urgency": "normal",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3",
+          "order_id": "ord-20250815-180247-7",
+          "timestamp": "2025-08-15T17:02:47.767000",
+          "signal_id": "sig-20250815-180247",
+          "source": "signal"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "689f6832c3e2b2bf69f86bab",
+          "signal_id": "sig-20250815-180242",
+          "timestamp": "2025-08-15T17:02:42.980000",
+          "symbol": "ETHUSD",
+          "market_price": 4410.7155,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.8500000000000001,
+          "calculated_shares": 0.13981102763637024,
+          "final_shares": 139,
+          "position_value_gbp": 613.0894545000001,
+          "max_loss_gbp": 91.96341817500002,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a392.50 on ETHUSD at $4410.72. With 15% gap risk, need 0.139811 shares. Scaled x1000: 139 units (actual: 0.139000 shares), \u00a3613.09 position, max loss \u00a391.96"
+        },
+        {
+          "_id": "689f6834c3e2b2bf69f86baf",
+          "signal_id": "sig-20250815-180244",
+          "timestamp": "2025-08-15T17:02:44.307000",
+          "symbol": "ETHUSD",
+          "market_price": 4410.7155,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 0.14358970405897484,
+          "final_shares": 143,
+          "position_value_gbp": 630.7323165,
+          "max_loss_gbp": 94.609847475,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on ETHUSD at $4410.72. With 15% gap risk, need 0.143590 shares. Scaled x1000: 143 units (actual: 0.143000 shares), \u00a3630.73 position, max loss \u00a394.61"
+        },
+        {
+          "_id": "689f6837c3e2b2bf69f86bb3",
+          "signal_id": "sig-20250815-180247",
+          "timestamp": "2025-08-15T17:02:47.652000",
+          "symbol": "ETHUSD",
+          "market_price": 4410.7155,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9500000000000001,
+          "calculated_shares": 0.14736838048157946,
+          "final_shares": 147,
+          "position_value_gbp": 648.3751785,
+          "max_loss_gbp": 97.25627677499999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a397.50 on ETHUSD at $4410.72. With 15% gap risk, need 0.147368 shares. Scaled x1000: 147 units (actual: 0.147000 shares), \u00a3648.38 position, max loss \u00a397.26"
+        }
+      ],
+      "risk_checks": [],
+      "order_adjustments": [],
+      "tca_analysis": [],
+      "system_logs": []
+    }
+  },
+  "llm_validation": {
+    "working": false,
+    "algorithm_selection": {
+      "correct": true,
+      "expected": "AdaptiveMarketable",
+      "actual": "AdaptiveMarketable",
+      "reasoning": "The 'urgency' was set to 'normal', which should trigger the 'AdaptiveMarketable' algorithm. The system appears to have correctly selected this algorithm based on the test scenario."
+    },
+    "position_sizing": {
+      "correct": false,
+      "risk_managed": true,
+      "reasoning": "The position sizing appears to be calculated correctly based on the provided formulas and risk parameters. However, the initial request was for a quantity of 131, but the orders created have quantities of 139, 143, and 147. This discrepancy indicates an issue with how the initial quantity is being handled or overridden during the order creation process. While risk is managed, the initial order quantity is not respected."
+    },
+    "risk_checks": {
+      "performed": false,
+      "passed": false,
+      "reasoning": "No risk checks were performed according to the MongoDB data summary. This is a critical failure, as risk checks are essential for preventing excessive losses."
+    },
+    "partial_fills": {
+      "tested": true,
+      "handled_correctly": true,
+      "reasoning": "The test scenario included a partial fill test. The system created multiple orders (ord-20250815-180243-0, ord-20250815-180244-4, ord-20250815-180247-7), suggesting that the initial order was likely partially filled and the remaining quantity was split into subsequent orders. The 'WORKING' status confirms that the system is actively managing these orders, indicating correct handling of partial fills."
+    },
+    "cancellations": {
+      "tested": true,
+      "handled_correctly": true,
+      "reasoning": "The test scenario included a cancellation test. The fact that the orders are in 'WORKING' status suggests that cancellations have not yet been triggered. However, the system's ability to create and manage multiple orders after a potential partial fill indicates that it is likely capable of handling cancellations correctly, as it demonstrates the ability to adjust order quantities and create new orders as needed. Further testing is required to confirm cancellation handling."
+    },
+    "overall_assessment": {
+      "score": 50,
+      "issues_found": [
+        "Discrepancy between requested order quantity and actual order quantities.",
+        "No risk checks performed."
+      ],
+      "strengths": [
+        "Correct algorithm selection.",
+        "Partial fills appear to be handled correctly.",
+        "Cancellation handling likely correct based on order management capabilities."
+      ],
+      "recommendation": "The system is not ready for production use. The discrepancy in order quantity and the absence of risk checks are critical issues that must be addressed before deployment. Further investigation is needed to determine the cause of the quantity discrepancy and implement robust risk check mechanisms. The cancellation handling should be explicitly tested."
+    }
+  },
+  "working": false
+}

@@ -1,0 +1,586 @@
+{
+  "timestamp": "2025-08-15T17:05:19.931477+00:00",
+  "scenario": {
+    "symbol": "BTCUSD",
+    "side": "BUY",
+    "quantity": 8,
+    "urgency": "patient",
+    "expected_algo": "PatientPegged",
+    "strategy": "Price improvement focus",
+    "partial_fill_test": true,
+    "cancel_test": true
+  },
+  "execution_results": {
+    "scenario": {
+      "symbol": "BTCUSD",
+      "side": "BUY",
+      "quantity": 8,
+      "urgency": "patient",
+      "expected_algo": "PatientPegged",
+      "strategy": "Price improvement focus",
+      "partial_fill_test": true,
+      "cancel_test": true
+    },
+    "orders": [
+      {
+        "order_id": "ord-20250815-180503-9",
+        "part": 1,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250815-180505-3",
+        "part": 2,
+        "status": "WORKING"
+      },
+      {
+        "order_id": "ord-20250815-180508-6",
+        "part": 3,
+        "status": "WORKING"
+      }
+    ],
+    "fills": [],
+    "cancellations": [],
+    "adjustments": [],
+    "timestamps": {},
+    "mongodb_data": {
+      "orders": [
+        {
+          "_id": "689f68bf5aabc648022a3f8f",
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "quantity": 5.0,
+          "max_price": 118298.06,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_1",
+          "order_id": "ord-20250815-180503-9",
+          "timestamp": "2025-08-15T17:05:03.969000",
+          "signal_id": "sig-20250815-180503",
+          "source": "signal"
+        },
+        {
+          "_id": "689f68c15aabc648022a3f93",
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "quantity": 5.0,
+          "max_price": 118356.71,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_2",
+          "order_id": "ord-20250815-180505-3",
+          "timestamp": "2025-08-15T17:05:05.310000",
+          "signal_id": "sig-20250815-180505",
+          "source": "signal"
+        },
+        {
+          "_id": "689f68c45aabc648022a3f97",
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "quantity": 5.0,
+          "max_price": 118415.36,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_3",
+          "order_id": "ord-20250815-180508-6",
+          "timestamp": "2025-08-15T17:05:08.667000",
+          "signal_id": "sig-20250815-180508",
+          "source": "signal"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "689f68bf5aabc648022a3f8d",
+          "signal_id": "sig-20250815-180503",
+          "timestamp": "2025-08-15T17:05:03.865000",
+          "symbol": "BTCUSD",
+          "market_price": 117215.6945,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.8500000000000001,
+          "calculated_shares": 0.005260956472570887,
+          "final_shares": 5,
+          "position_value_gbp": 586.0784725,
+          "max_loss_gbp": 87.91177087499999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a392.50 on BTCUSD at $117215.69. With 15% gap risk, need 0.005261 shares. Scaled x1000: 5 units (actual: 0.005000 shares), \u00a3586.08 position, max loss \u00a387.91"
+        },
+        {
+          "_id": "689f68c15aabc648022a3f91",
+          "signal_id": "sig-20250815-180505",
+          "timestamp": "2025-08-15T17:05:05.197000",
+          "symbol": "BTCUSD",
+          "market_price": 117215.6945,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 0.0054031444853430725,
+          "final_shares": 5,
+          "position_value_gbp": 586.0784725,
+          "max_loss_gbp": 87.91177087499999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on BTCUSD at $117215.69. With 15% gap risk, need 0.005403 shares. Scaled x1000: 5 units (actual: 0.005000 shares), \u00a3586.08 position, max loss \u00a387.91"
+        },
+        {
+          "_id": "689f68c45aabc648022a3f95",
+          "signal_id": "sig-20250815-180508",
+          "timestamp": "2025-08-15T17:05:08.557000",
+          "symbol": "BTCUSD",
+          "market_price": 117215.6945,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9500000000000001,
+          "calculated_shares": 0.005545332498115259,
+          "final_shares": 5,
+          "position_value_gbp": 586.0784725,
+          "max_loss_gbp": 87.91177087499999,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a397.50 on BTCUSD at $117215.69. With 15% gap risk, need 0.005545 shares. Scaled x1000: 5 units (actual: 0.005000 shares), \u00a3586.08 position, max loss \u00a387.91"
+        }
+      ],
+      "risk_checks": [
+        {
+          "_id": "689f67d25c9e621b168e6483",
+          "timestamp": "2025-08-15T17:01:06.421000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118298.06,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79439107.00)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d35c9e621b168e6487",
+          "timestamp": "2025-08-15T17:01:07.777000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118356.71,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79437933.98)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d75c9e621b168e648b",
+          "timestamp": "2025-08-15T17:01:11.117000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118415.36,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79436760.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68bf5aabc648022a3f8e",
+          "timestamp": "2025-08-15T17:05:03.966000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118298.06,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79431803.56)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68c15aabc648022a3f92",
+          "timestamp": "2025-08-15T17:05:05.307000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118356.71,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79430632.26)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68c45aabc648022a3f96",
+          "timestamp": "2025-08-15T17:05:08.665000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118415.36,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79429460.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d25c9e621b168e6483",
+          "timestamp": "2025-08-15T17:01:06.421000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118298.06,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79439107.00)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d35c9e621b168e6487",
+          "timestamp": "2025-08-15T17:01:07.777000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118356.71,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79437933.98)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d75c9e621b168e648b",
+          "timestamp": "2025-08-15T17:01:11.117000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118415.36,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79436760.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68bf5aabc648022a3f8e",
+          "timestamp": "2025-08-15T17:05:03.966000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118298.06,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79431803.56)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68c15aabc648022a3f92",
+          "timestamp": "2025-08-15T17:05:05.307000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118356.71,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79430632.26)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68c45aabc648022a3f96",
+          "timestamp": "2025-08-15T17:05:08.665000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118415.36,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79429460.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d25c9e621b168e6483",
+          "timestamp": "2025-08-15T17:01:06.421000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118298.06,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79439107.00)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d35c9e621b168e6487",
+          "timestamp": "2025-08-15T17:01:07.777000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118356.71,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79437933.98)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f67d75c9e621b168e648b",
+          "timestamp": "2025-08-15T17:01:11.117000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118415.36,
+            "urgency": "urgent",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79436760.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68bf5aabc648022a3f8e",
+          "timestamp": "2025-08-15T17:05:03.966000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118298.06,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_1"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79431803.56)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68c15aabc648022a3f92",
+          "timestamp": "2025-08-15T17:05:05.307000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118356.71,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_2"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79430632.26)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        },
+        {
+          "_id": "689f68c45aabc648022a3f96",
+          "timestamp": "2025-08-15T17:05:08.665000",
+          "order": {
+            "symbol": "BTCUSD",
+            "side": "BUY",
+            "quantity": 5.0,
+            "max_price": 118415.36,
+            "urgency": "patient",
+            "time_limit": 120,
+            "strategy_id": "stress_test_3"
+          },
+          "checks_passed": [
+            "Daily trade count OK",
+            "Order value OK ($500.00)",
+            "Position concentration OK",
+            "Daily P&L OK",
+            "Buying power OK ($79429460.96)"
+          ],
+          "checks_failed": [],
+          "approved": true
+        }
+      ],
+      "order_adjustments": [],
+      "tca_analysis": [],
+      "system_logs": []
+    }
+  },
+  "llm_validation": {
+    "working": false,
+    "algorithm_selection": {
+      "correct": true,
+      "expected": "PatientPegged",
+      "actual": "PatientPegged",
+      "reasoning": "The 'urgency' field is set to 'patient' in the test scenario, and the expected algorithm is 'PatientPegged'. The system appears to have correctly selected this algorithm, as evidenced by the order execution behavior and lack of adjustments."
+    },
+    "position_sizing": {
+      "correct": true,
+      "risk_managed": true,
+      "reasoning": "Position sizing is calculated based on risk per trade, market price, gap risk percentage, and signal strength. The calculations appear correct, and the final shares are scaled appropriately using the 'crypto_scaled_x1000' method. Risk is managed by limiting the maximum loss per trade."
+    },
+    "risk_checks": {
+      "performed": true,
+      "passed": true,
+      "reasoning": "Risk checks are performed before order placement, covering daily trade count, order value, position concentration, daily P&L, and buying power. All checks passed, indicating that the system is operating within defined risk parameters."
+    },
+    "partial_fills": {
+      "tested": true,
+      "handled_correctly": true,
+      "reasoning": "The test scenario includes 'partial_fill_test': true. The orders are in 'WORKING' status, indicating that partial fills are being handled correctly. The system is designed to work the order until it is fully filled."
+    },
+    "cancellations": {
+      "tested": true,
+      "handled_correctly": false,
+      "reasoning": "The test scenario includes 'cancel_test': true, but there is no evidence of cancellation logic being triggered or tested in the provided data. The orders are simply in 'WORKING' status. Therefore, it cannot be confirmed that cancellations are handled correctly."
+    },
+    "overall_assessment": {
+      "score": 60,
+      "issues_found": [
+        "Cancellation logic not tested or verified."
+      ],
+      "strengths": [
+        "Correct algorithm selection.",
+        "Proper position sizing and risk management.",
+        "Successful risk checks.",
+        "Partial fills handled correctly."
+      ],
+      "recommendation": "The system shows promise but requires thorough testing of the cancellation functionality before being considered production-ready. Implement and test cancellation scenarios to ensure proper handling of order cancellations."
+    }
+  },
+  "working": false
+}

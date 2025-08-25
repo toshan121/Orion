@@ -1,0 +1,25 @@
+        
+        # Check if MANUAL_APPROVE is enabled
+        if os.getenv('MANUAL_APPROVE', 'false').lower() == 'true' and self.manual_approval:
+            logger.info(f"  📋 MANUAL_APPROVE enabled - queueing order for approval")
+            
+            # Queue order for manual approval
+            order_data = {
+                'order_id': order_id,
+                'symbol': order.symbol,
+                'side': order.side,
+                'quantity': order.quantity,
+                'urgency': order.urgency.value if hasattr(order.urgency, 'value') else str(order.urgency),
+                'initial_price': initial_price,
+                'max_price': order.max_price
+            }
+            
+            approval_id = self.manual_approval.queue_for_approval(order_data)
+            
+            return {
+                'order_id': order_id,
+                'status': 'PENDING_APPROVAL',
+                'approval_id': str(approval_id),
+                'message': 'Order queued for manual approval'
+            }
+        

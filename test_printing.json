@@ -1,0 +1,66 @@
+{
+  "active_orders": {},
+  "completed_orders": {
+    "1000": {
+      "plan_id": "test-print-1754619614.683659",
+      "completed_at": "2025-08-07T22:20:14.684321-04:00",
+      "status": "Filled",
+      "filled": 33
+    },
+    "1001": {
+      "plan_id": "test-print-1754619614.683659",
+      "completed_at": "2025-08-07T22:20:14.684404-04:00",
+      "status": "Filled",
+      "filled": 33
+    },
+    "test-print-1754619614.683659": {
+      "_id": "test-print-1754619614.683659",
+      "plan_id": "test-print-1754619614.683659",
+      "symbol": "AAPL",
+      "side": "BUY",
+      "requested_quantity": 100,
+      "filled_quantity": 86,
+      "status": "COMPLETED",
+      "created_at": "2025-08-07T22:20:14.683672-04:00",
+      "completed_at": "2025-08-07T22:20:14.684501-04:00",
+      "execution_time_seconds": 0.000831,
+      "order_ids": [
+        1000,
+        1001,
+        1002
+      ],
+      "fills": [
+        {
+          "order_id": 1000,
+          "quantity": 33,
+          "price": 185.5,
+          "status": "Filled"
+        },
+        {
+          "order_id": 1001,
+          "quantity": 33,
+          "price": 186.5,
+          "status": "Filled"
+        },
+        {
+          "order_id": 1002,
+          "quantity": 20,
+          "price": 187.5,
+          "status": "PartiallyFilled"
+        }
+      ],
+      "avg_price": 185.75,
+      "total_commission": 0,
+      "strategy_id": "TEST_STRATEGY",
+      "urgency": "NORMAL",
+      "result": {
+        "filled": 86,
+        "avg_price": 185.75,
+        "success": true,
+        "execution_time": 45.2
+      }
+    }
+  },
+  "orphaned_orders": [],
+  "last_check": null
+}

@@ -1,0 +1,117 @@
+{
+  "timestamp": "2025-08-24T21:27:05.102431",
+  "summary": {
+    "total_tests": 8,
+    "passed_tests": 1,
+    "failed_tests": 7,
+    "success_rate": 12.5,
+    "total_duration": 58.69485306739807,
+    "bugs_found": 4,
+    "performance_issues": 1
+  },
+  "test_results": {
+    "Input Validation": {
+      "passed": false,
+      "duration": 2.2034740447998047,
+      "status": "FAILED"
+    },
+    "Risk Management": {
+      "passed": false,
+      "duration": 5.553343057632446,
+      "status": "FAILED"
+    },
+    "Order Monitoring": {
+      "passed": true,
+      "duration": 35.25529861450195,
+      "status": "PASSED"
+    },
+    "Data Flow": {
+      "passed": false,
+      "duration": 1.4066696166992188e-05,
+      "status": "ERROR",
+      "error": "Database objects do not implement truth value testing or bool(). Please compare with None instead: database is not None"
+    },
+    "Database Integrity": {
+      "passed": false,
+      "duration": 1.9073486328125e-06,
+      "status": "ERROR",
+      "error": "Database objects do not implement truth value testing or bool(). Please compare with None instead: database is not None"
+    },
+    "Performance": {
+      "passed": false,
+      "duration": 15.172330141067505,
+      "status": "FAILED"
+    },
+    "Security": {
+      "passed": false,
+      "duration": 0.13309693336486816,
+      "status": "FAILED"
+    },
+    "API Completeness": {
+      "passed": false,
+      "duration": 0.37722086906433105,
+      "status": "FAILED"
+    }
+  },
+  "bugs_found": [
+    {
+      "timestamp": "2025-08-24T21:26:08.591863",
+      "category": "INPUT_VALIDATION",
+      "severity": "HIGH",
+      "description": "Invalid signal accepted: test case 4",
+      "details": {
+        "signal": {
+          "symbol": "BTCUSD",
+          "side": "BUY",
+          "signal_strength": "0.5",
+          "urgency": "normal",
+          "strategy_id": "test"
+        },
+        "response": "{\"status\":\"ERROR\",\"error\":\"'SmartOrderRouter' object has no attribute 'alpaca_client'\"}"
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:26:14.164347",
+      "category": "RISK_MANAGEMENT",
+      "severity": "HIGH",
+      "description": "Daily loss limit not configured in risk limits",
+      "details": {}
+    },
+    {
+      "timestamp": "2025-08-24T21:27:04.706765",
+      "category": "SECURITY",
+      "severity": "CRITICAL",
+      "description": "Path traversal attack succeeded: /api/signal/../system/health",
+      "details": {
+        "status_code": 200
+      }
+    },
+    {
+      "timestamp": "2025-08-24T21:27:04.982910",
+      "category": "API_COMPLETENESS",
+      "severity": "HIGH",
+      "description": "Endpoint /api/portfolio returned 500",
+      "details": {
+        "method": "GET",
+        "endpoint": "/api/portfolio"
+      }
+    }
+  ],
+  "performance_issues": [
+    {
+      "timestamp": "2025-08-24T21:26:59.586938",
+      "test": "CONCURRENT_LOAD",
+      "metric": "avg_response_time_seconds",
+      "value": 9.628247213363647,
+      "threshold": 5.0,
+      "severity": "MEDIUM"
+    }
+  ],
+  "recommendations": [
+    "Strengthen input validation with more comprehensive edge case testing",
+    "Review and enhance risk management controls and enforcement",
+    "Conduct security audit and implement additional protective measures",
+    "Address all critical bugs immediately before production deployment",
+    "Optimize system performance and investigate memory usage patterns"
+  ]
+}

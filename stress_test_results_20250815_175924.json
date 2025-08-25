@@ -1,0 +1,118 @@
+{
+  "timestamp": "2025-08-15T16:59:24.543865+00:00",
+  "scenario": {
+    "symbol": "ETHUSD",
+    "side": "SELL",
+    "quantity": 472,
+    "urgency": "patient",
+    "expected_algo": "PatientPegged",
+    "strategy": "Price improvement focus",
+    "partial_fill_test": false,
+    "cancel_test": false
+  },
+  "execution_results": {
+    "scenario": {
+      "symbol": "ETHUSD",
+      "side": "SELL",
+      "quantity": 472,
+      "urgency": "patient",
+      "expected_algo": "PatientPegged",
+      "strategy": "Price improvement focus",
+      "partial_fill_test": false,
+      "cancel_test": false
+    },
+    "orders": [
+      {
+        "order_id": "ord-20250815-175916-0",
+        "quantity": 472,
+        "status": "ERROR"
+      }
+    ],
+    "fills": [],
+    "cancellations": [],
+    "adjustments": [],
+    "timestamps": {},
+    "mongodb_data": {
+      "orders": [
+        {
+          "_id": "689f6764f46659bd0864b94d",
+          "symbol": "ETHUSD",
+          "side": "SELL",
+          "quantity": 143.0,
+          "max_price": 4367.73,
+          "urgency": "patient",
+          "time_limit": 120,
+          "strategy_id": "stress_test_single",
+          "order_id": "ord-20250815-175916-0",
+          "timestamp": "2025-08-15T16:59:16.061000",
+          "signal_id": "sig-20250815-175915",
+          "source": "signal"
+        }
+      ],
+      "position_sizing": [
+        {
+          "_id": "689f6763f46659bd0864b94b",
+          "signal_id": "sig-20250815-175915",
+          "timestamp": "2025-08-15T16:59:15.958000",
+          "symbol": "ETHUSD",
+          "market_price": 4410.7155,
+          "risk_per_trade_gbp": 100,
+          "max_gap_risk_pct": 0.15,
+          "signal_strength": 0.9,
+          "calculated_shares": 0.14358970405897484,
+          "final_shares": 143,
+          "position_value_gbp": 630.7323165,
+          "max_loss_gbp": 94.609847475,
+          "sizing_method": "crypto_scaled_x1000",
+          "explanation": "Risking \u00a395.00 on ETHUSD at $4410.72. With 15% gap risk, need 0.143590 shares. Scaled x1000: 143 units (actual: 0.143000 shares), \u00a3630.73 position, max loss \u00a394.61"
+        }
+      ],
+      "risk_checks": [],
+      "order_adjustments": [],
+      "tca_analysis": [],
+      "system_logs": []
+    }
+  },
+  "llm_validation": {
+    "working": false,
+    "algorithm_selection": {
+      "correct": true,
+      "expected": "PatientPegged",
+      "actual": "PatientPegged",
+      "reasoning": "The urgency level 'patient' corresponds to the 'PatientPegged' algorithm, which is the expected behavior."
+    },
+    "position_sizing": {
+      "correct": true,
+      "risk_managed": true,
+      "reasoning": "Position sizing was calculated based on the provided parameters (risk per trade, max gap risk, signal strength, market price). The final shares were scaled appropriately, and the explanation aligns with the calculations."
+    },
+    "risk_checks": {
+      "performed": false,
+      "passed": null,
+      "reasoning": "No risk checks were performed according to the MongoDB data summary. This is a potential issue."
+    },
+    "partial_fills": {
+      "tested": false,
+      "handled_correctly": true,
+      "reasoning": "Partial fills were not tested, so handling is not applicable."
+    },
+    "cancellations": {
+      "tested": false,
+      "handled_correctly": true,
+      "reasoning": "Cancellations were not tested, so handling is not applicable."
+    },
+    "overall_assessment": {
+      "score": 30,
+      "issues_found": [
+        "Order failed to execute.",
+        "No risk checks were performed."
+      ],
+      "strengths": [
+        "Correct algorithm selection.",
+        "Position sizing calculated correctly."
+      ],
+      "recommendation": "The system is not working correctly. The primary issue is the order failure. The absence of risk checks is also a significant concern. Investigate the cause of the order failure and implement risk checks before considering the system for production use. The system is not ready for production."
+    }
+  },
+  "working": false
+}

@@ -1,0 +1,33 @@
+{
+  "timestamp": "2025-08-17T16:45:42.554075+00:00",
+  "passed": 24,
+  "failed": 0,
+  "suspicious_data": [],
+  "root_issues": [],
+  "tests": {
+    "No hardcoded prices in database": "PASSED",
+    "Real-time price fetching works": "PASSED",
+    "No zero prices allowed": "PASSED",
+    "No orders without error messages": "PASSED",
+    "No try/except without logging": "PASSED",
+    "Quantities are reasonable": "PASSED",
+    "Timestamps are valid": "PASSED",
+    "Order IDs are unique": "PASSED",
+    "E2E: Signal to Order Flow": "PASSED",
+    "E2E: Market Data Pipeline": "PASSED",
+    "E2E: Risk Check Flow": "PASSED",
+    "E2E: Order Monitoring": "PASSED",
+    "Alpaca connection works": "PASSED",
+    "Can fetch crypto prices from Alpaca": "PASSED",
+    "OMS component active": "PASSED",
+    "Risk Manager active": "PASSED",
+    "Position Manager tracking": "PASSED",
+    "No infinite loops possible": "PASSED",
+    "No memory leaks in Redis": "PASSED",
+    "No orphaned orders": "PASSED",
+    "Urgent orders use correct strategy": "PASSED",
+    "Patient orders use passive strategy": "PASSED",
+    "No test/fake modes active": "PASSED",
+    "Alpaca paper trading active": "PASSED"
+  }
+}

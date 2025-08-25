@@ -1,0 +1,51 @@
+{
+  "timestamp": "2025-08-24T23:41:16.283155+00:00",
+  "test_type": "ADVANCED_REGRESSION_TESTING",
+  "fixes_tested": 3,
+  "summary": {
+    "fixes_verified": 7,
+    "new_bugs_found": 0,
+    "regressions_found": 0,
+    "critical_issues": 0,
+    "high_issues": 0
+  },
+  "fixes_verified": [
+    {
+      "fix_name": "FIX_1_SWAGGER_TIMEOUT",
+      "description": "SwaggerUI loads in 1.88s with 15.0s timeout",
+      "timestamp": "2025-08-24T23:40:26.735367+00:00"
+    },
+    {
+      "fix_name": "FIX_2_META_REFRESH",
+      "description": "Meta refresh tag successfully removed",
+      "timestamp": "2025-08-24T23:40:28.807236+00:00"
+    },
+    {
+      "fix_name": "FIX_2_JS_REFRESH",
+      "description": "JavaScript auto-refresh working correctly",
+      "timestamp": "2025-08-24T23:40:35.819917+00:00"
+    },
+    {
+      "fix_name": "FIX_2_CONTEXT_STABILITY",
+      "description": "Execution context stable through 10/10 interactions",
+      "timestamp": "2025-08-24T23:40:45.911341+00:00"
+    },
+    {
+      "fix_name": "FIX_3_API_DATA",
+      "description": "Real metrics API working - risk_usage: 100.0%",
+      "timestamp": "2025-08-24T23:41:05.950976+00:00"
+    },
+    {
+      "fix_name": "FIX_3_UI_DISPLAY",
+      "description": "Risk Usage showing real data: 100.0%",
+      "timestamp": "2025-08-24T23:41:09.010342+00:00"
+    },
+    {
+      "fix_name": "FIX_3_REALTIME",
+      "description": "Real-time metrics updates working",
+      "timestamp": "2025-08-24T23:41:16.014277+00:00"
+    }
+  ],
+  "new_bugs_found": [],
+  "regressions_found": []
+}

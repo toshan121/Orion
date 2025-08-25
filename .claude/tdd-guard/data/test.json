@@ -1,0 +1,14 @@
+{
+  "testModules": [
+    {
+      "moduleId": "test_ui_order_execution_real.py",
+      "tests": [
+        {
+          "name": "test_order_execution_real_interaction[chromium]",
+          "fullName": "test_ui_order_execution_real.py::test_order_execution_real_interaction[chromium]",
+          "state": "passed"
+        }
+      ]
+    }
+  ]
+}

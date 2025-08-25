@@ -1,0 +1,11 @@
+# Simplified requirements for testing
+python-dotenv
+pymongo
+redis
+fastapi
+uvicorn
+requests
+alpaca-py
+pytest
+pytest-asyncio
+structlog

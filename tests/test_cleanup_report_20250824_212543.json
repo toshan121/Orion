@@ -1,0 +1,63 @@
+{
+  "timestamp": "2025-08-24T21:25:43.732643",
+  "cleanup_results": {
+    "archived": [
+      "/Users/toshan/PycharmProjects/Orion/tests/test_ui_urgent_debug.py",
+      "/Users/toshan/PycharmProjects/Orion/tests/test_ui_risk_settings_debug.py",
+      "/Users/toshan/PycharmProjects/Orion/tests/test_ui_algo_execution_debug.py",
+      "/Users/toshan/PycharmProjects/Orion/tests/test_ui_charts_debug.py",
+      "/Users/toshan/PycharmProjects/Orion/tests/simple_ui_test.py",
+      "/Users/toshan/PycharmProjects/Orion/tests/test_ui_basic.py"
+    ],
+    "deleted": [
+      "/Users/toshan/PycharmProjects/Orion/test_all_algorithms.py",
+      "/Users/toshan/PycharmProjects/Orion/test_simple_concurrent.py",
+      "/Users/toshan/PycharmProjects/Orion/test_stock_algorithms.py",
+      "/Users/toshan/PycharmProjects/Orion/test_ui_display.py",
+      "/Users/toshan/PycharmProjects/Orion/test_tca_analysis_bug.py",
+      "/Users/toshan/PycharmProjects/Orion/test_database_consistency_bug.py",
+      "/Users/toshan/PycharmProjects/Orion/test_ui_kill_switch_data_bug.py",
+      "/Users/toshan/PycharmProjects/Orion/test_missing_critical_alerts_bug.py",
+      "/Users/toshan/PycharmProjects/Orion/test_api_security_bug.py",
+      "/Users/toshan/PycharmProjects/Orion/test_signal_validation.py",
+      "/Users/toshan/PycharmProjects/Orion/test_security_fix.py",
+      "/Users/toshan/PycharmProjects/Orion/test_order_status_bug.py",
+      "/Users/toshan/PycharmProjects/Orion/test_fixed_status.py",
+      "/Users/toshan/PycharmProjects/Orion/test_tca_never_called.py",
+      "/Users/toshan/PycharmProjects/Orion/test_urgent_hits_ask.py",
+      "/Users/toshan/PycharmProjects/Orion/test_normal_sits_bid.py",
+      "/Users/toshan/PycharmProjects/Orion/test_normal_quick.py",
+      "/Users/toshan/PycharmProjects/Orion/test_patient_waits.py",
+      "/Users/toshan/PycharmProjects/Orion/test_algos_5_minutes.py",
+      "/Users/toshan/PycharmProjects/Orion/test_market_data_accuracy.py",
+      "/Users/toshan/PycharmProjects/Orion/test_fill_rate_investigation.py",
+      "/Users/toshan/PycharmProjects/Orion/test_failed_orders_bug.py",
+      "/Users/toshan/PycharmProjects/Orion/test_2_hour_realtime.py",
+      "/Users/toshan/PycharmProjects/Orion/test_30min_intensive.py",
+      "/Users/toshan/PycharmProjects/Orion/test_long_running_simple.py",
+      "/Users/toshan/PycharmProjects/Orion/test_rapid_fire_bugs.py",
+      "/Users/toshan/PycharmProjects/Orion/test_immediate_bugs.py",
+      "/Users/toshan/PycharmProjects/Orion/test_crypto_marathon_4hours.py",
+      "/Users/toshan/PycharmProjects/Orion/test_simple_stress.py",
+      "/Users/toshan/PycharmProjects/Orion/test_multi_crypto_algorithms.py",
+      "/Users/toshan/PycharmProjects/Orion/test_institutional_grade_30min.py",
+      "/Users/toshan/PycharmProjects/Orion/test_institutional_5min.py"
+    ],
+    "kept": [],
+    "modernized": [
+      "/Users/toshan/PycharmProjects/Orion/tests/test_concurrent_orders_fix.py"
+    ]
+  },
+  "summary": {
+    "archived": 6,
+    "deleted": 32,
+    "kept": 0,
+    "modernized": 1
+  },
+  "recommendations": [
+    "Run new advanced bug hunter to validate all fixes",
+    "Use modern test runner for systematic testing",
+    "Monitor archived tests for 30 days before permanent deletion",
+    "Integrate bug hunting into CI/CD pipeline"
+  ]
+}

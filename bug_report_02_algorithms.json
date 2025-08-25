@@ -1,0 +1,114 @@
+[
+  {
+    "category": "VALIDATION",
+    "test": "invalid_signal_strength_accepted",
+    "description": "Invalid signal strength 0.0 was accepted",
+    "evidence": "Order created: 69755054-ac42-4979-8862-11ce5702b9da",
+    "timestamp": 1756062862.064846,
+    "severity": "HIGH"
+  },
+  {
+    "category": "EXCEPTION",
+    "test": "extreme_signal_strength_exception",
+    "description": "Exception processing signal strength nan",
+    "evidence": "Exception: Out of range float values are not JSON compliant",
+    "timestamp": 1756062865.8470578,
+    "severity": "HIGH"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"FAKECOIN\"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR FAKECOIN - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062866.1883352,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"STOCKUSD\"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR STOCKUSD - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062866.535996,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"BTC\"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR BTC - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062866.8777,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"BTCEUR\"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR BTCEUR - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062867.230685,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"123USD\"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR 123USD - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062867.559955,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"BTC/USD\"",
+    "evidence": "Error: 'OrderRequest' object has no attribute 'order_type'",
+    "timestamp": 1756062869.591491,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"btcusd\"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR btcusd - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062869.92366,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"\"",
+    "evidence": "Error: 'order'",
+    "timestamp": 1756062869.931508,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \" BTCUSD \"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR  BTCUSD  - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062870.286525,
+    "severity": "LOW"
+  },
+  {
+    "category": "ERROR_MESSAGING",
+    "test": "unclear_symbol_error",
+    "description": "Unclear error message for invalid symbol \"BTCUSD.\"",
+    "evidence": "Error: REAL MARKET DATA UNAVAILABLE FOR BTCUSD. - CANNOT TRADE WITHOUT REAL PRICES!",
+    "timestamp": 1756062870.6382551,
+    "severity": "LOW"
+  },
+  {
+    "category": "SYMBOL_VALIDATION",
+    "test": "invalid_symbol_accepted",
+    "description": "Invalid symbol \"AAPL\" was accepted and order placed",
+    "evidence": "Order ID: 33b3a3f6-8a7b-4b69-854a-b83b55ac0108",
+    "timestamp": 1756062871.710309,
+    "severity": "HIGH"
+  },
+  {
+    "category": "ORDER_MONITORING",
+    "test": "no_adjustments_after_timeout",
+    "description": "Patient order had no adjustments after 45s timeout",
+    "evidence": "Order status: OrderStatus.NEW, adjustments: 0",
+    "timestamp": 1756062925.772934,
+    "severity": "HIGH"
+  }
+]

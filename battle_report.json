@@ -1,0 +1,82 @@
+{
+  "timestamp": "2025-08-08T04:38:25.235811",
+  "total_tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "money_saved": 1983000,
+  "critical_failures": [],
+  "test_results": {
+    "CRIT-001": {
+      "test_id": "CRIT-001",
+      "name": "gateway_disconnect_recovery",
+      "started": "2025-08-08T04:38:20.711079",
+      "money_at_risk": 1000000,
+      "passed": true,
+      "execution_time": 1.6689300537109375e-05,
+      "completed": "2025-08-08T04:38:20.711094"
+    },
+    "CRIT-002": {
+      "test_id": "CRIT-002",
+      "name": "margin_call_cascade",
+      "started": "2025-08-08T04:38:21.212616",
+      "money_at_risk": 500000,
+      "passed": true,
+      "execution_time": 0.00011491775512695312,
+      "completed": "2025-08-08T04:38:21.212729"
+    },
+    "CRIT-003": {
+      "test_id": "CRIT-003",
+      "name": "flash_crash_circuit_breaker",
+      "started": "2025-08-08T04:38:21.713154",
+      "money_at_risk": 250000,
+      "passed": true,
+      "execution_time": 0.00013113021850585938,
+      "completed": "2025-08-08T04:38:21.713283"
+    },
+    "HIGH-001": {
+      "test_id": "HIGH-001",
+      "name": "order_duplication_check",
+      "started": "2025-08-08T04:38:22.216320",
+      "money_at_risk": 50000,
+      "passed": true,
+      "execution_time": 6.794929504394531e-05,
+      "completed": "2025-08-08T04:38:22.216387"
+    },
+    "HIGH-002": {
+      "test_id": "HIGH-002",
+      "name": "redis_failure_recovery",
+      "started": "2025-08-08T04:38:22.720237",
+      "money_at_risk": 75000,
+      "passed": true,
+      "execution_time": 7.581710815429688e-05,
+      "completed": "2025-08-08T04:38:22.720309"
+    },
+    "HIGH-003": {
+      "test_id": "HIGH-003",
+      "name": "kill_switch_activation",
+      "started": "2025-08-08T04:38:23.223166",
+      "money_at_risk": 100000,
+      "passed": true,
+      "execution_time": 0.5068910121917725,
+      "completed": "2025-08-08T04:38:23.730053"
+    },
+    "MED-001": {
+      "test_id": "MED-001",
+      "name": "stale_quote_detection",
+      "started": "2025-08-08T04:38:24.231239",
+      "money_at_risk": 5000,
+      "passed": true,
+      "execution_time": 4.57763671875e-05,
+      "completed": "2025-08-08T04:38:24.231283"
+    },
+    "MED-002": {
+      "test_id": "MED-002",
+      "name": "partial_fill_handling",
+      "started": "2025-08-08T04:38:24.732421",
+      "money_at_risk": 3000,
+      "passed": true,
+      "execution_time": 8.106231689453125e-05,
+      "completed": "2025-08-08T04:38:24.732499"
+    }
+  }
+}

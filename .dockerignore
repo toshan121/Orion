@@ -1,0 +1,67 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+build
+*.egg-info
+.tox
+.coverage
+.coverage.*
+.cache
+.pytest_cache
+
+# Virtual environments
+venv
+env
+ENV
+.venv
+
+# IDEs
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+*.pid
+
+# Testing artifacts
+test-results/
+playwright-report/
+htmlcov/
+test_reports/
+*report*.json
+*report*.csv
+
+# Node modules (if any)
+node_modules/
+package-lock.json
+
+# Database files
+*.db
+*.sqlite
+dump.rdb
+
+# Large unnecessary directories
+IBJts/
+lib/
+services/
+
+# Documentation and reports
+*.md
+reports/

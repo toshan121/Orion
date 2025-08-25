@@ -1,0 +1,86 @@
+{
+  "timestamp": "20250808_033526",
+  "results": [
+    {
+      "scenario": "1. FX 24/5 Market",
+      "status": "PASSED",
+      "details": {
+        "success": true,
+        "order_id": 61,
+        "status": "Submitted"
+      }
+    },
+    {
+      "scenario": "2. Pegged MIDPOINT",
+      "status": "PASSED",
+      "details": {
+        "success": true,
+        "result": {
+          "success": false,
+          "filled": 0.0,
+          "price": 0,
+          "time": 5.117359,
+          "status": "PreSubmitted"
+        }
+      }
+    },
+    {
+      "scenario": "3. Split Orders",
+      "status": "PASSED",
+      "details": {
+        "success": true,
+        "filled": 0
+      }
+    },
+    {
+      "scenario": "4. Aggressive REL",
+      "status": "PASSED",
+      "details": {
+        "success": true,
+        "result": {
+          "success": false,
+          "filled": 0.0,
+          "price": 0,
+          "time": 5.125713,
+          "status": "Submitted"
+        }
+      }
+    },
+    {
+      "scenario": "5. Order Cancellation",
+      "status": "PASSED",
+      "details": {
+        "success": true,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "scenario": "6. Redis Pipeline",
+      "status": "PASSED",
+      "details": {
+        "success": true
+      }
+    },
+    {
+      "scenario": "7. Kill Switch",
+      "status": "PASSED",
+      "details": {
+        "success": true
+      }
+    },
+    {
+      "scenario": "8. Lifecycle Monitor",
+      "status": "PASSED",
+      "details": {
+        "success": true
+      }
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "errors": 0
+  }
+}
